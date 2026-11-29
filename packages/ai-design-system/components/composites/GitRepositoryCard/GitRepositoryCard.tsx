@@ -46,6 +46,8 @@ export interface GitRepositoryCardProps {
   onSelectOrg?: (installationId: string) => void;
   onCreateRepository?: (installationId?: string) => void;
   onOpenRepository?: () => void;
+  onSelectBranch?: (branch: string) => void;
+  onCancel?: () => void;
   className?: string;
 }
 
@@ -66,6 +68,8 @@ export function GitRepositoryCard({
   onSelectOrg,
   onCreateRepository,
   onOpenRepository,
+  onSelectBranch,
+  onCancel,
   className,
 }: GitRepositoryCardProps) {
   const currentOrgId =
@@ -116,9 +120,11 @@ export function GitRepositoryCard({
                   </SelectContent>
                 </Select>
               ) : (
-                <span className="text-sm text-muted-foreground">
-                  Connect GitHub app first
-                </span>
+                <Select disabled>
+                  <SelectTrigger className="w-full min-w-[200px] sm:w-[240px]">
+                    <SelectValue placeholder="Connect GitHub app first" />
+                  </SelectTrigger>
+                </Select>
               )}
             </div>
           </div>
@@ -148,9 +154,21 @@ export function GitRepositoryCard({
                 </a>
               ) : (
                 <div className="flex items-center gap-2">
-                  <span className="font-mono text-sm text-foreground">
-                    {suggestedRepoName}
-                  </span>
+                  <Select
+                    value={suggestedRepoName || undefined}
+                    disabled={isProvisioned}
+                  >
+                    <SelectTrigger className="w-full min-w-[200px] sm:w-[240px]">
+                      <SelectValue placeholder="Select repository" />
+                    </SelectTrigger>
+                    {suggestedRepoName ? (
+                      <SelectContent>
+                        <SelectItem value={suggestedRepoName}>
+                          {suggestedRepoName}
+                        </SelectItem>
+                      </SelectContent>
+                    ) : null}
+                  </Select>
                   <Badge variant="outline" className="text-xs">
                     Private
                   </Badge>
@@ -169,9 +187,20 @@ export function GitRepositoryCard({
                 Commits pushed to this branch trigger a deployment.
               </p>
             </div>
-            <div className="flex items-center gap-1.5 font-mono text-sm text-muted-foreground">
-              <Icon name="git-branch" size="sm" />
-              <span>{defaultBranch}</span>
+            <div className="shrink-0">
+              <Select
+                value={defaultBranch}
+                onValueChange={onSelectBranch}
+                disabled={isProvisioned}
+              >
+                <SelectTrigger className="w-full min-w-[200px] sm:w-[240px]">
+                  <SelectValue placeholder="Select branch" />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="main">main</SelectItem>
+                  <SelectItem value="master">master</SelectItem>
+                </SelectContent>
+              </Select>
             </div>
           </div>
 
@@ -219,23 +248,33 @@ export function GitRepositoryCard({
               <Icon name="external-link" size="xs" />
             </Button>
           ) : (
-            <Button
-              onClick={() => onCreateRepository?.(currentOrgId)}
-              disabled={
-                state !== "ready" ||
-                organizations.length === 0 ||
-                busy === "business-repo"
-              }
-              className="min-w-[130px]"
-            >
-              {busy === "business-repo" ? (
-                "Creating…"
-              ) : currentOrg ? (
-                `Create in ${currentOrg.login}`
-              ) : (
-                "Create repository"
-              )}
-            </Button>
+            <div className="flex items-center gap-2">
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={onCancel}
+                disabled={busy === "business-repo"}
+              >
+                Cancel
+              </Button>
+              <Button
+                onClick={() => onCreateRepository?.(currentOrgId)}
+                disabled={
+                  state !== "ready" ||
+                  organizations.length === 0 ||
+                  busy === "business-repo"
+                }
+                className="min-w-[130px]"
+              >
+                {busy === "business-repo" ? (
+                  "Creating…"
+                ) : currentOrg ? (
+                  `Create in ${currentOrg.login}`
+                ) : (
+                  "Save"
+                )}
+              </Button>
+            </div>
           )}
         </CardFooter>
       </Card>

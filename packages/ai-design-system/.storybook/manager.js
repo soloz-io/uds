@@ -4,6 +4,6 @@ import { themes } from 'storybook/theming';
 addons.setConfig({
   theme: themes.dark,
   sidebar: {
-    order: ['Features', 'Blocks', 'Composites', 'Primitives'],
+    order: ['Templates', 'Features', 'Blocks', 'Composites', 'Primitives'],
   },
 });

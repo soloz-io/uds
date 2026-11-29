@@ -192,6 +192,19 @@ import { Button } from "@/components/primitives/Button";
 import { Message } from "@/components/ai-elements/message";
 ```
 
+### templates/
+
+```tsx
+// ✅ CORRECT - templates import only features
+import { NodeEditor } from "@/components/features/NodeEditor";
+
+// ❌ INCORRECT - templates importing anything else, @/lib included
+import { SideSheet } from "@/components/composites/SideSheet";
+import { cn } from "@/lib/utils";
+```
+
+Enforced by `validate-template-imports.js`.
+
 ## Validation
 
 The `validate-import-aliases.js` script enforces these rules:

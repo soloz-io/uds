@@ -21,6 +21,12 @@ const validations = [
     script: 'validations/validate-layer-imports.js',
   },
   {
+    name: 'Template Import Validation',
+    emoji: '🧩',
+    description: 'Checking that templates import only features...',
+    script: 'validations/validate-template-imports.js',
+  },
+  {
     name: 'Primitive Re-export Validation',
     emoji: '🚫',
     description: 'Checking that composites do not re-export primitives...',

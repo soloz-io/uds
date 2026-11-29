@@ -4,7 +4,7 @@
 
 The AI Design System uses a strict 6-layer architecture that enforces unidirectional dependencies and prevents architectural drift.
 
-## The Six Layers
+## The Seven Layers
 
 ### Layer 1: ui/
 **Purpose**: shadcn/ui base components (Radix UI wrappers)
@@ -133,6 +133,26 @@ import { Message } from "@/components/ai-elements/message";
 - This enforces proper abstraction levels
 - Prevents features from becoming too granular
 
+### Layer 7: templates/
+**Purpose**: A group of features: a complete screen built only from features
+**Can Import**: `components/features/` ONLY (plus its own folder and `react`)
+**Cannot Import**: ui/, primitives, ai-elements, composites, blocks, other templates, `@/lib`, `@/hooks`, `@/utils`, external packages
+**Examples**: `UnifiedFlowBuilder/`
+
+A template arranges features and wires them together: what one feature selects, another shows. It adds no UI of its own. If a template needs something no feature provides, add it to a feature.
+
+```tsx
+// ✅ CORRECT - templates importing features
+import { NodeEditor } from "@/components/features/NodeEditor";
+import { SpecNavigator } from "@/components/features/SpecNavigator";
+
+// ❌ INCORRECT - anything below features
+import { SideSheet } from "@/components/composites/SideSheet";
+import { cn } from "@/lib/utils";
+```
+
+Enforced by `scripts/validations/validate-template-imports.js`. No other layer may import a template.
+
 ## Import Rules Summary
 
 | From Layer | Can Import |
@@ -143,6 +163,7 @@ import { Message } from "@/components/ai-elements/message";
 | composites/ | primitives/, ai-elements/ |
 | blocks/ | composites/, primitives/, ai-elements/ |
 | features/ | blocks/, composites/ |
+| templates/ | features/ only |
 
 ## Common Violations and Fixes
 

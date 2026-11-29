@@ -1,5 +1,6 @@
-// Root public runtime API: feature-layer values only.
+// Root public runtime API: feature-layer and template-layer values only.
 export * from './features';
+export * from './templates';
 
 // Root public type API: allow contracts from all layers.
 export type * from './primitives';

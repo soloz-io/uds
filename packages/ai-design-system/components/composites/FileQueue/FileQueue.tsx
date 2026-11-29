@@ -10,6 +10,7 @@ import {
   QueueItemContent,
 } from "@/components/ai-elements/queue";
 import { Icon } from "@/components/primitives/Icon";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/primitives/Tooltip";
 import { cn } from "@/lib/utils";
 import type { FileQueueProps } from "./interfaces";
 
@@ -88,7 +89,7 @@ export const FileQueue = React.memo<FileQueueProps>(
                       const isClickable = !!onFileSelect && file.clickable !== false;
                       const isSelected = isClickable && selectedFileId === file.id;
 
-                      return (
+                      const item = (
                         <QueueItem
                           key={file.id}
                           className={cn(
@@ -118,6 +119,17 @@ export const FileQueue = React.memo<FileQueueProps>(
                             </QueueItemContent>
                           </div>
                         </QueueItem>
+                      );
+
+                      return file.description ? (
+                        <Tooltip key={file.id}>
+                          <TooltipTrigger asChild>{item}</TooltipTrigger>
+                          <TooltipContent side="left" className="max-w-xs">
+                            {file.description}
+                          </TooltipContent>
+                        </Tooltip>
+                      ) : (
+                        item
                       );
                     })
                   )}

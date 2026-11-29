@@ -173,3 +173,23 @@ export const WithSelection: Story = {
     );
   },
 };
+
+/** Files with descriptions: hovering a row shows its description (texts from the SpecNavigator mocks). */
+export const WithDescriptions: Story = {
+  args: {
+    groups: [
+      {
+        id: "requirements",
+        title: "Requirements",
+        icon: "file-text",
+        iconColor: "text-blue-600 dark:text-blue-500",
+        files: [
+          { id: "req1", name: "requirements.md", path: ".kiro/specs/feature/", description: "Elevator pitch and platform structure" },
+          { id: "req2", name: "user-stories.md", path: ".kiro/specs/feature/", description: "Core operator and tenant workflows" },
+          { id: "req3", name: "acceptance-criteria.md", path: ".kiro/specs/feature/", description: "Launch checklist for the feature" },
+        ],
+        defaultOpen: true,
+      },
+    ],
+  },
+};

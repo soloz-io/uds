@@ -47,18 +47,16 @@ export function GitHubAppCard({
             Install the GitHub app to enable automatic updates and releases
           </p>
         </div>
-        {isConnected && (
-          <Button
-            variant="outline"
-            size="sm"
-            onClick={onInstallApp}
-            disabled={busy === "install"}
-            className="gap-1.5 text-xs font-medium"
-          >
-            <span>Add to new organization</span>
-            <Icon name="external-link" size="xs" />
-          </Button>
-        )}
+        <Button
+          variant="outline"
+          size="sm"
+          onClick={onInstallApp}
+          disabled={busy === "install" || state === "not_configured"}
+          className="gap-1.5 text-xs font-medium"
+        >
+          <span>Add to new organization</span>
+          <Icon name="external-link" size="xs" />
+        </Button>
       </div>
 
       <Card className="border-border bg-card/50">
@@ -113,7 +111,7 @@ export function GitHubAppCard({
                 disabled={busy === "install"}
                 className="gap-1.5"
               >
-                <span>Manage on GitHub</span>
+                <span>Configure on GitHub</span>
                 <Icon name="external-link" size="xs" />
               </Button>
             )}

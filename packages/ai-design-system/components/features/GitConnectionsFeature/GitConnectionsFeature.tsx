@@ -65,6 +65,8 @@ export function GitConnectionsFeature({
         onSelectOrg={actions.onSelectOrg}
         onCreateRepository={actions.onCreateRepository}
         onOpenRepository={actions.onOpenRepository}
+        onSelectBranch={actions.onSelectBranch}
+        onCancel={actions.onCancel}
       />
 
       {/* ── Section 3: Kamarkat boxes ────────────────────────────────────── */}

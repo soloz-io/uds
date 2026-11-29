@@ -10,6 +10,7 @@ import { EnhancedDataTable } from "@/components/composites/DataTable"
 import { AnnouncementBanner } from "@/components/composites/AnnouncementBanner"
 import { EvalImprovementPanel, nextExperiment } from "@/components/blocks/EvalImprovementPanel"
 import { TaskQueue } from "@/components/composites/TaskQueue"
+import { StageTrack, type StageTrackStage } from "@/components/composites/StageTrack"
 import { DYNAMIC_TABLE_SCHEMA_VERSION, dynamicTableSchema } from "ui-schema-contracts"
 import type { DashboardRow } from "@/components/composites/DataTable"
 import { IconButton } from "@/components/composites/IconButton"
@@ -60,19 +61,32 @@ const REWARDS_TABLE = tableSchema(
 /** Views the feature composes itself; the others are EvalSessionDetailsPanel's. */
 const OWN_VIEWS = new Set(["turns", "feedback", "rewards", "improvement"])
 
-/** What the inbox says while an evaluation's improvement run is under way (ADR-063 §7). */
-const STAGE_TEXT: Record<string, string> = {
-  grading: "Grading…",
-  review: "Awaiting your review",
-  proposing: "Proposing changes…",
-  proposals: "Awaiting your approval",
-  testing: "Testing changes…",
-  approval: "Pull requests to review",
-  done: "Improvement done",
-  "nothing-to-improve": "Nothing to improve",
-}
 
 const TARGET_LABEL: Record<string, string> = { judge: "Judge", builder: "Builder" }
+
+/**
+ * The improvement's stages (ADR-063 §7), for the banner's StageTrack: where
+ * each run stage sits, and whether it is work under way or the person's turn.
+ */
+const TRACK = ["Grading", "Review", "Proposals", "Experiments", "Pull requests"]
+const TRACK_AT: Record<string, { at: number; status: "active" | "waiting" }> = {
+  grading: { at: 0, status: "active" },
+  review: { at: 1, status: "waiting" },
+  proposing: { at: 2, status: "active" },
+  proposals: { at: 2, status: "waiting" },
+  testing: { at: 3, status: "active" },
+  approval: { at: 4, status: "waiting" },
+  done: { at: TRACK.length, status: "active" },
+  "nothing-to-improve": { at: 3, status: "active" },
+}
+function trackOf(stage: string | null): StageTrackStage[] {
+  const where = stage ? TRACK_AT[stage] : null
+  return TRACK.map((label, i) => ({
+    id: label.toLowerCase().replace(/\s+/g, "-"),
+    label,
+    status: !where ? "upcoming" : i < where.at ? "completed" : i === where.at ? where.status : "upcoming",
+  }))
+}
 
 const EXPERIMENT_OUTCOME_TEXT: Record<string, string> = { improved: "Improved", unchanged: "Unchanged", degraded: "Degraded" }
 
@@ -153,23 +167,13 @@ export const EvalDashboardFeature = React.memo<EvalDashboardFeatureProps>(
       inbox.items.find(s => s.id === inbox.selectedItemId) || null
       , [inbox.items, inbox.selectedItemId])
 
-    // Calculate average score for the trend section (project-wide from runsHistory)
-    const avgScore = React.useMemo(() => {
-      const runs = data?.runsHistory || [];
-      if (runs.length === 0) return "0.0";
-      const sum = runs.reduce((acc, curr) => acc + curr.score, 0);
-      return (sum / runs.length).toFixed(1);
-    }, [data?.runsHistory]);
-
     const inboxItems = React.useMemo(() => {
       return inbox.items.map(session => ({
         id: session.id,
         title: session.id,
         // A failed or cancelled latest attempt is said, never shown as a score.
         subtitle:
-          session.stage && STAGE_TEXT[session.stage]
-            ? STAGE_TEXT[session.stage]
-            : session.status === 'failed'
+          session.status === 'failed'
               ? 'Evaluation failed'
               : session.status === 'cancelled'
                 ? 'Evaluation cancelled'
@@ -180,20 +184,6 @@ export const EvalDashboardFeature = React.memo<EvalDashboardFeatureProps>(
       }))
     }, [inbox.items]);
 
-    const mockChartData = React.useMemo(() => {
-      const runs = data?.runsHistory || [];
-      // Sort items chronologically for the chart
-      const sortedItems = [...runs].sort(
-        (a, b) => new Date(a.date).getTime() - new Date(b.date).getTime()
-      )
-
-      return sortedItems.map(run => ({
-        date: run.date,
-        // We map score to 'desktop' since DashboardChart is hardcoded for now
-        desktop: run.score,
-        mobile: 0
-      }))
-    }, [data?.runsHistory]);
 
     const sessionDetails = selectedSession ? {
       id: selectedSession.id,
@@ -272,9 +262,8 @@ export const EvalDashboardFeature = React.memo<EvalDashboardFeatureProps>(
       const main = chartPack?.main ?? (selectedSession ? { passed: selectedSession.score, total: selectedSession.total } : null)
       const done = (chartPack?.experiments ?? []).filter((e) => e.status === "done" && e.score)
       const top = done.length ? done.reduce((best, e) => (e.score!.pullRequest.passed >= best.score!.pullRequest.passed ? e : best), done[0]) : null
-      const color = (e: (typeof done)[number]) => (e.outcome === "improved" ? "#10b981" : e.outcome === "degraded" ? "#ef4444" : "#9ca3af")
       const mainPoint = main
-        ? [{ id: "main", date: selectedSession?.date ?? new Date(0).toISOString(), desktop: pct(main), mobile: pct(main), color: "#9ca3af", tick: "main", label: `main · ${main.passed}/${main.total}` }]
+        ? [{ id: "main", date: selectedSession?.date ?? new Date(0).toISOString(), desktop: pct(main), mobile: pct(main), tick: "main", label: `main · ${main.passed}/${main.total}` }]
         : []
       return {
         series: [
@@ -284,7 +273,6 @@ export const EvalDashboardFeature = React.memo<EvalDashboardFeatureProps>(
             date: e.startedAt,
             desktop: pct(e.score!.pullRequest),
             mobile: pct(e.score!.main),
-            color: color(e),
             emphasized: e.id === top?.id,
             tick: `#${e.number}`,
             label: `Experiment ${e.number} · ${e.changes.length} change${e.changes.length === 1 ? "" : "s"} · ${EXPERIMENT_OUTCOME_TEXT[e.outcome ?? "unchanged"]} ${scoreText(e)}`,
@@ -311,50 +299,52 @@ export const EvalDashboardFeature = React.memo<EvalDashboardFeatureProps>(
     const deciding = Boolean(improvement?.targets.length)
     const runningCount = targets.reduce((n, t) => n + t.experiments.filter((e) => e.status === "running").length, 0)
     // One banner: the person's next action, most urgent first.
-    const banner: React.ReactNode = !improvement ? null : improvement.stage === "review" ? (
-      <AnnouncementBanner
-        message={`Grading is done. Label any grade you disagree with (${improvement.review?.labelled ?? 0} labelled so far), then finish your review.`}
-        actionText="Finish review"
-        onAction={actionHandlers?.onFinishReview}
-      />
-    ) : improvement.stage === "proposing" ? (
-      <AnnouncementBanner message="The improver is reading your labels and the grades to propose changes to the judge and the builder." />
-    ) : improvement.stage === "grading" ? (
-      <AnnouncementBanner message="The judge is grading this session." />
-    ) : improvement.stage === "nothing-to-improve" ? (
-      <AnnouncementBanner message="No labels: there's nothing to improve the judge against. Run ▶ again to review." />
-    ) : deciding && !improvement.git.connected && (pendingCount > 0 || readyTargets.length > 0) ? (
-      <AnnouncementBanner
-        message="Connect this app to GitHub before starting an experiment: the approved group is committed to a pull request, and the experiment runs on a build of that commit."
-        actionText="Open Connections"
-        onAction={() => actionHandlers?.onOpenConnections?.(improvement.git.connectionsUrl)}
-      />
-    ) : deciding && pendingCount > 0 ? (
-      <AnnouncementBanner
-        message={`The improver proposes ${pendingCount} change${pendingCount > 1 ? "s" : ""} across ${pendingTargets.length} pack${pendingTargets.length > 1 ? "s" : ""}. Approve or reject each, then start an experiment on the approved group.`}
-        actionText="Review proposals"
-        onAction={() => openTarget(pendingTargets[0].id)}
-      />
-    ) : deciding && readyTargets.length > 0 ? (
-      <AnnouncementBanner
-        message={`A new approved group is ready for an experiment in ${readyTargets.map((t) => t.id).join(" and ")}. Each experiment runs all golden evals, at a cost.`}
-        actionText="Open"
-        onAction={() => openTarget(readyTargets[0].id)}
-      />
-    ) : runningCount > 0 ? (
-      <AnnouncementBanner message={`${runningCount} experiment${runningCount > 1 ? "s" : ""} running. Each step's result shows in its pack.`} />
-    ) : passedTargets.length > 0 ? (
-      <AnnouncementBanner
-        message={`${passedTargets.map((t) => `${t.id} #${t.pullRequest?.number}`).join(" and ")} ${passedTargets.length > 1 ? "score" : "scores"} higher than main on all golden evals. Review and merge on GitHub.`}
-        actionText="Review pull requests"
-        onAction={() => openTarget(passedTargets[0].id)}
-      />
-    ) : (
-      <AnnouncementBanner message="Every approved change has been tested. Rejected proposals stay listed; approve one to test it." />
-    )
+    // The banner's state: one message, and at most one action, for where the improvement is now.
+    type BannerState = { message: string; actionText?: string; onAction?: () => void }
+    const bannerState: BannerState | null = !improvement
+      ? null
+      : improvement.stage === "review"
+        ? {
+            message: `Grading is done. Label any grade you disagree with (${improvement.review?.labelled ?? 0} labelled so far), then finish your review.`,
+            actionText: "Finish review",
+            onAction: actionHandlers?.onFinishReview,
+          }
+        : improvement.stage === "proposing"
+          ? { message: "The improver is reading your labels and the grades to propose changes to the judge and the builder." }
+          : improvement.stage === "grading"
+            ? { message: "The judge is grading this session." }
+            : improvement.stage === "nothing-to-improve"
+              ? { message: "The improver found nothing to propose from this evaluation. Run it again after more turns or labels." }
+              : deciding && !improvement.git.connected && (pendingCount > 0 || readyTargets.length > 0)
+                ? {
+                    message: "Connect this app to GitHub before starting an experiment: the approved group is committed to a pull request, and the experiment runs on a build of that commit.",
+                    actionText: "Open Connections",
+                    onAction: () => actionHandlers?.onOpenConnections?.(improvement.git.connectionsUrl),
+                  }
+                : deciding && pendingCount > 0
+                  ? {
+                      message: `The improver proposes ${pendingCount} change${pendingCount > 1 ? "s" : ""} across ${pendingTargets.length} pack${pendingTargets.length > 1 ? "s" : ""}. Approve or reject each, then start an experiment on the approved group.`,
+                      actionText: "Review proposals",
+                      onAction: () => openTarget(pendingTargets[0].id),
+                    }
+                  : deciding && readyTargets.length > 0
+                    ? {
+                        message: `A new approved group is ready for an experiment in ${readyTargets.map((t) => t.id).join(" and ")}. Each experiment runs all golden evals, at a cost.`,
+                        actionText: "Open",
+                        onAction: () => openTarget(readyTargets[0].id),
+                      }
+                    : runningCount > 0
+                      ? { message: `${runningCount} experiment${runningCount > 1 ? "s" : ""} running. Each step's result shows in its pack.` }
+                      : passedTargets.length > 0
+                        ? {
+                            message: `${passedTargets.map((t) => `${t.id} #${t.pullRequest?.number}`).join(" and ")} ${passedTargets.length > 1 ? "score" : "scores"} higher than main on all golden evals. Review and merge on GitHub.`,
+                            actionText: "Review pull requests",
+                            onAction: () => openTarget(passedTargets[0].id),
+                          }
+                        : { message: "Every approved change has been tested. Rejected proposals stay listed; approve one to test it." }
     // The experiments chart and the clicked experiment's details: a section of its own,
     // dragged smaller to minimize it and larger to expand it, like the page's other sections.
-    const experimentsPanel: React.ReactNode = improvement ? (
+    const experimentsPanel: React.ReactNode = selectedSession ? (
       <div className="flex h-full min-h-0 flex-col gap-2 overflow-auto px-4 py-2">
           <div className="h-56 shrink-0">
             <DashboardChart
@@ -409,7 +399,31 @@ export const EvalDashboardFeature = React.memo<EvalDashboardFeatureProps>(
         )}
       </div>
     ) : null
-    const improvementBanner: React.ReactNode = improvement ? <div className="border-b px-4 py-2">{banner}</div> : null
+    // One banner, always at the top of the session's content: where the improvement is
+    // (the StageTrack) and what to do next; only its content changes with the state.
+    const sessionBanner: BannerState | null = bannerState
+      ? bannerState
+      : selectedSession && actionHandlers?.onTriggerEvaluation
+        ? {
+            message: "This session has no improvement yet. Evaluate it to grade it, review the grades, and get proposals to test.",
+            actionText: "Evaluate",
+            onAction: actionHandlers.onTriggerEvaluation,
+          }
+        : null
+    const improvementBanner: React.ReactNode = sessionBanner ? (
+      <>
+        <AnnouncementBanner
+          actionVariant="button"
+          message={sessionBanner.message}
+          actionText={sessionBanner.onAction ? sessionBanner.actionText : undefined}
+          onAction={sessionBanner.onAction}
+        />
+        {/* The stages follow the banner, in a row of their own. */}
+        <div className="border-b px-4 py-1.5">
+          <StageTrack stages={trackOf(improvement?.stage ?? null)} />
+        </div>
+      </>
+    ) : null
 
     const ownView: React.ReactNode = (() => {
       switch (activeTab) {
@@ -499,37 +513,9 @@ export const EvalDashboardFeature = React.memo<EvalDashboardFeatureProps>(
           className="h-full"
           storageKey="eval-dashboard-outer"
           sections={[
-            ...(mockChartData.length > 0 ? [{
-              id: "graph",
-              defaultSize: 28,
-              minSize: 20,
-              maxSize: 60,
-              content: (
-                <div className="h-full w-full bg-muted/10 p-4 border-b">
-                  <DashboardChart
-                    series={mockChartData}
-                    title="Experiments Analysis"
-                    description={`Average Score: ${avgScore} (per run)`}
-                    shortDescription={`Avg: ${avgScore}`}
-                    timeRanges={[
-                      { value: "10", label: "Last 10 Runs", shortLabel: "Last 10" },
-                      { value: "20", label: "Last 20 Runs", shortLabel: "Last 20" },
-                      { value: "30", label: "Last 30 Runs", shortLabel: "Last 30" }
-                    ]}
-                    timeRange={actionHandlers?.timeRange}
-                    onTimeRangeChange={actionHandlers?.onTimeRangeChange}
-                    desktopLabel="Score"
-                    mobileLabel=""
-                    showMobile={false}
-                    className="p-0"
-                    chartClassName="flex-1 min-h-[100px]"
-                  />
-                </div>
-              )
-            }] : []),
             {
               id: "content",
-              defaultSize: mockChartData.length > 0 ? 80 : 100,
+              defaultSize: 100,
               minSize: 40,
               variant: "ghost",
               content: (
@@ -606,15 +592,18 @@ export const EvalDashboardFeature = React.memo<EvalDashboardFeatureProps>(
                             <div className="min-h-0 flex-1">
                               {experimentsPanel ? (
                                 <SectionLayout
+                                  // Opening an experiment's details gives the section the room they need;
+                                  // each size is kept apart, so closing them returns to the chart's size.
+                                  key={selectedExperiment ? "details" : "chart"}
                                   dragHandleColor="border"
                                   orientation="vertical"
                                   resizable={true}
                                   padded={false}
                                   className="h-full"
-                                  storageKey="eval-dashboard-experiments"
+                                  storageKey={selectedExperiment ? "eval-dashboard-experiments-details" : "eval-dashboard-experiments"}
                                   sections={[
-                                    { id: "experiments", defaultSize: 40, minSize: 8, maxSize: 85, content: <div className="h-full border-b">{experimentsPanel}</div> },
-                                    { id: "view", defaultSize: 60, minSize: 15, content: viewContent },
+                                    { id: "experiments", defaultSize: selectedExperiment ? 70 : 40, minSize: 8, maxSize: 90, content: <div className="h-full border-b">{experimentsPanel}</div> },
+                                    { id: "view", defaultSize: selectedExperiment ? 30 : 60, minSize: 10, content: viewContent },
                                   ]}
                                 />
                               ) : (

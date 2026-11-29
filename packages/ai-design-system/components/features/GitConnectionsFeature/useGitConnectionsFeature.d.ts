@@ -64,6 +64,8 @@ export interface GitConnectionsFeatureActionHandlers {
   onOpenRepository?: () => void;
   onDetectBoxes?: () => Promise<void> | void;
   onConnectBox?: (boxId: string) => void;
+  onSelectBranch?: (branch: string) => void;
+  onCancel?: () => void;
 }
 
 export interface UseGitConnectionsFeatureReturn {

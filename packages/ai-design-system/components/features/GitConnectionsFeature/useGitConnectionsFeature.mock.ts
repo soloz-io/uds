@@ -44,6 +44,12 @@ export function useGitConnectionsFeatureMock(
       onConnectBox: (boxId: string) => {
         window.alert(`Connect box: ${boxId}`);
       },
+      onSelectBranch: (branch: string) => {
+        setData((prev) => ({ ...prev, defaultBranch: branch }));
+      },
+      onCancel: () => {
+        console.log('Cancel clicked');
+      },
     }),
     [data.repository?.url]
   );

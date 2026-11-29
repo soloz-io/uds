@@ -311,6 +311,10 @@ export type { MessageMediaProps, MessageMediaLink, ExtractedMessageMedia } from 
 export { WorkspaceEmptyState, SandboxWakePane } from './WorkspaceEmptyState'
 export type { WorkspaceEmptyStateProps, SandboxWakePaneProps, WorkspaceWakeStatus } from './WorkspaceEmptyState'
 
+// StageTrack Composite
+export { StageTrack } from './StageTrack'
+export type { StageTrackProps, StageTrackStage, StageStatus } from './StageTrack'
+
 // StoriesBar Composite
 export { StoriesBar } from './StoriesBar'
 export type { StoriesBarProps, StoryItem } from './StoriesBar'

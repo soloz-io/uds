@@ -9,6 +9,8 @@ export interface FileItem {
   iconColor?: string;
   /** Set false to render as a non-interactive display row (disables click, keyboard select, and hover highlight) */
   clickable?: boolean;
+  /** Shown in a tooltip while the row is hovered */
+  description?: string;
 }
 
 export interface FileGroup {

@@ -11,6 +11,7 @@
  * 4. components/composites/     - ONLY import from primitives/ or ai-elements/
  * 5. components/composites/   - ONLY import from composites/ or primitives/
  * 6. components/features/   - ONLY import from blocks/, composites/, or primitives/
+ * 7. components/templates/  - ONLY import from features/ (validate-template-imports.js)
  *
  * FORBIDDEN IMPORTS:
  * - Any layer (except primitives) importing directly from components/ui/
@@ -46,28 +47,28 @@ class LayerValidator {
       'primitives': {
         allowed_paths: ['components/ui'],
         forbidden_paths: ['components/ai-elements', 'components/composites',
-                         'components/blocks', 'components/features'],
+                         'components/blocks', 'components/features', 'components/templates'],
         description: 'Primitives ONLY import from components/ui/'
       },
       'ai-elements': {
         allowed_paths: ['components/ui'],
         forbidden_paths: ['components/primitives', 'components/composites',
-                         'components/blocks', 'components/features'],
+                         'components/blocks', 'components/features', 'components/templates'],
         description: 'AI Elements ONLY import from components/ui/'
       },
       'composites': {
         allowed_paths: ['components/primitives', 'components/ai-elements'],
-        forbidden_paths: ['components/ui', 'components/blocks', 'components/features'],
+        forbidden_paths: ['components/ui', 'components/blocks', 'components/features', 'components/templates'],
         description: 'Composites ONLY import from primitives/ or ai-elements/'
       },
       'blocks': {
         allowed_paths: ['components/composites', 'components/primitives', 'components/ai-elements'],
-        forbidden_paths: ['components/ui', 'components/blocks', 'components/features'],
+        forbidden_paths: ['components/ui', 'components/blocks', 'components/features', 'components/templates'],
         description: 'Blocks ONLY import from composites/, primitives/, or ai-elements/'
       },
       'features': {
         allowed_paths: ['components/blocks', 'components/composites'],
-        forbidden_paths: ['components/ui', 'components/ai-elements', 'components/primitives'],
+        forbidden_paths: ['components/ui', 'components/ai-elements', 'components/primitives', 'components/templates'],
         description: 'Features ONLY import from blocks/ or composites/'
       }
     };

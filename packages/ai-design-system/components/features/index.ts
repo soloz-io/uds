@@ -75,3 +75,12 @@ export type {
   GitConnectionState,
 } from "./GitConnectionsFeature";
 
+// InspectorSheet Feature
+export { InspectorSheet } from "./InspectorSheet";
+export type {
+  InspectorSheetProps,
+  InspectorSheetFile,
+  InspectorSheetGroup,
+  UseInspectorSheetReturn,
+} from "./InspectorSheet";
+

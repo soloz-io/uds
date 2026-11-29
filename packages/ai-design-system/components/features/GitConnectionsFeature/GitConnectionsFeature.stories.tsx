@@ -26,6 +26,8 @@ const noopActions = {
   onOpenRepository: () => console.log("onOpenRepository"),
   onDetectBoxes: async () => console.log("onDetectBoxes"),
   onConnectBox: (id: string) => console.log("onConnectBox", id),
+  onSelectBranch: (b: string) => console.log("onSelectBranch", b),
+  onCancel: () => console.log("onCancel"),
 };
 
 export const InstallationNeeded: Story = {
