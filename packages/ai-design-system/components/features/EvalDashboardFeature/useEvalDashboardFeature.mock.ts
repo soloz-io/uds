@@ -38,7 +38,10 @@ function advance(target: EvalImprovementTarget, e: EvalExperiment): EvalExperime
   }
   const seed = target.id.length * 31 + e.number
   running.status = "completed"
-  if (running.id === "commit") running.detail = `commit ${hex(seed)}`
+  if (running.id === "commit") {
+    running.detail = `commit ${hex(seed)}`
+    return { ...e, steps, changesUrl: `https://github.com/acme/${target.id}/compare/main...${hex(seed)}` }
+  }
   if (running.id === "build") running.detail = `pk-…@sha256:${hex(seed + 7).slice(0, 4)}`
   if (running.id === "golden") {
     const score = playedScore(target, e.changes)
@@ -51,16 +54,28 @@ function advance(target: EvalImprovementTarget, e: EvalExperiment): EvalExperime
 }
 
 /** The stage the run is at, from its targets. */
+type Target = EvalImprovement["targets"][number]
+
+/** A pack is resolved once it finished and its pull request, if any, was merged or closed (ADR-063 §7). */
+const resolved = (t: Target) => Boolean(t.finished) && (!t.pullRequest || t.prState === "merged" || t.prState === "closed")
+
+/** What the pull request's head holds: here, the head experiment, validated when it improved. */
+const headStatusOf = (t: Target): Target["headStatus"] => {
+  const head = t.experiments.find((e) => e.id === t.head)
+  return !t.pullRequest || !head || head.status !== "done" ? null : head.outcome === "improved" ? "validated" : "not-improved"
+}
+
+/** Improving until every pack is resolved; then done. */
 function stageOf(improvement: EvalImprovement): EvalImprovement["stage"] {
   const { targets } = improvement
   if (!targets.length) return improvement.stage
-  if (targets.some((t) => t.experiments.some((e) => e.status === "running"))) return "testing"
-  if (targets.some((t) => t.changes.some((c) => c.decision === "pending") || nextExperiment(t).unique)) return "proposals"
-  if (targets.some((t) => t.experiments.some((e) => e.id === t.head && e.outcome === "improved"))) return "approval"
-  return "done"
+  return targets.every(resolved) ? "done" : "proposals"
 }
 
-const withStage = (p: EvalImprovement): EvalImprovement => ({ ...p, stage: stageOf(p) })
+const withStage = (p: EvalImprovement): EvalImprovement => {
+  const targets = p.targets.map((t) => ({ ...t, headStatus: headStatusOf(t) }))
+  return { ...p, targets, stage: stageOf({ ...p, targets }) }
+}
 
 /**
  * The Evals page with the improvement run played (ADR-063 §7, §8): grading;
@@ -104,7 +119,7 @@ export function useEvalDashboardFeatureMock(options: { gitConnected?: boolean } 
             const experiments = t.experiments.map((e) => (e.status === "running" ? advance(t, e) : e))
             const opened = experiments.some((e) => e.steps[0].status === "completed")
             const pr = playedPullRequest[t.id]
-            return { ...t, experiments, pullRequest: t.pullRequest ?? (opened ? { number: pr, url: `https://github.com/acme/${t.id}/pull/${pr}` } : null) }
+            return { ...t, experiments, prState: t.prState ?? (opened ? "draft" : null), pullRequest: t.pullRequest ?? (opened ? { number: pr, url: `https://github.com/acme/${t.id}/pull/${pr}` } : null) }
           }),
         }),
       )
@@ -125,7 +140,7 @@ export function useEvalDashboardFeatureMock(options: { gitConnected?: boolean } 
     setImprovement((p) =>
       withStage({
         ...p,
-        targets: p.targets.map((t) => ({ ...t, changes: t.changes.map((c) => (c.id === id ? { ...c, decision } : c)) })),
+        targets: p.targets.map((t) => (t.finished ? t : { ...t, changes: t.changes.map((c) => (c.id === id ? { ...c, decision } : c)) })),
       }),
     )
   }, [])
@@ -161,8 +176,45 @@ export function useEvalDashboardFeatureMock(options: { gitConnected?: boolean } 
         ...p,
         targets: p.targets.map((t) => {
           const e = t.experiments.find((x) => x.id === experimentId)
-          if (t.id !== targetId || !e || e.status !== "done" || t.experiments.some((x) => x.status === "running")) return t
+          if (t.id !== targetId || !e || e.status !== "done" || e.outcome !== "improved" || t.experiments.some((x) => x.status === "running")) return t
           return { ...t, head: e.id, changes: t.changes.map((c) => ({ ...c, decision: e.changes.includes(c.number) ? "approved" : "rejected" })) }
+        }),
+      }),
+    )
+  }, [])
+
+  // A pack's endings and Return to draft (ADR-063 §7): every proposal takes a terminal state, the pack is read-only.
+  const onPackAction = React.useCallback((targetId: string, action: "submit-for-review" | "close-draft" | "finish-without-improvement" | "return-to-draft") => {
+    setImprovement((p) =>
+      withStage({
+        ...p,
+        targets: p.targets.map((t) => {
+          if (t.id !== targetId || t.finished) return t
+          if (action === "return-to-draft") return { ...t, prState: "draft" }
+          const head = t.experiments.find((e) => e.id === t.head)
+          const at = new Date().toISOString()
+          const experiments = t.experiments.map((e) => (e.status === "running" ? { ...e, status: "done" as const, cancelled: true, error: "Cancelled: pack finished" } : e))
+          if (action === "submit-for-review") {
+            return {
+              ...t,
+              experiments,
+              prState: "ready",
+              finished: { kind: "submitted", at },
+              changes: t.changes.map((c) => (head?.changes.includes(c.number) ? { ...c, decision: "submitted" as const } : { ...c, decision: "not_pursued" as const, decisionReason: "Not pursued: pack submitted" })),
+            }
+          }
+          const reason = action === "close-draft" ? "Not pursued: draft closed without submitting" : "Not pursued: pack finished without improvement"
+          return {
+            ...t,
+            experiments,
+            prState: t.pullRequest ? "closed" : t.prState,
+            finished: { kind: action === "close-draft" ? "closed_draft" : "no_improvement", at },
+            changes: t.changes.map((c) => ({
+              ...c,
+              decision: "not_pursued" as const,
+              decisionReason: action === "close-draft" && !head?.changes.includes(c.number) ? "Not pursued: pack finished" : reason,
+            })),
+          }
         }),
       }),
     )
@@ -193,6 +245,7 @@ export function useEvalDashboardFeatureMock(options: { gitConnected?: boolean } 
       onRejectChange: (id) => decide(id, "rejected"),
       onTestApproved,
       onUseExperiment,
+      onPackAction,
       onOpenPullRequest: (url) => window.open(url, "_blank", "noopener"),
       onOpenConnections: (url) => window.open(url, "_blank", "noopener"),
     },

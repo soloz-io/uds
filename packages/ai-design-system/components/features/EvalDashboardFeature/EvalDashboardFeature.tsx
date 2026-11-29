@@ -7,8 +7,9 @@ import { TurnTimeline } from "@/components/blocks/TurnTimeline"
 import { ComparisonReport } from "@/components/blocks/ComparisonReport"
 import { CandidateReview } from "@/components/composites/CandidateReview"
 import { EnhancedDataTable } from "@/components/composites/DataTable"
-import { AnnouncementBanner } from "@/components/composites/AnnouncementBanner"
-import { EvalImprovementPanel, nextExperiment } from "@/components/blocks/EvalImprovementPanel"
+import { AttentionList, type AttentionItem, type AttentionProgress } from "@/components/composites/AttentionList"
+import { ConfirmDialog } from "@/components/composites/ConfirmDialog"
+import { EvalImprovementPanel, candidateOf, nextExperiment, packEndings, getBlockedReason, type PackEndingAction } from "@/components/blocks/EvalImprovementPanel"
 import { TaskQueue } from "@/components/composites/TaskQueue"
 import { StageTrack, type StageTrackStage } from "@/components/composites/StageTrack"
 import { DYNAMIC_TABLE_SCHEMA_VERSION, dynamicTableSchema } from "ui-schema-contracts"
@@ -64,28 +65,45 @@ const OWN_VIEWS = new Set(["turns", "feedback", "rewards", "improvement"])
 
 const TARGET_LABEL: Record<string, string> = { judge: "Judge", builder: "Builder" }
 
+type ImprovementData = NonNullable<EvalDashboardFeatureData["improvement"]>
+type PackTarget = ImprovementData["targets"][number]
+
+/** A pack is resolved once it finished and its pull request, if any, was merged or closed (ADR-063 §7). */
+const packResolved = (t: PackTarget) => Boolean(t.finished) && (!t.pullRequest || t.prState === "merged" || t.prState === "closed")
+
 /**
- * The improvement's stages (ADR-063 §7), for the banner's StageTrack: where
- * each run stage sits, and whether it is work under way or the person's turn.
+ * The evaluation's milestones (ADR-063 §7): completion with counts, not one
+ * current stage. Improve and Pull requests can be in progress together.
  */
-const TRACK = ["Grading", "Review", "Proposals", "Experiments", "Pull requests"]
-const TRACK_AT: Record<string, { at: number; status: "active" | "waiting" }> = {
-  grading: { at: 0, status: "active" },
-  review: { at: 1, status: "waiting" },
-  proposing: { at: 2, status: "active" },
-  proposals: { at: 2, status: "waiting" },
-  testing: { at: 3, status: "active" },
-  approval: { at: 4, status: "waiting" },
-  done: { at: TRACK.length, status: "active" },
-  "nothing-to-improve": { at: 3, status: "active" },
-}
-function trackOf(stage: string | null): StageTrackStage[] {
-  const where = stage ? TRACK_AT[stage] : null
-  return TRACK.map((label, i) => ({
-    id: label.toLowerCase().replace(/\s+/g, "-"),
-    label,
-    status: !where ? "upcoming" : i < where.at ? "completed" : i === where.at ? where.status : "upcoming",
-  }))
+function milestonesOf(improvement: ImprovementData | null | undefined): StageTrackStage[] {
+  const stage = improvement?.stage ?? null
+  const targets = improvement?.targets ?? []
+  const running = targets.some((t) => t.experiments.some((e) => e.status === "running"))
+  const grading: StageTrackStage = { id: "grading", label: "Grading", status: !stage ? "upcoming" : stage === "grading" ? "active" : "completed" }
+  const review: StageTrackStage = { id: "review", label: "Review", status: !stage || stage === "grading" ? "upcoming" : stage === "review" ? "waiting" : "completed" }
+  let improve: StageTrackStage = { id: "improve", label: "Improve", status: "upcoming" }
+  let prs: StageTrackStage = { id: "prs", label: "Pull requests", status: "upcoming" }
+  if (stage === "proposing") improve = { ...improve, status: "active", detail: "proposing" }
+  else if (stage === "nothing-to-improve") {
+    improve = { ...improve, status: "completed", detail: "nothing to improve" }
+    prs = { ...prs, status: "completed", detail: "none" }
+  } else if (stage && stage !== "grading" && stage !== "review" && targets.length) {
+    const finished = targets.filter((t) => t.finished).length
+    improve = {
+      ...improve,
+      status: finished === targets.length ? "completed" : running ? "active" : "waiting",
+      detail: `${finished} of ${targets.length} pack${targets.length > 1 ? "s" : ""} finished`,
+    }
+    const count = (state: string) => targets.filter((t) => t.pullRequest && t.prState === state).length
+    const parts = (["ready", "draft", "merged", "closed"] as const).map((st) => (count(st) ? `${count(st)} ${st}` : null)).filter(Boolean)
+    const anyPr = targets.some((t) => t.pullRequest)
+    prs = targets.every(packResolved)
+      ? { ...prs, status: "completed", detail: parts.join(" · ") || "none" }
+      : anyPr || finished
+        ? { ...prs, status: "waiting", detail: parts.join(" · ") || undefined }
+        : prs
+  }
+  return [grading, review, improve, prs]
 }
 
 const EXPERIMENT_OUTCOME_TEXT: Record<string, string> = { improved: "Improved", unchanged: "Unchanged", degraded: "Degraded" }
@@ -161,7 +179,7 @@ export const EvalDashboardFeature = React.memo<EvalDashboardFeatureProps>(
       } finally {
         setIsDownloading(false)
       }
-    }, [actionHandlers?.onDownloadPrompt, isDownloading])
+    }, [actionHandlers, isDownloading])
 
     const selectedSession = React.useMemo(() =>
       inbox.items.find(s => s.id === inbox.selectedItemId) || null
@@ -228,7 +246,7 @@ export const EvalDashboardFeature = React.memo<EvalDashboardFeatureProps>(
     // as stories, judge and builder side by side.
     const improvement = data?.improvement
     const [selectedTargetId, setSelectedTargetId] = React.useState<string | null>(null)
-    const targets = improvement?.targets ?? []
+    const targets = React.useMemo(() => improvement?.targets ?? [], [improvement?.targets])
     // The experiment whose details show under the chart: clicking its point toggles it.
     const [selectedExperimentId, setSelectedExperimentId] = React.useState<string | null>(null)
     const selectedExperiment = React.useMemo(() => {
@@ -291,57 +309,125 @@ export const EvalDashboardFeature = React.memo<EvalDashboardFeatureProps>(
       setSelectedTargetId(id)
       setActiveTab("improvement")
     }, [])
-    const pendingTargets = targets.filter((t) => t.changes.some((c) => c.decision === "pending"))
-    const pendingCount = targets.reduce((n, t) => n + t.changes.filter((c) => c.decision === "pending").length, 0)
-    const readyTargets = targets.filter((t) => !t.experiments.some((e) => e.status === "running") && nextExperiment(t).unique)
-    const passedTargets = targets.filter((t) => t.experiments.some((e) => e.id === t.head && e.outcome === "improved"))
-    // Proposals are decided whenever they are waiting, even while another pack's experiment runs.
-    const deciding = Boolean(improvement?.targets.length)
-    const runningCount = targets.reduce((n, t) => n + t.experiments.filter((e) => e.status === "running").length, 0)
-    // One banner: the person's next action, most urgent first.
-    // The banner's state: one message, and at most one action, for where the improvement is now.
-    type BannerState = { message: string; actionText?: string; onAction?: () => void }
-    const bannerState: BannerState | null = !improvement
-      ? null
-      : improvement.stage === "review"
-        ? {
-            message: `Grading is done. Label any grade you disagree with (${improvement.review?.labelled ?? 0} labelled so far), then finish your review.`,
-            actionText: "Finish review",
-            onAction: actionHandlers?.onFinishReview,
+    // A pack ending awaiting confirmation (Submit, Close draft, Finish without improvement).
+    const [confirm, setConfirm] = React.useState<{ pack: string; action: PackEndingAction } | null>(null)
+    const packAction = React.useCallback(
+      (pack: string, action: PackEndingAction) => {
+        if (action === "return-to-draft") actionHandlers?.onPackAction?.(pack, action)
+        else setConfirm({ pack, action })
+      },
+      [actionHandlers],
+    )
+
+    // Needs your attention: every outstanding action, by pack; then the work in progress.
+    const attention = React.useMemo(() => {
+      const items: AttentionItem[] = []
+      const progress: AttentionProgress[] = []
+      if (!improvement) {
+        if (selectedSession && actionHandlers?.onTriggerEvaluation) {
+          items.push({
+            id: "evaluate",
+            group: "This session",
+            message: "Not evaluated for improvement yet: grade it, review the grades, and get proposals to test.",
+            actions: [{ label: "Evaluate", onClick: actionHandlers.onTriggerEvaluation }],
+          })
+        }
+        return { items, progress, complete: null }
+      }
+      if (improvement.stage === "grading") progress.push({ id: "grading", group: "Grading", message: "The judge is grading this session." })
+      if (improvement.stage === "proposing") progress.push({ id: "proposing", group: "Improver", message: "Reading your labels and the grades to propose changes." })
+      if (improvement.stage === "review" && actionHandlers?.onFinishReview) {
+        items.push({
+          id: "review",
+          group: "Review",
+          message: `Label any grade you disagree with (${improvement.review?.labelled ?? 0} labelled so far), then finish your review.`,
+          actions: [{ label: "Finish review", onClick: actionHandlers.onFinishReview }],
+        })
+      }
+      const needsGit = !improvement.git.connected && targets.some((t) => !t.finished && (t.changes.some((c) => c.decision === "pending") || nextExperiment(t).unique))
+      if (needsGit) {
+        items.push({
+          id: "git",
+          group: "GitHub",
+          message: "Connect this app to GitHub to start experiments: each is committed to a draft pull request and built from that commit.",
+          actions: [{ label: "Connect GitHub", onClick: () => actionHandlers?.onOpenConnections?.(improvement.git.connectionsUrl) }],
+        })
+      }
+      for (const t of targets) {
+        const pr = t.pullRequest ? `PR #${t.pullRequest.number}` : null
+        for (const e of t.experiments.filter((x) => x.status === "running")) {
+          const step = e.steps.find((st) => st.status === "running")
+          progress.push({ id: `run-${t.id}-${e.id}`, group: t.id, message: `Experiment ${e.number}${step ? ` · ${step.label}${step.detail ? ` (${step.detail})` : ""}` : ""}` })
+        }
+        if (t.finished) {
+          if (t.pullRequest && t.prState === "ready" && actionHandlers?.onOpenPullRequest) {
+            items.push({
+              id: `review-pr-${t.id}`,
+              group: t.id,
+              message: `${pr} is ready for review on GitHub.`,
+              actions: [{ label: "Review pull request", onClick: () => actionHandlers.onOpenPullRequest?.(t.pullRequest!.url) }],
+            })
           }
-        : improvement.stage === "proposing"
-          ? { message: "The improver is reading your labels and the grades to propose changes to the judge and the builder." }
-          : improvement.stage === "grading"
-            ? { message: "The judge is grading this session." }
-            : improvement.stage === "nothing-to-improve"
-              ? { message: "The improver found nothing to propose from this evaluation. Run it again after more turns or labels." }
-              : deciding && !improvement.git.connected && (pendingCount > 0 || readyTargets.length > 0)
-                ? {
-                    message: "Connect this app to GitHub before starting an experiment: the approved group is committed to a pull request, and the experiment runs on a build of that commit.",
-                    actionText: "Open Connections",
-                    onAction: () => actionHandlers?.onOpenConnections?.(improvement.git.connectionsUrl),
-                  }
-                : deciding && pendingCount > 0
-                  ? {
-                      message: `The improver proposes ${pendingCount} change${pendingCount > 1 ? "s" : ""} across ${pendingTargets.length} pack${pendingTargets.length > 1 ? "s" : ""}. Approve or reject each, then start an experiment on the approved group.`,
-                      actionText: "Review proposals",
-                      onAction: () => openTarget(pendingTargets[0].id),
-                    }
-                  : deciding && readyTargets.length > 0
-                    ? {
-                        message: `A new approved group is ready for an experiment in ${readyTargets.map((t) => t.id).join(" and ")}. Each experiment runs all golden evals, at a cost.`,
-                        actionText: "Open",
-                        onAction: () => openTarget(readyTargets[0].id),
-                      }
-                    : runningCount > 0
-                      ? { message: `${runningCount} experiment${runningCount > 1 ? "s" : ""} running. Each step's result shows in its pack.` }
-                      : passedTargets.length > 0
-                        ? {
-                            message: `${passedTargets.map((t) => `${t.id} #${t.pullRequest?.number}`).join(" and ")} ${passedTargets.length > 1 ? "score" : "scores"} higher than main on all golden evals. Review and merge on GitHub.`,
-                            actionText: "Review pull requests",
-                            onAction: () => openTarget(passedTargets[0].id),
-                          }
-                        : { message: "Every approved change has been tested. Rejected proposals stay listed; approve one to test it." }
+          continue
+        }
+        const pending = t.changes.filter((c) => c.decision === "pending").length
+        if (pending) {
+          items.push({ id: `pending-${t.id}`, group: t.id, message: `${pending} proposal${pending > 1 ? "s" : ""} await${pending > 1 ? "" : "s"} your decision.`, actions: [{ label: "Review proposals", variant: "secondary", onClick: () => openTarget(t.id) }] })
+        }
+        const next = nextExperiment(t)
+        const running = t.experiments.some((e) => e.status === "running")
+        if (next.unique && improvement.git.connected && !running && actionHandlers?.onTestApproved) {
+          items.push({
+            id: `start-${t.id}`,
+            group: t.id,
+            message: `An approved group of ${next.changes.length} change${next.changes.length > 1 ? "s" : ""} (${next.changes.map((n) => `#${n}`).join(", ")}) hasn't been tested.`,
+            actions: [{ label: `Start experiment ${next.number}`, onClick: () => { openTarget(t.id); actionHandlers.onTestApproved?.(t.id) } }],
+          })
+        }
+        // The candidate's actions live on its row in the pack's experiments table: here, only where to go.
+        const open = [{ label: "Open", variant: "secondary" as const, onClick: () => openTarget(t.id) }]
+        const usable = [...t.experiments].reverse().find((e) => e.outcome === "improved" && !getBlockedReason(t, e))
+        const endings = packEndings(t).map((e) => e.action)
+        if (endings.includes("return-to-draft")) {
+          const why = t.headStatus === "stale" ? "main changed" : t.headStatus === "diverged" ? "its head matches no experiment" : "its candidate isn't an improvement"
+          items.push({ id: `ready-${t.id}`, group: t.id, message: `${pr} was marked ready on GitHub without a validated candidate (${why}): return it to draft.`, actions: open })
+        } else if (endings.includes("submit-for-review")) {
+          const head = t.experiments.find((e) => e.id === candidateOf(t))
+          items.push({ id: `submit-${t.id}`, group: t.id, message: `${pr}'s candidate, experiment ${head?.number} (${head ? scoreText(head) : ""}), improved on main: submit it or close the draft.`, actions: open })
+        } else if (usable) {
+          items.push({ id: `use-${t.id}`, group: t.id, message: `Experiment ${usable.number} improved on main (${scoreText(usable)}) but isn't the pull request's candidate.`, actions: open })
+        } else if (endings.includes("finish-without-improvement") && !pending && !next.unique && !running) {
+          items.push({ id: `finish-${t.id}`, group: t.id, message: "No improved candidate, and nothing left to test: finish the pack.", actions: open })
+        }
+      }
+      // The pull-request stage: every pack finished, a PR still awaiting review: each such pack, with its PR.
+      if (targets.length && targets.every((t) => t.finished) && !targets.every(packResolved)) {
+        const prItems: AttentionItem[] = targets
+          .filter((t) => t.pullRequest && !packResolved(t))
+          .map((t) => ({
+            id: `pr-${t.id}`,
+            group: t.id,
+            message: `PR #${t.pullRequest!.number} is ${t.prState === "ready" ? "ready for review" : t.prState ?? "open"} on GitHub.`,
+            actions: [{ label: "Open pull request", onClick: () => actionHandlers?.onOpenPullRequest?.(t.pullRequest!.url) }],
+          }))
+        return { items: prItems, progress: [], complete: null }
+      }
+      // A pack where the person already acted on a proposal leaves the list; when every pack has, the list is hidden.
+      const acted = (t: (typeof targets)[number]) => t.changes.some((c) => c.decision !== "pending")
+      if (targets.length && targets.every(acted)) return { items: [], progress: [], complete: null }
+      const actedPacks = new Set(targets.filter(acted).map((t) => t.id))
+      const keep = <T extends { group: string }>(rows: T[]) => rows.filter((r) => !actedPacks.has(r.group))
+      items.splice(0, items.length, ...keep(items))
+      progress.splice(0, progress.length, ...keep(progress))
+      const complete =
+        improvement.stage === "done"
+          ? { title: "Evaluation complete", message: "All pack improvements and pull requests have been resolved." }
+          : improvement.stage === "nothing-to-improve"
+            ? { title: "Evaluation complete", message: "The improver found nothing to propose from this evaluation." }
+            : null
+      return { items, progress, complete }
+    }, [improvement, targets, selectedSession, actionHandlers, openTarget])
+
     // The experiments chart and the clicked experiment's details: a section of its own,
     // dragged smaller to minimize it and larger to expand it, like the page's other sections.
     const experimentsPanel: React.ReactNode = selectedSession ? (
@@ -383,16 +469,6 @@ export const EvalDashboardFeature = React.memo<EvalDashboardFeatureProps>(
             action={
               selectedExperiment.target.head === selectedExperiment.experiment.id ? (
                 <span className="text-xs text-muted-foreground">In the pull request</span>
-              ) : selectedExperiment.experiment.status === "done" && actionHandlers?.onUseExperiment ? (
-                <IconButton
-                  icon="history"
-                  variant="outline"
-                  size="sm"
-                  className="h-7 w-7 p-0"
-                  title="Use this experiment: set the pull request back to its approved group, reusing its result"
-                  disabled={selectedExperiment.target.experiments.some((e) => e.status === "running")}
-                  onClick={() => actionHandlers.onUseExperiment?.(selectedExperiment.target.id, selectedExperiment.experiment.id)}
-                />
               ) : undefined
             }
           />
@@ -401,27 +477,58 @@ export const EvalDashboardFeature = React.memo<EvalDashboardFeatureProps>(
     ) : null
     // One banner, always at the top of the session's content: where the improvement is
     // (the StageTrack) and what to do next; only its content changes with the state.
-    const sessionBanner: BannerState | null = bannerState
-      ? bannerState
-      : selectedSession && actionHandlers?.onTriggerEvaluation
-        ? {
-            message: "This session has no improvement yet. Evaluate it to grade it, review the grades, and get proposals to test.",
-            actionText: "Evaluate",
-            onAction: actionHandlers.onTriggerEvaluation,
-          }
-        : null
-    const improvementBanner: React.ReactNode = sessionBanner ? (
+    const confirmTarget = confirm ? targets.find((t) => t.id === confirm.pack) ?? null : null
+    const confirmText = (() => {
+      if (!confirm || !confirmTarget) return null
+      const pr = confirmTarget.pullRequest ? `PR #${confirmTarget.pullRequest.number}` : "its draft pull request"
+      const head = confirmTarget.experiments.find((e) => e.id === confirmTarget.head)
+      const pending = confirmTarget.changes.filter((c) => c.decision === "pending").length
+      const untested = confirmTarget.changes.filter((c) => c.decision === "approved" && !(head?.changes ?? []).includes(c.number)).map((c) => `#${c.number}`)
+      const outstanding = [pending ? `${pending} undecided proposal${pending > 1 ? "s" : ""}` : null, untested.length ? `approved changes ${untested.join(", ")} that weren't tested` : null].filter(Boolean).join(" and ")
+      if (confirm.action === "submit-for-review") {
+        return {
+          title: `Submit ${confirm.pack} for review?`,
+          description: `${pr} is marked ready for review with experiment ${head?.number}'s changes, and the pack is finished.${outstanding ? ` These won't be pursued: ${outstanding}.` : ""}`,
+          label: "Submit for review",
+          destructive: false,
+        }
+      }
+      if (confirm.action === "close-draft") {
+        return {
+          title: "Close the draft without submitting?",
+          description: `${pr} is closed and its improved candidate (experiment ${head?.number}) discarded. Every proposal becomes Not pursued, and the pack is finished.`,
+          label: "Close draft",
+          destructive: true,
+        }
+      }
+      return {
+        title: `Finish ${confirm.pack} without improvement?`,
+        description: `${confirmTarget.pullRequest ? `${pr} is closed. ` : ""}Every proposal becomes Not pursued, and the pack is finished.`,
+        label: "Finish without improvement",
+        destructive: true,
+      }
+    })()
+    // Above the session's content: the milestones, what needs the person, and the confirmation of a pack ending.
+    const improvementBanner: React.ReactNode = selectedSession ? (
       <>
-        <AnnouncementBanner
-          actionVariant="button"
-          message={sessionBanner.message}
-          actionText={sessionBanner.onAction ? sessionBanner.actionText : undefined}
-          onAction={sessionBanner.onAction}
-        />
-        {/* The stages follow the banner, in a row of their own. */}
         <div className="border-b px-4 py-1.5">
-          <StageTrack stages={trackOf(improvement?.stage ?? null)} />
+          <StageTrack stages={milestonesOf(improvement)} />
         </div>
+        <AttentionList items={attention.items} inProgress={attention.progress} complete={attention.complete} />
+        {confirm && confirmText && (
+          <ConfirmDialog
+            open
+            onOpenChange={(open) => !open && setConfirm(null)}
+            title={confirmText.title}
+            description={confirmText.description}
+            confirmLabel={confirmText.label}
+            destructive={confirmText.destructive}
+            onConfirm={() => {
+              actionHandlers?.onPackAction?.(confirm.pack, confirm.action)
+              setConfirm(null)
+            }}
+          />
+        )}
       </>
     ) : null
 
@@ -464,7 +571,11 @@ export const EvalDashboardFeature = React.memo<EvalDashboardFeatureProps>(
               onApproveChange={actionHandlers?.onApproveChange}
               onRejectChange={actionHandlers?.onRejectChange}
               onTestApproved={actionHandlers?.onTestApproved}
+              onPackAction={packAction}
               onOpenPullRequest={actionHandlers?.onOpenPullRequest}
+              selectedExperimentId={selectedExperimentId}
+              onSelectExperiment={(pack, experimentId) => toggleExperiment(`${pack}:${experimentId}`)}
+              onUseExperiment={actionHandlers?.onUseExperiment}
             />
           )
         case "rewards":

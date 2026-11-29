@@ -12,6 +12,8 @@ export interface StageTrackStage {
   id: string
   label: string
   status: StageStatus
+  /** A count or note after the label, e.g. "1 of 2 packs finished" or "1 ready · 1 draft". */
+  detail?: string
 }
 
 export interface StageTrackProps {
@@ -35,6 +37,7 @@ const ICON: Record<StageStatus, { name: string; className: string }> = {
 export const StageTrack = React.memo<StageTrackProps>(({ stages, className }) => (
   <ol className={cn("flex min-w-0 items-center gap-1 text-xs", className)} aria-label="Progress">
     {stages.map((stage, i) => {
+      // Several stages can be current at once: work proceeds on parallel tracks.
       const current = stage.status === "active" || stage.status === "waiting" || stage.status === "failed"
       return (
         <li key={stage.id} className="flex shrink-0 items-center gap-1" aria-current={current ? "step" : undefined}>
@@ -47,6 +50,7 @@ export const StageTrack = React.memo<StageTrackProps>(({ stages, className }) =>
           >
             <Icon name={ICON[stage.status].name} className={cn("h-3 w-3", ICON[stage.status].className)} aria-hidden />
             {stage.label}
+            {stage.detail && <span className="font-normal text-muted-foreground">· {stage.detail}</span>}
           </span>
         </li>
       )

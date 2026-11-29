@@ -252,6 +252,8 @@ export interface EvalDashboardFeatureActionHandlers {
    * and reuses that experiment's result: no build, no run (ADR-063 §8.9).
    */
   onUseExperiment?: (targetId: string, experimentId: string) => void;
+  /** A pack's ending, confirmed on the page, or Return to draft (ADR-063 §7). */
+  onPackAction?: (targetId: string, action: import('@/components/blocks/EvalImprovementPanel').PackEndingAction) => void;
   /** Opens a change's pull request on GitHub, to review and merge it. */
   onOpenPullRequest?: (url: string) => void;
   /** Opens the app's Connections page, to connect GitHub. */

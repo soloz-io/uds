@@ -311,6 +311,10 @@ export type { MessageMediaProps, MessageMediaLink, ExtractedMessageMedia } from 
 export { WorkspaceEmptyState, SandboxWakePane } from './WorkspaceEmptyState'
 export type { WorkspaceEmptyStateProps, SandboxWakePaneProps, WorkspaceWakeStatus } from './WorkspaceEmptyState'
 
+// AttentionList Composite
+export { AttentionList } from './AttentionList'
+export type { AttentionListProps, AttentionItem, AttentionAction, AttentionProgress } from './AttentionList'
+
 // StageTrack Composite
 export { StageTrack } from './StageTrack'
 export type { StageTrackProps, StageTrackStage, StageStatus } from './StageTrack'

@@ -31,3 +31,15 @@ export const Failed: Story = { args: { stages: stages(3, "failed") } }
 
 /** Every stage done. */
 export const Done: Story = { args: { stages: stages(5, "active") } }
+
+/** Two stages in progress at once, with counts. */
+export const InParallel: Story = {
+  args: {
+    stages: [
+      { id: "grading", label: "Grading", status: "completed" },
+      { id: "review", label: "Review", status: "completed" },
+      { id: "improve", label: "Improve", status: "waiting", detail: "0 of 2 packs finished" },
+      { id: "prs", label: "Pull requests", status: "active", detail: "1 draft" },
+    ],
+  },
+}
