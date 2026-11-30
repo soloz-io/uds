@@ -1,7 +1,7 @@
 export { DataTable } from './DataTable'
 export type { DataTableProps } from './DataTable'
 export { EnhancedDataTable } from './EnhancedDataTable'
-export type { EnhancedDataTableProps } from './EnhancedDataTable'
+export type { EnhancedDataTableProps, EnhancedRowAction } from './EnhancedDataTable'
 export { DragHandleCell } from './DragHandleCell'
 export type { DragHandleCellProps } from './DragHandleCell'
 export { DraggableRow } from './DraggableRow'

@@ -112,8 +112,9 @@ export interface EvalImprovementPanelProps {
   targets: EvalImprovementTarget[]
   /** Whether testing can run: it commits to GitHub (ADR-059). */
   gitConnected: boolean
-  /** The pack shown; defaults to the first. */
+  /** The pack open (its details); null shows the table of packs. Uncontrolled when undefined. */
   selectedTargetId?: string | null
+  /** A pack's row clicked: open its details. */
   onSelectTarget?: (targetId: string) => void
   onApproveChange?: (changeId: string) => void
   onRejectChange?: (changeId: string) => void

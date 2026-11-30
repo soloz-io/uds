@@ -2,9 +2,9 @@ import * as React from "react"
 import { Badge } from "@/components/primitives/Badge"
 import { Button } from "@/components/primitives/Button"
 import { Icon } from "@/components/primitives/Icon"
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/primitives/Table"
+import { EnhancedDataTable, type DashboardRow } from "@/components/composites/DataTable"
+import { DYNAMIC_TABLE_SCHEMA_VERSION, dynamicTableSchema } from "ui-schema-contracts"
 import { ConfirmDialog } from "@/components/composites/ConfirmDialog"
-import { ButtonSwitcher } from "@/components/composites/ButtonSwitcher"
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/primitives/DropdownMenu"
 import { CandidateReview } from "@/components/composites/CandidateReview"
 import { cn } from "@/lib/utils"
@@ -156,6 +156,35 @@ export function packStatus(t: EvalImprovementTarget): string {
   return "improving"
 }
 
+const tableSchema = (columns: Array<Record<string, unknown>>, emptyMessage: string) =>
+  dynamicTableSchema.parse({ schemaVersion: DYNAMIC_TABLE_SCHEMA_VERSION, rowKey: "id", enableRowSelection: false, enablePagination: true, emptyMessage, columns })
+
+/** The packs with proposals: one row each, opening its details. */
+const PACKS_TABLE = tableSchema(
+  [
+    { key: "pack", label: "Pack" },
+    { key: "status", label: "Status" },
+    { key: "proposals", label: "Proposals", width: 160 },
+    { key: "experiments", label: "Experiments", width: 120 },
+    { key: "pullRequest", label: "Pull request", renderType: "custom", width: 140 },
+  ],
+  "The improver hasn't proposed any change yet.",
+)
+
+/** A pack's experiments, each a candidate build. */
+const EXPERIMENTS_TABLE = tableSchema(
+  [
+    { key: "number", label: "#", width: 60 },
+    { key: "changes", label: "Changes", renderType: "custom" },
+    { key: "main", label: "main", width: 90 },
+    { key: "pullRequest", label: "Pull request", width: 110 },
+    { key: "outcome", label: "Outcome", width: 120 },
+    { key: "status", label: "Status", renderType: "status" },
+    { key: "candidate", label: "Candidate", renderType: "custom", width: 180 },
+  ],
+  "No experiment yet.",
+)
+
 const score = (s?: { passed: number; total: number } | null) => (s ? `${s.passed}/${s.total}` : "—")
 
 /** What using an experiment does, and what follows, in plain steps (the confirmation's list). */
@@ -201,102 +230,57 @@ function ExperimentsTable({
       ? "Ready"
       : "Draft"
   if (!target.experiments.length) return null
+  const group = (n: number[]) => n.map((x) => `#${x}`).join(", ")
+  const rows: DashboardRow[] = [...target.experiments].reverse().map((e) => {
+    const running = e.steps.find((st) => st.status === "running")
+    const done = e.status === "done" && !e.failed && !e.cancelled
+    const isCandidate = candidate === e.id
+    const changes = `${e.changes.length} change${e.changes.length === 1 ? "" : "s"} (${group(e.changes)})`
+    const head = target.prHead ? target.prHead.commit.slice(0, 7) : target.pullRequest ? `PR #${target.pullRequest.number}` : ""
+    return {
+      id: e.id,
+      number: e.number,
+      changes: { label: changes, href: e.changesUrl ?? "" },
+      main: done ? score(e.score?.main) : "—",
+      pullRequest: done ? score(e.score?.pullRequest) : "—",
+      outcome: done && e.outcome ? OUTCOME_TEXT[e.outcome] : "—",
+      status:
+        e.status === "running"
+          ? `Running${running ? ` · ${running.label}${running.detail ? ` (${running.detail})` : ""}` : ""}`
+          : e.cancelled
+            ? e.error ?? "Cancelled"
+            : e.failed
+              ? `Failed${e.error ? ` · ${e.error}` : ""}`
+              : "Done",
+      candidate: isCandidate ? { label: `${head} · ${state}`, href: target.prHead?.url ?? target.pullRequest?.url ?? "" } : { label: "—", href: "" },
+      // For the Select action: shown on improved experiments, disabled with the reason where it can't apply.
+      selectable: Boolean(onUse && !target.finished && done && e.outcome === "improved"),
+      blocked: getBlockedReason(target, e),
+    }
+  })
   return (
     <div className="grid gap-2">
       <div className="text-sm font-medium">Experiments</div>
-      <Table>
-        <TableHeader>
-          <TableRow>
-            <TableHead className="w-12">#</TableHead>
-            <TableHead>Changes</TableHead>
-            <TableHead className="w-20">main</TableHead>
-            <TableHead className="w-28">Pull request</TableHead>
-            <TableHead className="w-28">Outcome</TableHead>
-            <TableHead>Status</TableHead>
-            <TableHead className="w-44">Candidate</TableHead>
-            <TableHead className="w-72" />
-          </TableRow>
-        </TableHeader>
-        <TableBody>
-          {[...target.experiments].reverse().map((e) => {
-            const running = e.steps.find((st) => st.status === "running")
-            const isCandidate = candidate === e.id
-            const blocked = getBlockedReason(target, e)
-            const done = e.status === "done" && !e.failed && !e.cancelled
-            return (
-              <TableRow
-                key={e.id}
-                className={cn("cursor-pointer", selectedExperimentId === `${target.id}:${e.id}` && "bg-muted/60")}
-                onClick={() => onSelect?.(e.id)}
-                aria-selected={selectedExperimentId === `${target.id}:${e.id}`}
-              >
-                <TableCell className="font-mono">{e.number}</TableCell>
-                <TableCell onClick={(ev) => ev.stopPropagation()}>
-                  {e.changesUrl ? (
-                    <a href={e.changesUrl} target="_blank" rel="noopener noreferrer" className="underline" title="All of this candidate's changes, on GitHub">
-                      {e.changes.length} change{e.changes.length === 1 ? "" : "s"} ({e.changes.map((n) => `#${n}`).join(", ")}) ↗
-                    </a>
-                  ) : (
-                    <span>
-                      {e.changes.length} ({e.changes.map((n) => `#${n}`).join(", ")})
-                    </span>
-                  )}
-                </TableCell>
-                <TableCell>{done ? score(e.score?.main) : "—"}</TableCell>
-                <TableCell>{done ? score(e.score?.pullRequest) : "—"}</TableCell>
-                <TableCell>{done && e.outcome ? OUTCOME_TEXT[e.outcome] : "—"}</TableCell>
-                <TableCell className="max-w-xs">
-                  {e.status === "running" ? (
-                    <span className="flex items-center gap-1">
-                      <Icon name="loader-2" className="h-3 w-3 animate-spin" />
-                      Running{running ? ` · ${running.label}${running.detail ? ` (${running.detail})` : ""}` : ""}
-                    </span>
-                  ) : e.cancelled ? (
-                    <span className="text-muted-foreground">{e.error ?? "Cancelled"}</span>
-                  ) : e.failed ? (
-                    <span className="block truncate text-destructive" title={e.error ?? undefined}>
-                      Failed{e.error ? ` · ${e.error}` : ""}
-                    </span>
-                  ) : (
-                    "Done"
-                  )}
-                </TableCell>
-                <TableCell onClick={(ev) => ev.stopPropagation()}>
-                  {isCandidate ? (
-                    <span className="flex items-center gap-1">
-                      {target.prHead ? (
-                        <a href={target.prHead.url} target="_blank" rel="noopener noreferrer" className="font-mono text-xs underline" title="The pull request's head on GitHub">
-                          {target.prHead.commit.slice(0, 7)} ↗
-                        </a>
-                      ) : target.pullRequest ? (
-                        <a href={target.pullRequest.url} target="_blank" rel="noopener noreferrer" className="text-xs underline">
-                          PR #{target.pullRequest.number} ↗
-                        </a>
-                      ) : null}
-                      <Badge variant="outline" className="text-[10px]">
-                        {state}
-                      </Badge>
-                    </span>
-                  ) : (
-                    <span className="text-muted-foreground">—</span>
-                  )}
-                </TableCell>
-                <TableCell className="text-right" onClick={(ev) => ev.stopPropagation()}>
-                  <div className="flex justify-end gap-1">
-                    {onUse && !target.finished && done && e.outcome === "improved" && (
-                      <span title={blocked ?? "Make this experiment the pull request's candidate"}>
-                        <Button size="sm" variant="outline" className="h-7 text-xs" disabled={blocked !== null} onClick={() => setUseOf(e)}>
-                          Select
-                        </Button>
-                      </span>
-                    )}
-                  </div>
-                </TableCell>
-              </TableRow>
-            )
-          })}
-        </TableBody>
-      </Table>
+      <EnhancedDataTable
+        data={rows}
+        tableSchema={EXPERIMENTS_TABLE}
+        rowActions={[
+          {
+            key: "select",
+            label: "Select",
+            showLabel: true,
+            isVisible: (row) => row.selectable === true,
+            disabledReason: (row) => (typeof row.blocked === "string" ? row.blocked : null),
+          },
+        ]}
+        handlers={{
+          onRowClick: (row) => onSelect?.(String(row.id)),
+          onRowAction: (action, row) => {
+            const e = target.experiments.find((x) => x.id === row.id)
+            if (action === "select" && e) setUseOf(e)
+          },
+        }}
+      />
       {useOf && (
         <ConfirmDialog
           open
@@ -345,27 +329,46 @@ export function EvalImprovementPanel({
 }: EvalImprovementPanelProps) {
   const [ownTargetId, setOwnTargetId] = React.useState<string | null>(null)
   const [openChangeId, setOpenChangeId] = React.useState<string | null>(null)
-  const targetId = selectedTargetId ?? ownTargetId
-  const target = targets.find((t) => t.id === targetId) ?? targets[0]
-  if (!target) return <div className="p-4 text-sm text-muted-foreground">The improver hasn&apos;t proposed any change yet.</div>
+  // No pack open: the table of packs; a row opens that pack's details.
+  const targetId = selectedTargetId !== undefined ? selectedTargetId : ownTargetId
+  const target = targets.find((t) => t.id === targetId) ?? null
+  if (!targets.length) return <div className="p-4 text-sm text-muted-foreground">The improver hasn&apos;t proposed any change yet.</div>
+  if (!target) {
+    return (
+      <div className={cn("grid gap-2", className)}>
+        <div className="text-sm font-medium">Proposals</div>
+        <EnhancedDataTable
+          data={targets.map((t) => {
+            const waiting = t.changes.filter((c) => c.decision === "pending").length
+            return {
+              id: t.id,
+              pack: `${TARGET_LABEL[t.kind]} · ${t.id}`,
+              status: packStatus(t),
+              proposals: `${t.changes.length}${waiting ? ` (${waiting} to decide)` : ""}`,
+              experiments: String(t.experiments.length),
+              pullRequest: t.pullRequest ? { label: `PR #${t.pullRequest.number}`, href: t.pullRequest.url } : { label: "—", href: "" },
+            }
+          })}
+          tableSchema={PACKS_TABLE}
+          rowActions={[]}
+          handlers={{
+            onRowClick: (row) => {
+              setOwnTargetId(String(row.id))
+              onSelectTarget?.(String(row.id))
+            },
+          }}
+        />
+      </div>
+    )
+  }
 
   const next = nextExperiment(target)
   const running = target.experiments.some((e) => e.status === "running")
   const pending = target.changes.filter((c) => c.decision === "pending").length
-  const select = (id: string) => {
-    setOwnTargetId(id)
-    onSelectTarget?.(id)
-  }
 
   return (
     <div className={cn("grid gap-4", className)}>
       <div className="flex flex-wrap items-center gap-2" aria-label="Target pack">
-        <ButtonSwitcher
-          items={targets.map((t) => ({ id: t.id, name: `${TARGET_LABEL[t.kind]} · ${t.id} · ${packStatus(t)}` }))}
-          activeId={target.id}
-          onSelect={select}
-          placeholder="Select pack"
-        />
         {onPackAction && !target.finished && (() => {
           const endings = packEndings(target)
           const submit = endings.find((e) => e.action === "submit-for-review")

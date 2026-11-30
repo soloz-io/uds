@@ -9,6 +9,7 @@ import { CandidateReview } from "@/components/composites/CandidateReview"
 import { EnhancedDataTable } from "@/components/composites/DataTable"
 import { AttentionList, type AttentionItem, type AttentionProgress } from "@/components/composites/AttentionList"
 import { ConfirmDialog } from "@/components/composites/ConfirmDialog"
+import { AppBreadcrumb } from "@/components/composites/AppBreadcrumb"
 import { EvalImprovementPanel, candidateOf, nextExperiment, packEndings, getBlockedReason, type PackEndingAction } from "@/components/blocks/EvalImprovementPanel"
 import { TaskQueue } from "@/components/composites/TaskQueue"
 import { StageTrack, type StageTrackStage } from "@/components/composites/StageTrack"
@@ -430,7 +431,9 @@ export const EvalDashboardFeature = React.memo<EvalDashboardFeatureProps>(
 
     // The experiments chart and the clicked experiment's details: a section of its own,
     // dragged smaller to minimize it and larger to expand it, like the page's other sections.
-    const experimentsPanel: React.ReactNode = selectedSession ? (
+    // Not on the Experiments landing table: the graph is one pack's, so it shows once a pack is open.
+    const onExperimentsLanding = activeTab === "improvement" && !targets.some((t) => t.id === selectedTargetId)
+    const experimentsPanel: React.ReactNode = selectedSession && !onExperimentsLanding ? (
       <div className="flex h-full min-h-0 flex-col gap-2 overflow-auto px-4 py-2">
           <div className="h-56 shrink-0">
             <DashboardChart
@@ -477,6 +480,7 @@ export const EvalDashboardFeature = React.memo<EvalDashboardFeatureProps>(
     ) : null
     // One banner, always at the top of the session's content: where the improvement is
     // (the StageTrack) and what to do next; only its content changes with the state.
+    const openPack = targets.find((t) => t.id === selectedTargetId) ?? null
     const confirmTarget = confirm ? targets.find((t) => t.id === confirm.pack) ?? null : null
     const confirmText = (() => {
       if (!confirm || !confirmTarget) return null
@@ -515,6 +519,23 @@ export const EvalDashboardFeature = React.memo<EvalDashboardFeatureProps>(
           <StageTrack stages={milestonesOf(improvement)} />
         </div>
         <AttentionList items={attention.items} inProgress={attention.progress} complete={attention.complete} />
+        {/* A pack's details are open: where they sit, and the way back to the table of packs. */}
+        {activeTab === "improvement" && openPack && (
+          <div className="border-b px-4 py-1.5">
+            <AppBreadcrumb
+              items={[
+                {
+                  label: "Experiments",
+                  onClick: (ev) => {
+                    ev.preventDefault()
+                    setSelectedTargetId(null)
+                  },
+                },
+                { label: `${TARGET_LABEL[openPack.kind]} · ${openPack.id}`, isCurrentPage: true },
+              ]}
+            />
+          </div>
+        )}
         {confirm && confirmText && (
           <ConfirmDialog
             open

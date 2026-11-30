@@ -55,7 +55,20 @@ export interface EnhancedDataTableProps {
   rightActions?: React.ReactNode
   onCreateClick?: () => void
   createButtonLabel?: string
-  rowActions?: Array<{ key: string; label: string; icon?: string }>
+  rowActions?: Array<EnhancedRowAction>
+}
+
+/** A row action. The optional parts are per row: whether it shows, and why it can't be taken now. */
+export interface EnhancedRowAction {
+  key: string
+  label: string
+  icon?: string
+  /** A lone action shown as a labelled button rather than an icon. */
+  showLabel?: boolean
+  /** Whether the action applies to this row; it isn't shown where it doesn't. Defaults to every row. */
+  isVisible?: (row: DashboardRow) => boolean
+  /** Why the action can't be taken on this row now: shown disabled, saying so. Null or absent: enabled. */
+  disabledReason?: (row: DashboardRow) => string | null
 }
 
 function toRowId(row: DashboardRow, schema: DynamicTableSchema): number | string {
@@ -267,6 +280,19 @@ export function EnhancedDataTable({
 
   const renderReadonlyCell = React.useCallback((column: TableColumn, rawValue: unknown) => {
     const renderType = column.renderType ?? "text"
+
+    // custom: a { label, href } value is a link opening its URL in a new tab, without the row's own click.
+    if (renderType === "custom") {
+      const link = rawValue && typeof rawValue === "object" ? (rawValue as { label?: unknown; href?: unknown }) : { label: rawValue, href: rawValue }
+      const href = typeof link.href === "string" ? link.href : ""
+      const label = toDisplayValue(link.label ?? link.href)
+      if (!href) return <span>{label || "—"}</span>
+      return (
+        <a href={href} target="_blank" rel="noopener noreferrer" className="underline" onClick={(e) => e.stopPropagation()}>
+          {label} ↗
+        </a>
+      )
+    }
     const value = toDisplayValue(rawValue)
 
     if (renderType === "status") {
@@ -366,25 +392,31 @@ export function EnhancedDataTable({
       const iconName = singleAction.icon || (singleAction.key === "retry" ? "refresh-cw" : "more-vertical")
       dynamicColumns.push({
         id: "actions",
-        cell: ({ row }) => (
-          <Button
-            variant="ghost"
-            size="icon"
-            className="flex size-8 cursor-pointer text-muted-foreground hover:text-foreground"
-            onClick={(e) => {
-              e.stopPropagation()
-              // A lone "edit" action enters edit mode, as it does from the menu.
-              if (singleAction.key === "edit") {
-                setEditingRowId(String(toRowId(row.original, tableSchema)))
-              }
-              emitRowAction(singleAction.key, row.original)
-            }}
-            title={singleAction.label}
-            aria-label={singleAction.label}
-          >
-            <Icon name={iconName} size="sm" />
-          </Button>
-        ),
+        cell: ({ row }) => {
+          if (singleAction.isVisible && !singleAction.isVisible(row.original)) return null
+          const reason = singleAction.disabledReason?.(row.original) ?? null
+          return (
+            <span title={reason ?? singleAction.label}>
+              <Button
+                variant={singleAction.showLabel ? "outline" : "ghost"}
+                size={singleAction.showLabel ? "sm" : "icon"}
+                className={singleAction.showLabel ? "h-7 text-xs" : "flex size-8 cursor-pointer text-muted-foreground hover:text-foreground"}
+                disabled={reason !== null}
+                onClick={(e) => {
+                  e.stopPropagation()
+                  // A lone "edit" action enters edit mode, as it does from the menu.
+                  if (singleAction.key === "edit") {
+                    setEditingRowId(String(toRowId(row.original, tableSchema)))
+                  }
+                  emitRowAction(singleAction.key, row.original)
+                }}
+                aria-label={singleAction.label}
+              >
+                {singleAction.showLabel ? singleAction.label : <Icon name={iconName} size="sm" />}
+              </Button>
+            </span>
+          )
+        },
       })
     } else if (rowActions && rowActions.length > 1) {
       dynamicColumns.push({
@@ -398,9 +430,11 @@ export function EnhancedDataTable({
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end" className="w-40">
-              {rowActions.map((action) => (
+              {rowActions.filter((action) => !action.isVisible || action.isVisible(row.original)).map((action) => (
                 <DropdownMenuItem
                   key={action.key}
+                  disabled={Boolean(action.disabledReason?.(row.original))}
+                  title={action.disabledReason?.(row.original) ?? undefined}
                   onClick={() => {
                     if (action.key === "edit") {
                       setEditingRowId(String(toRowId(row.original, tableSchema)))
