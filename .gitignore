@@ -7,4 +7,4 @@ coverage/
 **/.next/
 **/dist/
 **/storybook-static/
-references
+external-references

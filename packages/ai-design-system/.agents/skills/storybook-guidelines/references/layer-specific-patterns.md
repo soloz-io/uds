@@ -581,11 +581,18 @@ export const UserOnly: Story = {
 
 ## Features Layer
 
+Templates follow the same story rules as features.
+
 ### Required Stories
 
-1. ✅ **Default** - Basic feature usage with static `args`
-2. ✅ **WithStateManagement** - Using mock hook via `render`
-3. ✅ **Behaviors file** - `FeatureName.behaviors.stories.tsx` with `play` functions
+The main stories file contains exactly these four stories, and no others:
+
+1. ✅ **Default** - Basic usage with static `args`
+2. ✅ **Empty** - No data, static `args`
+3. ✅ **Error** - A failure the component reports, static `args`
+4. ✅ **WithStateManagement** - Using mock hook via `render`; the only story with state
+
+Every other story — scenarios, variants, states, walkthroughs — goes in the **Behaviors file** (`Name.behaviors.stories.tsx`, `play` functions, `args` + `fn()`).
 
 ### Required Files
 
@@ -699,7 +706,7 @@ export const SomeBehavior: Story = {
 
 ### WithStateManagement Pattern
 
-Use `render` with mock hook only for `WithStateManagement` and stories that need live state:
+Use `render` with mock hook only for `WithStateManagement`. No other story uses the mock hook or holds state:
 
 ```tsx
 export const WithStateManagement: Story = {
@@ -773,12 +780,14 @@ export const Empty: Story = {
 }
 ```
 
-### Features Checklist
+### Features and Templates Checklist
 
 - [ ] Component accepts **individual props** (not a `hook` object)
 - [ ] All props have sensible defaults (especially arrays: `nodes = []`)
-- [ ] `Default` story uses `args` (not `render`)
-- [ ] `WithStateManagement` story uses `render` with mock hook
+- [ ] Main stories file has exactly `Default`, `Empty`, `Error` and `WithStateManagement` — no others
+- [ ] `Default`, `Empty` and `Error` use `args` (not `render`)
+- [ ] `WithStateManagement` story uses `render` with mock hook, keeps its export name, and is the only story with state
+- [ ] Every other story is in the Behaviors file
 - [ ] `FeatureName.behaviors.stories.tsx` exists with `play` functions
 - [ ] Behaviors stories use `args` + `fn()` (not mock hooks)
 - [ ] Meta uses `satisfies Meta<typeof Component>` syntax
@@ -799,7 +808,8 @@ export const Empty: Story = {
 | AI Elements | ✅ | ✅ | ❌ | ✅ | ❌ | Optional | ❌ |
 | Composites | ✅ | Optional | ❌ | Optional | ❌ | Optional | ❌ |
 | Blocks | ✅ | Optional | ❌ | Optional | ❌ | Optional | ❌ |
-| Features | ✅ | Optional | ❌ | Optional | ❌ | Optional | ✅ |
+| Features | ✅ | ❌ (Behaviors) | ❌ | Empty, Error only | ❌ | ❌ (Behaviors) | ✅ |
+| Templates | ✅ | ❌ (Behaviors) | ❌ | Empty, Error only | ❌ | ❌ (Behaviors) | ✅ |
 
 ### Layout by Layer
 
@@ -808,3 +818,4 @@ export const Empty: Story = {
 - **Composites**: `padded`
 - **Blocks**: `fullscreen` or `padded`
 - **Features**: `fullscreen`
+- **Templates**: `fullscreen`

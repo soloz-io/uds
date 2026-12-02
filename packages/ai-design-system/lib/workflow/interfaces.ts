@@ -9,6 +9,7 @@ import type { SpecialistNodeData } from "@/components/composites/SpecialistNode"
 import type { SpatialContainerNodeData } from "@/components/composites/SpatialContainerNode";
 import type { DevicePreviewNodeData } from "@/components/composites/DevicePreviewNode";
 import type { AgentAnnotationNodeData } from "@/components/composites/AgentAnnotation";
+import type { GroupNodeData } from "@/components/composites/GroupNode";
 
 export type WorkflowNodeData =
   | StateNodeData
@@ -19,7 +20,8 @@ export type WorkflowNodeData =
   | SpecialistNodeData
   | SpatialContainerNodeData
   | DevicePreviewNodeData
-  | AgentAnnotationNodeData;
+  | AgentAnnotationNodeData
+  | GroupNodeData;
 export type WorkflowNode = Node<WorkflowNodeData>;
 
 export interface WorkflowEdge {

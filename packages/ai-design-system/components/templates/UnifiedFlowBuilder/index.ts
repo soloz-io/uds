@@ -1,12 +1,13 @@
 export { UnifiedFlowBuilder } from "./UnifiedFlowBuilder";
 export type {
-  UnifiedFlowBuilderProps,
+  FlowEdge,
   FlowGraph,
   FlowNode,
-  FlowEdge,
-  FlowInspection,
-  FlowNavigation,
+  TwinInspection,
+  TwinLevel,
+  TwinPlace,
+  UnifiedFlowBuilderProps,
 } from "./UnifiedFlowBuilder";
 export type * from "./useUnifiedFlowBuilder.d";
 export { useUnifiedFlowBuilderMock } from "./useUnifiedFlowBuilder.mock";
-export * from "./UnifiedFlowBuilder.mocks";
+export type { TwinPhase } from "./useUnifiedFlowBuilder.mock";

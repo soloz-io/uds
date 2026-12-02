@@ -45,7 +45,9 @@ export function WorkflowToolbarActions({
                 onClick={action.onClick}
                 size="icon"
                 title={action.title}
-                variant="secondary"
+                aria-label={action.title}
+                {...(action.active !== undefined ? { "aria-pressed": action.active } : {})}
+                variant={action.active ? "default" : "secondary"}
               >
                 {action.loading ? (
                   <Icon name="loader-2" size="sm" className="animate-spin" />

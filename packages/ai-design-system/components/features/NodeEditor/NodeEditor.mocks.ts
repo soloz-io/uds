@@ -236,3 +236,33 @@ export const mockBreadcrumbs = [
   { id: "order-workflow", label: "Order workflow" },
 ];
 
+
+/** Two groups of cards; a directional edge joins an action to the card it acts on, and an association joins two cards */
+export const mockGroupNodes: WorkflowNode[] = [
+  {
+    id: "people",
+    type: "cardGroup",
+    position: { x: 0, y: 0 },
+    data: {
+      type: "cardGroup", label: "Actors", icon: "user", tone: "chart-4",
+      cards: [{ id: "customer", title: "Customer", icon: "user", definition: "Someone who buys.", sections: [{ id: "actions", label: "Actions", rows: [{ id: "customer.order", label: "Place order", icon: "play" }] }] }],
+    },
+  },
+  {
+    id: "objects",
+    type: "cardGroup",
+    position: { x: 400, y: 0 },
+    data: {
+      type: "cardGroup", label: "Business objects", icon: "box", tone: "chart-1",
+      cards: [
+        { id: "order", title: "Order", icon: "box", definition: "A request to buy.", sections: [{ id: "properties", label: "Properties", rows: [{ id: "order#id", label: "id", caption: "string", icon: "hexagon" }] }] },
+        { id: "invoice", title: "Invoice", icon: "box", definition: "A bill for an order." },
+      ],
+    },
+  },
+];
+
+export const mockGroupEdges: WorkflowEdge[] = [
+  { id: "places", source: "people", target: "objects", sourceHandle: "customer.order:out", targetHandle: "order:in", type: "flow" },
+  { id: "bills", source: "objects", target: "objects", sourceHandle: "invoice:out", targetHandle: "order#id:in", type: "association" },
+];

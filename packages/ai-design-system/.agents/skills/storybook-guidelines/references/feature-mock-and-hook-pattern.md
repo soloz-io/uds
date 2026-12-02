@@ -74,7 +74,7 @@ export function useMyFeature(): UseMyFeatureReturn;
 
 ## 2. Mock Hook — `useMyFeature.mock.ts`
 
-A fully working React hook that simulates realistic behavior using `useState` and `useCallback`. Used only in `WithStateManagement` stories.
+A fully working React hook that simulates realistic behavior using `useState` and `useCallback`. Used only in the `WithStateManagement` story — the only story with state. The same pattern applies to templates.
 
 ```ts
 import { useState, useCallback } from "react";

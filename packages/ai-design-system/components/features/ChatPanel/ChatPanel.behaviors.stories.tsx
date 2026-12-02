@@ -473,3 +473,19 @@ export const LongMessageContentHandled: Story = {
     expect(messageText).toBeVisible()
   },
 }
+
+/** With the file-change controls hidden, the changes show but cannot be approved or rejected from the review */
+export const FileChangeActionsHidden: Story = {
+  args: {
+    messages: reviewStateMessages,
+    fileChanges: sampleFileChanges,
+    hideFileChangeActions: true,
+    onApprove: fn(),
+    onReject: fn(),
+  },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    await expect(canvas.queryByRole('button', { name: /approve all/i })).toBeNull()
+    await expect(canvas.queryByRole('button', { name: /reject all/i })).toBeNull()
+  },
+}

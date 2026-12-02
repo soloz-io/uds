@@ -157,3 +157,16 @@ interface WorkflowBuilderProps {
 ## References
 
 See `.kiro/skills/storybook-guidelines/references/feature-mock-and-hook-pattern.md`
+
+## Selection, side panel and agent panel
+
+| Prop | Meaning |
+|---|---|
+| `selection` | The selected node, and the item (a group's card or row) when one is selected. The edges that touch it (for a group item, its whole card) are highlighted |
+| `onRowSelect` | An item of a group was selected: `(nodeId, itemId)` |
+| `revealed`, `focus`, `onReveal` | Progressive disclosure on group canvases: the cards shown (`<groupNodeId>|<cardId>`), and › / ‹ on the focused card or row asking to show what it leads to or hide it again (each only where there is something to show or hide). Only the focused card shows its rows; edges are drawn only between shown cards of expanded groups; a partly shown group reads "<shown> of <total>"; columns with nothing shown are closed up |
+| Selection-only edges | An edge whose data has `onSelection: true` is drawn only while the selection touches it |
+| Group collapse | The editor holds which groups and cards are collapsed; a group's data gives the initial state |
+| `sidePanel` | Docked beside the canvas, e.g. an inspector |
+| `agentPanel` | The agent's chat. The toolbar's chat button (`message-circle`, "Ask the agent" / "Hide the agent") opens and closes it beside the canvas, as EvalDashboardFeature's agent panel does |
+| `agentPanelAttention` | Opens the agent panel when it becomes true, e.g. when the agent asks for approval |

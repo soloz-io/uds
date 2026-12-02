@@ -77,10 +77,26 @@ export interface MyFeatureProps {
 }
 ```
 
-### 4. Features MUST have a `Behaviors` stories file
+### 4. Features and templates MUST have a `Behaviors` stories file
 
-Every feature needs `FeatureName.behaviors.stories.tsx` with `title: 'Features/FeatureName/Behaviors'`.
-Without it, Storybook shows a different sidebar icon for the feature.
+Every feature needs `FeatureName.behaviors.stories.tsx` with `title: 'Features/FeatureName/Behaviors'`,
+and every template needs `TemplateName.behaviors.stories.tsx` with `title: 'Templates/TemplateName/Behaviors'`.
+Without it, Storybook shows a different sidebar icon for the component.
+
+### 4a. Features and templates have exactly four stories outside Behaviors
+
+The main stories file (`FeatureName.stories.tsx` / `TemplateName.stories.tsx`) contains exactly these four stories, and no others:
+
+| Story | What it shows | How |
+|---|---|---|
+| `Default` | Basic usage with realistic data | `args` only |
+| `Empty` | No data | `args` only |
+| `Error` | A failure the component reports | `args` only |
+| `WithStateManagement` | The component driven by its mock hook | `render` with the mock hook |
+
+- **Every other story goes in the Behaviors file**: scenarios, variants, states, selections, walkthroughs.
+- **All state management is in `WithStateManagement` only.** It is the only story that uses `render` with the mock hook. No other story, in either file, uses the mock hook or holds state.
+- `WithStateManagement` uses its export name as its display name. Never rename it with `name:`.
 
 ### 5. Behaviors stories use `args` + `fn()` — not mock hooks
 
@@ -419,15 +435,20 @@ argTypes: {
 - Multiple variations
 - Real-world data examples
 
-### For Features
+### For Features and Templates
 
-**REQUIRED stories:**
-1. ✅ `Default` - Basic usage
-2. ✅ `WithStateManagement` - Using mock hooks
+**REQUIRED stories in the main stories file — these four and no others (rule 4a):**
+1. ✅ `Default` - Basic usage (`args`)
+2. ✅ `Empty` - No data (`args`)
+3. ✅ `Error` - A failure the component reports (`args`)
+4. ✅ `WithStateManagement` - Using the mock hook (`render`); the only story with state
+
+**Everything else** goes in `Name.behaviors.stories.tsx`, with `args` + `fn()` and `play` functions.
 
 **REQUIRED files:**
-- `useFeatureName.d.ts` - Hook contract
-- `useFeatureName.mock.ts` - Mock implementation
+- `useName.d.ts` - Hook contract
+- `useName.mock.ts` - Mock implementation
+- `Name.behaviors.stories.tsx` - Behavior stories
 
 ## Story Patterns
 
@@ -842,7 +863,7 @@ export const Default: Story = {
 **REQUIRED:**
 - All primitives MUST have `.stories.tsx`
 - All blocks MUST have `.stories.tsx`
-- Features MUST have `WithStateManagement` story
+- Features and templates MUST have `Default`, `Empty`, `Error` and `WithStateManagement` stories, and no others outside Behaviors
 
 **Validation:**
 ```bash

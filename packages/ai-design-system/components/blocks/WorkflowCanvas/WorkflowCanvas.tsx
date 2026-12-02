@@ -24,6 +24,7 @@ import { SpecialistNode } from "@/components/composites/SpecialistNode";
 import { SpatialContainerNode } from "@/components/composites/SpatialContainerNode";
 import { DevicePreviewNode } from "@/components/composites/DevicePreviewNode";
 import { AgentAnnotation } from "@/components/composites/AgentAnnotation";
+import { GroupNode } from "@/components/composites/GroupNode";
 import type { WorkflowCanvasProps, WorkflowEdge } from "@/lib/workflow/interfaces";
 import "@xyflow/react/dist/style.css";
 
@@ -32,6 +33,8 @@ const edgeTypes = {
   animated: Edge.Animated,
   temporary: Edge.Temporary,
   relationship: Edge.Relationship,
+  flow: Edge.Flow,
+  association: Edge.Association,
 };
 
 const nodeTypes = {
@@ -44,6 +47,7 @@ const nodeTypes = {
   spatialContainer: SpatialContainerNode,
   devicePreview: DevicePreviewNode,
   agentAnnotation: AgentAnnotation,
+  cardGroup: GroupNode,
 };
 
 function WorkflowCanvasInner({

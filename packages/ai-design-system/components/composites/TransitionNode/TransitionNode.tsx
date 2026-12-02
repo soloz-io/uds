@@ -31,7 +31,6 @@ export type TransitionNodeConfig = {
 export type TransitionActionStepMeta = {
   stepId?: string;
   actionType?: string;
-  delegatesToPack?: string;
   config?: Record<string, unknown>;
 };
 
@@ -84,20 +83,9 @@ function collectActionSteps(data: TransitionNodeData): TransitionActionStepMeta[
   return steps;
 }
 
+/** Agent work is a step that names its agent pack in `config.pack`, the runtime address; nothing else is. */
 export function isAgentExecutingTransition(data: TransitionNodeData): boolean {
-  const steps = collectActionSteps(data);
-  return steps.some((step) => {
-    if (step.delegatesToPack) return true;
-    const actionType = typeof step.actionType === "string" ? step.actionType : "";
-    if (
-      actionType.endsWith("/send-message") ||
-      actionType.startsWith("agent/") ||
-      actionType.startsWith("ai-gateway/")
-    ) {
-      return true;
-    }
-    return Boolean(step.config && "definitionRef" in step.config && step.config.definitionRef);
-  });
+  return collectActionSteps(data).some((step) => typeof step.config?.pack === "string" && step.config.pack.length > 0);
 }
 
 export function resolveTransitionIcon(data: TransitionNodeData): string {

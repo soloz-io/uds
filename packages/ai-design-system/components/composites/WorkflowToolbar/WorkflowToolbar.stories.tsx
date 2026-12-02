@@ -98,6 +98,16 @@ export const Default: Story = {
 };
 
 /**
+ * A toggle action that is on (e.g. an open panel): drawn filled and announced as pressed.
+ */
+export const ActiveToggle: Story = {
+  args: {
+    workflowName: "My Workflow",
+    actionGroups: [[{ id: "agent", icon: "message-circle", title: "Hide the agent", active: true }]],
+  },
+};
+
+/**
  * New workflow (not saved yet)
  */
 export const NewWorkflow: Story = {

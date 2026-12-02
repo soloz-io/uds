@@ -1,8 +1,9 @@
 "use client";
 
-import { useMemo } from "react";
+import { useMemo, useState, type ReactNode } from "react";
 import { WorkflowToolbar, WorkflowToolbarActions } from "@/components/composites/WorkflowToolbar";
 import { WorkflowCanvas } from "@/components/blocks/WorkflowCanvas";
+import { SectionLayout } from "@/components/blocks/SectionLayout";
 import { AppBreadcrumb } from "@/components/composites/AppBreadcrumb";
 import { GraphStatusBanner, type GraphStatusBannerProps } from "@/components/composites/GraphStatusBanner";
 import type { WorkflowNode, WorkflowEdge } from "@/components/blocks/WorkflowCanvas";
@@ -91,7 +92,71 @@ export interface NodeEditorProps {
 
   /** Forwarded to WorkflowCanvas — change this value to trigger a fitView(). */
   fitViewSignal?: string | number;
+
+  /**
+   * The selected node, and the item (a group's card or row) when one is
+   * selected. The edges that touch the selection (for a group item, its whole
+   * card) are highlighted, and the nodes and items they reach. An edge whose
+   * data has `onSelection: true` is drawn only while the selection touches it.
+   */
+  selection?: NodeEditorSelection | null;
+  /** An item (card or row) of a group node was selected */
+  onRowSelect?: (nodeId: string, rowId: string) => void;
+
+  /**
+   * Progressive disclosure on group canvases: the cards shown, as
+   * `<groupNodeId>|<cardId>`. Absent shows every card. When given, only the
+   * selection's card shows its rows; the others show their title, and edges are
+   * drawn only between shown cards of expanded groups.
+   */
+  revealed?: string[];
+  /** The focused card (it shows its rows and ‹ ›); defaults to the selection's card */
+  focus?: NodeEditorSelection | null;
+  /** › or ‹ on the focused card or row: show what it leads to, or hide it again */
+  onReveal?: (action: "show" | "hide", nodeId: string, itemId: string) => void;
+
+  /** Docked beside the canvas, e.g. an inspector of the selection */
+  sidePanel?: ReactNode;
+  /**
+   * The agent's chat. A toolbar button opens and closes it beside the canvas;
+   * absent hides both.
+   */
+  agentPanel?: ReactNode;
+  /** Opens the agent panel when it becomes true, e.g. when the agent asks for something */
+  agentPanelAttention?: boolean;
 }
+
+/** A selected node, and the item (a group's card or row) when one is selected. */
+export interface NodeEditorSelection {
+  nodeId: string;
+  /** A card or row of a group node */
+  rowId?: string;
+}
+
+type GroupData = {
+  type: "cardGroup";
+  collapsed?: boolean;
+  collapsedCardIds?: string[];
+  cards: Array<{ id: string }>;
+  onCollapsedChange?: (collapsed: boolean) => void;
+  onCardCollapsedChange?: (cardId: string, collapsed: boolean) => void;
+  selectedId?: string;
+  highlightedIds?: string[];
+  onSelect?: (id: string) => void;
+  focusedCardId?: string;
+  expandableIds?: string[];
+  collapsibleIds?: string[];
+  onShowDownstream?: (id: string) => void;
+  onHideDownstream?: (id: string) => void;
+};
+
+type GroupCard = { id: string; sections?: Array<{ rows: Array<{ id: string }> }> };
+
+/** The item a group handle belongs to (`<id>:in` / `<id>:out`). */
+const itemOf = (handle: string | null | undefined) => (handle ? handle.replace(/:(in|out)$/, "") : undefined);
+
+/** An end of an edge: a node, and the item of a group when the edge attaches to one. */
+
 
 function statusToGlow(status: string): HighlightStatus | null {
   switch (status) {
@@ -140,7 +205,27 @@ export function NodeEditor({
   nodeActions,
   topCenter,
   fitViewSignal,
+  selection,
+  onRowSelect,
+  revealed,
+  focus,
+  onReveal,
+  sidePanel,
+  agentPanel,
+  agentPanelAttention,
 }: NodeEditorProps) {
+  const attention = Boolean(agentPanelAttention);
+  const [showAgent, setShowAgent] = useState(attention);
+  const [prevAttention, setPrevAttention] = useState(attention);
+  // Asking opens the panel the question is in.
+  if (attention !== prevAttention) {
+    setPrevAttention(attention);
+    if (attention) setShowAgent(true);
+  }
+  // Groups and cards the viewer collapsed or expanded, over what their data says.
+  const [collapsed, setCollapsed] = useState<Record<string, boolean>>({});
+  const [collapsedCards, setCollapsedCards] = useState<Record<string, boolean>>({});
+
   const highlightedNodes = useMemo(
     () => {
       const statusGlows: Record<string, HighlightStatus> = {};
@@ -153,7 +238,7 @@ export function NodeEditor({
         const glow: HighlightStatus | undefined =
           statusGlows[n.id] ??
           (nodeActions?.[n.id]?.some((a) => a.switcher) ? 'pending' : undefined) ??
-          (statusToGlow(n.data?.status ?? '') || undefined);
+          (statusToGlow((n.data as { status?: string } | undefined)?.status ?? '') || undefined);
 
         const actions = nodeActions?.[n.id];
 
@@ -171,6 +256,126 @@ export function NodeEditor({
     },
     [nodes, nodeStatuses, nodeActions],
   );
+  // What group canvases add: progressive disclosure, collapse, and the selection's edges highlighted.
+  const view = useMemo(() => {
+    // Without a selection or group nodes there is nothing to add: the canvas gets exactly what it was given.
+    if (!selection?.nodeId && !focus?.nodeId && !highlightedNodes.some((n: WorkflowNode) => n.type === "cardGroup")) {
+      return { nodes: highlightedNodes, edges };
+    }
+    const nodeId = selection?.nodeId;
+    const itemId = selection?.rowId;
+
+    // The card each item of each group belongs to.
+    const cardOf = new Map<string, string>();
+    for (const n of highlightedNodes) {
+      if (n.type !== "cardGroup") continue;
+      for (const c of (n.data as GroupData).cards as GroupCard[]) {
+        cardOf.set(`${n.id}|${c.id}`, c.id);
+        for (const s of c.sections ?? []) for (const r of s.rows) cardOf.set(`${n.id}|${r.id}`, c.id);
+      }
+    }
+    const selectedCard = nodeId && itemId ? cardOf.get(`${nodeId}|${itemId}`) : undefined;
+    const focusNode = focus?.nodeId ?? (selectedCard ? nodeId : undefined);
+    const focusCard = focus?.nodeId && focus.rowId ? cardOf.get(`${focus.nodeId}|${focus.rowId}`) : selectedCard;
+    const shown = revealed ? new Set(revealed) : undefined;
+    const isCollapsed = (n: string) => {
+      const node = highlightedNodes.find((x: WorkflowNode) => x.id === n);
+      return node?.type === "cardGroup" && Boolean(collapsed[n] ?? (node.data as GroupData).collapsed);
+    };
+    // An edge end is visible when its node is not a group, or its card is shown in an expanded group.
+    const visibleEnd = (n: string, handle: string | null | undefined) => {
+      const card = cardOf.get(`${n}|${itemOf(handle) ?? ""}`);
+      if (card === undefined) return true;
+      return !isCollapsed(n) && (!shown || shown.has(`${n}|${card}`));
+    };
+    // The selection's edges: for a group item, every edge of its card.
+    const touchesEnd = (n: string, handle: string | null | undefined) =>
+      n === nodeId && (!itemId || (selectedCard !== undefined ? cardOf.get(`${n}|${itemOf(handle) ?? ""}`) === selectedCard : itemOf(handle) === itemId));
+    const path = new Set(edges.filter((e) => Boolean(nodeId) && (touchesEnd(e.source, e.sourceHandle) || touchesEnd(e.target, e.targetHandle))).map((e) => e.id));
+
+    const reachedItems = new Map<string, Set<string>>();
+    const reachedNodes = new Set<string>();
+    for (const e of edges) {
+      if (!path.has(e.id)) continue;
+      for (const [node, handle] of [[e.source, e.sourceHandle], [e.target, e.targetHandle]] as const) {
+        if (touchesEnd(node, handle)) continue;
+        const item = itemOf(handle);
+        if (item) reachedItems.set(node, (reachedItems.get(node) ?? new Set()).add(item));
+        else reachedNodes.add(node);
+      }
+    }
+    // For each item of the focused card: the cards it leads to (for the card itself, through any of its items).
+    const leadsTo = (n: string, item: string) => {
+      const isCard = cardOf.get(`${n}|${item}`) === item;
+      return edges
+        .filter((e) => e.source === n && (isCard ? cardOf.get(`${n}|${itemOf(e.sourceHandle) ?? ""}`) === item : itemOf(e.sourceHandle) === item))
+        .flatMap((e) => {
+          const card = cardOf.get(`${e.target}|${itemOf(e.targetHandle) ?? ""}`);
+          return card ? [`${e.target}|${card}`] : [];
+        });
+    };
+    // Columns no shown group occupies are closed up, keeping the column order and spacing.
+    const groupXs = [...new Set(highlightedNodes.filter((n: WorkflowNode) => n.type === "cardGroup").map((n: WorkflowNode) => n.position.x))].sort((a, b) => a - b);
+    const columnStep = groupXs.length > 1 ? Math.min(...groupXs.slice(1).map((x, i) => x - groupXs[i]!)) : 0;
+    const shownXs = shown
+      ? [...new Set(highlightedNodes.filter((n: WorkflowNode) => n.type === "cardGroup" && ((n.data as GroupData).cards as GroupCard[]).some((c) => shown.has(`${n.id}|${c.id}`))).map((n: WorkflowNode) => n.position.x))].sort((a, b) => a - b)
+      : [];
+    const compactX = (x: number) => (shown && columnStep ? (groupXs[0] ?? 0) + shownXs.indexOf(x) * columnStep : x);
+
+    const viewNodes = highlightedNodes.flatMap((n: WorkflowNode) => {
+      if (n.type !== "cardGroup") {
+        if (!nodeId) return [n];
+        return [{ ...n, selected: n.id === nodeId || reachedNodes.has(n.id) }];
+      }
+      const data = n.data as GroupData;
+      const cards = shown ? (data.cards as GroupCard[]).filter((c) => shown.has(`${n.id}|${c.id}`)) : (data.cards as GroupCard[]);
+      if (!cards.length) return [];
+      const cardCollapse = (cardId: string) => collapsedCards[`${n.id}|${cardId}`];
+      const focusedHere = n.id === focusNode ? focusCard : undefined;
+      const focusedItems = focusedHere
+        ? [focusedHere, ...((cards.find((c) => c.id === focusedHere)?.sections ?? []).flatMap((s) => s.rows.map((r) => r.id)))]
+        : [];
+      const downstream = new Map(focusedItems.map((item) => [item, leadsTo(n.id, item)]));
+      return [
+        {
+          ...n,
+          position: { ...n.position, x: compactX(n.position.x) },
+          data: {
+            ...data,
+            cards,
+            total: data.cards.length,
+            collapsed: collapsed[n.id] ?? data.collapsed,
+            onCollapsedChange: (c: boolean) => setCollapsed((prev) => ({ ...prev, [n.id]: c })),
+            collapsedCardIds: cards.map((c) => c.id).filter((id) => cardCollapse(id) ?? (data.collapsedCardIds ?? []).includes(id)),
+            onCardCollapsedChange: (cardId: string, c: boolean) => setCollapsedCards((prev) => ({ ...prev, [`${n.id}|${cardId}`]: c })),
+            selectedId: n.id === nodeId ? itemId : undefined,
+            highlightedIds: [...(reachedItems.get(n.id) ?? [])],
+            onSelect: onRowSelect ? (id: string) => onRowSelect(n.id, id) : undefined,
+            // With progressive disclosure, only the focused card shows its rows (none is focused until one is selected).
+            ...(shown ? { focusedCardId: focusedHere ?? "" } : {}),
+            ...(shown && onReveal && focusedHere
+              ? {
+                  expandableIds: focusedItems.filter((item) => downstream.get(item)!.some((c) => !shown.has(c))),
+                  collapsibleIds: focusedItems.filter((item) => downstream.get(item)!.some((c) => shown.has(c))),
+                  onShowDownstream: (id: string) => onReveal("show", n.id, id),
+                  onHideDownstream: (id: string) => onReveal("hide", n.id, id),
+                }
+              : {}),
+          },
+        } as WorkflowNode,
+      ];
+    });
+    // Curved edges show the path themselves; other edges are animated along it.
+    // An edge marked `onSelection` is drawn only while the selection touches it.
+    const viewEdges = edges
+      .filter((e) => visibleEnd(e.source, e.sourceHandle) && visibleEnd(e.target, e.targetHandle))
+      .filter((e) => !(e.data as { onSelection?: boolean } | undefined)?.onSelection || path.has(e.id))
+      .map((e) =>
+        !path.has(e.id) ? e : e.type === "flow" || e.type === "association" ? { ...e, data: { ...(e.data ?? {}), highlighted: true } } : { ...e, type: "animated" }
+      );
+    return { nodes: viewNodes, edges: viewEdges };
+  }, [highlightedNodes, edges, selection, onRowSelect, revealed, focus, onReveal, collapsed, collapsedCards]);
+
   const defaultActionGroups: ToolbarAction[][] = [
     [
       { id: "undo", icon: "undo-2", title: "Undo", onClick: onUndo, disabled: !canUndo },
@@ -182,22 +387,24 @@ export function NodeEditor({
   let allActionGroups: ToolbarAction[][] = [];
   if (extraActions) allActionGroups = [...allActionGroups, ...extraActions];
   if (!hideDefaultActions) allActionGroups = [...allActionGroups, ...defaultActionGroups];
+  if (agentPanel) {
+    allActionGroups = [
+      ...allActionGroups,
+      [{ id: "agent", icon: "message-circle", title: showAgent ? "Hide the agent" : "Ask the agent", active: showAgent, onClick: () => setShowAgent(!showAgent) }],
+    ];
+  }
 
   const showTopLeftToolbar = (!hideWorkflowName && workflowName) || (versions && versions.length > 0);
   const hasBreadcrumbs = Boolean(breadcrumbs && breadcrumbs.length > 0);
 
-  return (
-    <div
-      className={cn("relative h-screen w-full", className)}
-      data-testid="workflow-builder"
-    >
+  const canvas = (
       <WorkflowCanvas
         className="h-full w-full"
-        edges={edges}
+        edges={view.edges}
         interactive={interactive}
         panOnDrag={panOnDrag}
         selectionOnDrag={selectionOnDrag}
-        nodes={highlightedNodes}
+        nodes={view.nodes}
         showMinimap={showMinimap}
         fitViewSignal={fitViewSignal}
         topLeft={
@@ -242,6 +449,47 @@ export function NodeEditor({
         onNodeDoubleClick={onNodeDoubleClick}
         onEdgeClick={onEdgeClick}
       />
+  );
+
+  // Without panels the editor is exactly the canvas, as it has always been.
+  if (!sidePanel && !agentPanel) {
+    return (
+      <div
+        className={cn("relative h-screen w-full", className)}
+        data-testid="workflow-builder"
+      >
+        {canvas}
+      </div>
+    );
+  }
+
+  const main = (
+    <div className="flex h-full min-w-0 flex-1">
+      <div className="relative h-full min-w-0 flex-1">{canvas}</div>
+      {sidePanel}
+    </div>
+  );
+
+  return (
+    <div className={cn("relative flex h-screen w-full overflow-hidden", className)} data-testid="workflow-builder">
+      {agentPanel ? (
+        // The agent's chat beside the canvas, as EvalDashboardFeature's agent panel: resizable, 30% by default.
+        <SectionLayout
+          dragHandleColor="border"
+          orientation="horizontal"
+          resizable={true}
+          padded={false}
+          className="h-full w-full"
+          sections={[
+            { id: "canvas", defaultSize: showAgent ? 70 : 100, minSize: 50, content: main },
+            ...(showAgent
+              ? [{ id: "agent", defaultSize: 30, minSize: 25, maxSize: 50, content: <div className="flex h-full min-h-0 flex-col border-l" data-testid="node-editor-agent-panel">{agentPanel}</div> }]
+              : []),
+          ]}
+        />
+      ) : (
+        main
+      )}
     </div>
   );
 }

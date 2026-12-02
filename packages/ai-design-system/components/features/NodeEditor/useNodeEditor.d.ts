@@ -35,6 +35,10 @@ export interface UseNodeEditorReturn {
   onRedo: () => void;
   onWorkflowSelect: (workflowId: string) => void;
 
+  // Selection: what is selected (its path is highlighted), and a container row being selected
+  selection?: { nodeId: string; rowId?: string } | null;
+  onRowSelect?: (nodeId: string, rowId: string) => void;
+
   // Workflow list
   workflows: Array<{ id: string; name: string }>;
   currentWorkflowId?: string;

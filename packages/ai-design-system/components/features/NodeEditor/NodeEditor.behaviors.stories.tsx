@@ -7,7 +7,7 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { expect, fn, userEvent, waitFor, within } from "@storybook/test";
 import { NodeEditor } from "./NodeEditor";
-import { mockVersions, mockNodes, mockEdges, mockBreadcrumbs } from "./NodeEditor.mocks";
+import { mockVersions, mockNodes, mockEdges, mockBreadcrumbs, mockGroupNodes, mockGroupEdges } from "./NodeEditor.mocks";
 
 const meta = {
   title: "Features/NodeEditor/Behaviors",
@@ -163,3 +163,104 @@ export const StatusIsAnnounced: Story = {
   },
 };
 
+
+/** Selecting a group's row reports the group and the row */
+export const RowSelectReports: Story = {
+  args: {
+    nodes: mockGroupNodes,
+    edges: mockGroupEdges,
+    hideDefaultActions: true,
+    onRowSelect: fn(),
+  },
+  play: async ({ canvasElement, args }) => {
+    const canvas = within(canvasElement);
+    await userEvent.click(await canvas.findByTestId("group-row-customer.order"));
+    await waitFor(() => expect(args.onRowSelect).toHaveBeenCalledWith("people", "customer.order"));
+  },
+};
+
+/** The chat button opens the agent panel and closes it again */
+export const AgentPanelToggles: Story = {
+  args: {
+    nodes: mockNodes,
+    edges: mockEdges,
+    hideDefaultActions: true,
+    agentPanel: <div>Agent chat</div>,
+  },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await expect(canvas.queryByTestId("node-editor-agent-panel")).toBeNull();
+    await userEvent.click(await canvas.findByRole("button", { name: "Ask the agent" }));
+    await expect(await canvas.findByTestId("node-editor-agent-panel")).toHaveTextContent("Agent chat");
+    await userEvent.click(canvas.getByRole("button", { name: "Hide the agent" }));
+    await waitFor(() => expect(canvas.queryByTestId("node-editor-agent-panel")).toBeNull());
+  },
+};
+
+/** The agent panel opens by itself when the agent asks for attention */
+export const AgentPanelOpensOnAttention: Story = {
+  args: {
+    nodes: mockNodes,
+    edges: mockEdges,
+    hideDefaultActions: true,
+    agentPanel: <div>Agent chat</div>,
+    agentPanelAttention: true,
+  },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await expect(await canvas.findByTestId("node-editor-agent-panel")).toBeInTheDocument();
+    await expect(canvas.getByRole("button", { name: "Hide the agent" })).toHaveAttribute("aria-pressed", "true");
+  },
+};
+
+/** Selecting a row highlights the edges of its card and what they reach */
+export const SelectionHighlightsEdges: Story = {
+  args: {
+    nodes: mockGroupNodes,
+    edges: mockGroupEdges,
+    hideDefaultActions: true,
+    selection: { nodeId: "people", rowId: "customer.order" },
+  },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await waitFor(async () => expect(await canvas.findByTestId("group-card-order")).toHaveClass("ring-2"));
+  },
+};
+
+/** Progressive disclosure: only revealed cards show, the focused one with its rows; › asks to show what it leads to */
+export const RevealedCardsAndReveal: Story = {
+  args: {
+    nodes: mockGroupNodes,
+    edges: mockGroupEdges,
+    hideDefaultActions: true,
+    revealed: ["people|customer"],
+    focus: { nodeId: "people", rowId: "customer" },
+    onReveal: fn(),
+  },
+  play: async ({ canvasElement, args }) => {
+    const canvas = within(canvasElement);
+    await expect(await canvas.findByTestId("group-card-customer")).toBeInTheDocument();
+    await expect(canvas.queryByTestId("group-card-order")).toBeNull();
+    await userEvent.click(canvas.getByRole("button", { name: "Show what Customer leads to" }));
+    await waitFor(() => expect(args.onReveal).toHaveBeenCalledWith("show", "people", "customer"));
+    // Nothing it leads to is shown yet, so there is nothing to hide.
+    await expect(canvas.queryByRole("button", { name: "Hide what Customer leads to" })).toBeNull();
+  },
+};
+
+/** A docked side panel beside the canvas, and the agent panel opened beside both */
+export const SidePanelAndAgentPanel: Story = {
+  args: {
+    nodes: mockGroupNodes,
+    edges: mockGroupEdges,
+    hideDefaultActions: true,
+    sidePanel: <aside>Side panel</aside>,
+    agentPanel: <div>Agent chat</div>,
+    agentPanelAttention: true,
+  },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await expect(await canvas.findByText("Side panel")).toBeInTheDocument();
+    await expect(await canvas.findByTestId("node-editor-agent-panel")).toHaveTextContent("Agent chat");
+  },
+};

@@ -12,7 +12,8 @@ export type {
   FlowGraph,
   FlowNode,
   FlowEdge,
-  FlowInspection,
-  FlowNavigation,
+  TwinInspection,
+  TwinLevel,
+  TwinPlace,
   UseUnifiedFlowBuilderReturn,
 } from "./UnifiedFlowBuilder";

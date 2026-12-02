@@ -1,12 +1,12 @@
 # InspectorSheet
 
-The inline side sheet that shows the lifecycle of the transition selected on a workflow canvas, copied from Waypoint's flow-builder `ContextInspector`. The consumer builds the lifecycle (Waypoint: `buildTransitionSpec`).
+The inspector panel docked beside a canvas: the selected item in groups of rows. For a transition these are its lifecycle steps, as Waypoint's flow-builder `ContextInspector` shows them (built by `buildTransitionSpec`); for any other item, whatever groups the consumer builds. Read-only: selecting a row only reports it.
 
 | Prop | Meaning |
 |---|---|
-| `open`, `onClose` | Whether the sheet shows; closing asks the consumer |
+| `open`, `onClose` | Whether the panel shows; closing asks the consumer |
 | `title`, `description`, `icon` | The transition: its label, its description ("State Transition Step" by default), its type's icon |
-| `groups` | Its steps, grouped Before, During and After; a step that sends to a pack is clickable |
-| `selectedFileId`, `onFileSelect`, `disableItemClick` | Selecting a step: the consumer opens the pack it delegates to |
+| `groups` | Its rows in groups: a transition's steps (Before, During, After), or a concept's facts |
+| `selectedFileId`, `onFileSelect`, `disableItemClick` | Selecting a row: the consumer decides what it opens |
 
 Hook contract: `useInspectorSheet.d.ts`. Mock: `useInspectorSheet.mock.ts`.

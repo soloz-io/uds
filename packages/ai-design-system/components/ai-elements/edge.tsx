@@ -2,6 +2,7 @@ import {
   BaseEdge,
   EdgeLabelRenderer,
   type EdgeProps,
+  getBezierPath,
   getSimpleBezierPath,
   getSmoothStepPath,
 } from "@xyflow/react";
@@ -219,7 +220,52 @@ const Relationship = ({
   );
 };
 
+/** Whether the edge is on the highlighted path. */
+const isHighlighted = (data: unknown) => Boolean((data as { highlighted?: boolean } | undefined)?.highlighted);
+
+/**
+ * A directional flow: a curve with an arrow, e.g. one step of a chain of
+ * operations. Drawn in the primary colour, and stronger while highlighted.
+ */
+const Flow = ({ id, sourceX, sourceY, targetX, targetY, sourcePosition, targetPosition, data }: EdgeProps) => {
+  const [edgePath] = getBezierPath({ sourceX, sourceY, sourcePosition, targetX, targetY, targetPosition });
+  const highlighted = isHighlighted(data);
+  const markerId = `${id}-arrow`;
+  return (
+    <>
+      <defs>
+        <marker id={markerId} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+          <path d="M 0 0 L 10 5 L 0 10 z" className="fill-primary" />
+        </marker>
+      </defs>
+      <BaseEdge
+        id={id}
+        path={edgePath}
+        markerEnd={`url(#${markerId})`}
+        className={highlighted ? "!stroke-primary !stroke-2" : "!stroke-primary/60"}
+      />
+    </>
+  );
+};
+
+/**
+ * A plain association: a lighter curve with no arrow, so it implies no flow.
+ * Stronger while highlighted.
+ */
+const Association = ({ id, sourceX, sourceY, targetX, targetY, sourcePosition, targetPosition, data }: EdgeProps) => {
+  const [edgePath] = getBezierPath({ sourceX, sourceY, sourcePosition, targetX, targetY, targetPosition });
+  return (
+    <BaseEdge
+      id={id}
+      path={edgePath}
+      className={isHighlighted(data) ? "!stroke-primary !stroke-2" : "!stroke-muted-foreground/40"}
+    />
+  );
+};
+
 export const Edge = {
+  Flow,
+  Association,
   Strict,
   Temporary,
   Animated,

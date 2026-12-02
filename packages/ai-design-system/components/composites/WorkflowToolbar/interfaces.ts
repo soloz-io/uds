@@ -40,6 +40,8 @@ export interface ToolbarAction {
   disabled?: boolean;
   loading?: boolean;
   indicator?: boolean;
+  /** A toggle that is on (e.g. an open panel): drawn filled, and announced as pressed */
+  active?: boolean;
   switcher?: ToolbarActionSwitcher;
 }
 

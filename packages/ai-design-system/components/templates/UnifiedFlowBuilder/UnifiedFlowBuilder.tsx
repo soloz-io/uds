@@ -1,6 +1,8 @@
 "use client";
 
 import * as React from "react";
+import { ChatPanel } from "@/components/features/ChatPanel";
+import type { ChatPanelProps, RefinementMessage } from "@/components/features/ChatPanel";
 import { InspectorSheet } from "@/components/features/InspectorSheet";
 import type { InspectorSheetGroup, InspectorSheetProps } from "@/components/features/InspectorSheet";
 import { NodeEditor } from "@/components/features/NodeEditor";
@@ -16,123 +18,350 @@ export interface FlowGraph {
   edges: FlowEdge[];
 }
 
-/** Where the builder is: the workflow's lifecycle, or one of its agent packs. */
-export interface FlowNavigation {
-  level: "sts" | "agent-pack";
-  packId?: string;
+/** A level of the twin: the business ontology, a workflow's lifecycle, or an agent pack. */
+export type TwinLevel = { kind: "ontology" } | { kind: "workflow"; id: string } | { kind: "pack"; id: string };
+
+/** Where the viewer is: a level and, optionally, the node (and the card or row of a group) selected on it. */
+export interface TwinPlace {
+  level: TwinLevel;
+  nodeId?: string;
+  rowId?: string;
 }
 
-/** The selected transition's lifecycle, shown in the inspector sheet. */
-export interface FlowInspection {
+/** What the inspector shows: the selection's facts, or the business's gaps when nothing is selected. */
+export interface TwinInspection {
   title: string;
   description?: string;
   icon?: InspectorSheetProps["icon"];
-  /** Its steps, grouped Before, During and After */
   groups: InspectorSheetGroup[];
-  /** The pack each delegating step opens, by step id */
-  stepDelegations?: Record<string, string>;
+  /** Where a row leads, by row id: selecting the row goes there */
+  targets?: Record<string, TwinPlace>;
 }
 
 export interface UnifiedFlowBuilderProps {
-  /** The workflow's lifecycle: its triggers, states and transitions */
-  workflow: FlowGraph;
+  /** The business's name: the root of the breadcrumbs */
+  businessName: string;
+  /** The business ontology: groups of kinds of things, a card per concept with its rows; the operating chain and associations as edges */
+  ontology: FlowGraph;
+  /** Each workflow's lifecycle, by workflow id */
+  workflows: Record<string, FlowGraph>;
   /** Each agent pack's DAG, by pack id */
   packs: Record<string, FlowGraph>;
-  /** A node was selected (null when the selection clears); the consumer decides what to inspect */
-  onNodeSelect?: (node: FlowNode | null) => void;
-  /** The selected transition's lifecycle, or null when nothing is inspected */
-  inspection?: FlowInspection | null;
-  onNavigationChange?: (navigation: FlowNavigation) => void;
-  /** Live status of the run, per node */
-  nodeStatuses?: NodeEditorProps["nodeStatuses"];
+  /** What the inspector shows for the current selection (the gaps when nothing is selected) */
+  inspection: TwinInspection;
+  /** Where the viewer now is (a level, and what is selected on it). The consumer answers with the inspection */
+  onPlaceChange?: (place: TwinPlace) => void;
+  /** Where the viewer starts; defaults to the ontology with nothing selected */
+  initialTrail?: TwinPlace[];
+  /**
+   * The ontology card the view starts at (e.g. the business). The first view
+   * shows it, focused, and the cards one step downstream of it; the rest is
+   * revealed on demand. Absent shows every card.
+   */
+  startAt?: TwinPlace;
+  /** The state of the data the canvas shows, e.g. that there is no live data */
   status?: NodeEditorStatus;
+  /** The agent chat, opened from the canvas toolbar: the agent's conversation, reasoning, tools and proposals */
+  chatMessages: RefinementMessage[];
+  /** An approval the agent asks for; it opens the chat. Approving or rejecting it is the only change the viewer can make */
+  approvalRequest?: ChatPanelProps["approvalRequest"];
+  isApprovalProcessing?: boolean;
+  onApprovalApprove?: () => void;
+  onApprovalReject?: (reason: string) => void;
+  onChatSubmit?: ChatPanelProps["onSubmit"];
   className?: string;
 }
 
+const ROOT: TwinPlace = { level: { kind: "ontology" } };
+
+const sameLevel = (a: TwinLevel, b: TwinLevel) => a.kind === b.kind && ("id" in a ? a.id : "") === ("id" in b ? b.id : "");
+
+type GroupData = {
+  type: "cardGroup";
+  cards: Array<{ id: string; title: string; sections?: Array<{ rows: Array<{ id: string; label: string }> }> }>;
+};
+
+const handleItem = (handle: string | null | undefined) => (handle ? handle.replace(/:(in|out)$/, "") : undefined);
+
+/** Every item of a graph's groups (`<group>|<item>`), and the card it belongs to (`<group>|<card>`). */
+function cardIndex(graph: FlowGraph): Map<string, string> {
+  const index = new Map<string, string>();
+  for (const n of graph.nodes) {
+    if (n.type !== "cardGroup") continue;
+    for (const card of (n.data as GroupData).cards) {
+      const key = `${n.id}|${card.id}`;
+      index.set(key, key);
+      for (const s of card.sections ?? []) for (const r of s.rows) index.set(`${n.id}|${r.id}`, key);
+    }
+  }
+  return index;
+}
+
+/** The edges between cards: which card and item each leaves and enters. */
+function cardSteps(graph: FlowGraph, index: Map<string, string>) {
+  return graph.edges.flatMap((e) => {
+    const fromItem = `${e.source}|${handleItem(e.sourceHandle) ?? ""}`;
+    const toItem = `${e.target}|${handleItem(e.targetHandle) ?? ""}`;
+    const from = index.get(fromItem);
+    const to = index.get(toItem);
+    return from && to ? [{ from, fromItem, to, toItem }] : [];
+  });
+}
+
+type Step = ReturnType<typeof cardSteps>[number];
+
+/** The cards one step from an item (a card or a row): what it leads to, or what leads into it. */
+function oneStep(steps: Step[], index: Map<string, string>, itemKey: string, direction: "upstream" | "downstream"): string[] {
+  const isCard = index.get(itemKey) === itemKey;
+  return direction === "downstream"
+    ? steps.filter((s) => (isCard ? s.from === itemKey : s.fromItem === itemKey)).map((s) => s.to)
+    : steps.filter((s) => (isCard ? s.to === itemKey : s.toItem === itemKey)).map((s) => s.from);
+}
+
+/** Reveals a card and the shortest chain into it from what is shown (upstream first, then downstream). */
+function revealPath(shown: Set<string>, steps: Step[], target: string): Set<string> {
+  if (shown.has(target) || !shown.size) return new Set([...shown, target]);
+  for (const [next, back] of [["from", "to"], ["to", "from"]] as const) {
+    const prev = new Map<string, string>([[target, target]]);
+    const queue = [target];
+    while (queue.length) {
+      const card = queue.shift()!;
+      if (shown.has(card)) {
+        const path = new Set(shown);
+        for (let c = card; c !== target; c = prev.get(c)!) path.add(c);
+        path.add(target);
+        return path;
+      }
+      for (const s of steps) if (s[back] === card && !prev.has(s[next])) {
+        prev.set(s[next], card);
+        queue.push(s[next]);
+      }
+    }
+  }
+  return new Set([...shown, target]);
+}
+
+/** A group item's label, and the card it belongs to when it is a row. */
+function itemOf(node: FlowNode | undefined, itemId: string): { label: string; card?: string } | undefined {
+  if (!node || node.type !== "cardGroup") return undefined;
+  for (const card of (node.data as GroupData).cards) {
+    if (card.id === itemId) return { label: card.title };
+    for (const s of card.sections ?? []) {
+      const row = s.rows.find((r) => r.id === itemId);
+      if (row) return { label: row.label, card: card.id };
+    }
+  }
+  return undefined;
+}
+
 /**
- * UnifiedFlowBuilder — a workflow's lifecycle and the agent packs it delegates
- * to (copied from Waypoint's flow-builder STS and Agent Pack levels). Clicking a
- * transition shows its lifecycle in the inspector sheet; selecting a step that
- * sends to a pack opens the pack's DAG, and only that; the breadcrumbs go back.
+ * UnifiedFlowBuilder — the business as a live digital twin, read-only. It
+ * wires three features: NodeEditor draws every level (the business ontology, a
+ * workflow's lifecycle, an agent pack) and highlights the selection's path;
+ * InspectorSheet, docked beside it, shows what is selected (or the gaps when
+ * nothing is); ChatPanel, opened from the canvas toolbar, is where every change
+ * is proposed and approved. The template keeps the trail of places (what the
+ * breadcrumbs show, and where an inspector reference leads) and the ontology's
+ * view state: which cards are shown and which is focused.
  */
 export function UnifiedFlowBuilder({
-  workflow,
+  businessName,
+  ontology,
+  workflows,
   packs,
-  onNodeSelect,
   inspection,
-  onNavigationChange,
-  nodeStatuses,
+  onPlaceChange,
+  initialTrail,
+  startAt,
   status,
+  chatMessages,
+  approvalRequest,
+  isApprovalProcessing,
+  onApprovalApprove,
+  onApprovalReject,
+  onChatSubmit,
   className,
 }: UnifiedFlowBuilderProps) {
-  const [packId, setPackId] = React.useState<string | null>(null);
-  const [selectedStepId, setSelectedStepId] = React.useState<string | undefined>();
-  const pack = packId ? packs[packId] : undefined;
-  const graph = pack ?? workflow;
+  const [trail, setTrail] = React.useState<TwinPlace[]>(() => (initialTrail?.length ? initialTrail : [ROOT]));
+  const current = trail[trail.length - 1]!;
+  const level = current.level;
+
+  const graphOf = React.useCallback(
+    (l: TwinLevel): FlowGraph | undefined => (l.kind === "ontology" ? ontology : l.kind === "workflow" ? workflows[l.id] : packs[l.id]),
+    [ontology, workflows, packs]
+  );
+  const graph = graphOf(level) ?? ontology;
+
+  // Progressive disclosure on the ontology: what is shown, and the focused card.
+  const index = React.useMemo(() => cardIndex(ontology), [ontology]);
+  const steps = React.useMemo(() => cardSteps(ontology, index), [ontology, index]);
+  const cardKeyOf = React.useCallback((p: TwinPlace) => (p.nodeId && p.rowId ? index.get(`${p.nodeId}|${p.rowId}`) : undefined), [index]);
+  const [focus, setFocus] = React.useState<TwinPlace | undefined>(
+    () => [...(initialTrail ?? [])].reverse().find((p) => p.level.kind === "ontology" && p.rowId) ?? startAt
+  );
+  const [revealed, setRevealed] = React.useState<Set<string> | undefined>(() => {
+    const start = startAt && cardKeyOf(startAt);
+    if (!start) return undefined;
+    let shown = new Set([start, ...oneStep(steps, index, start, "downstream")]);
+    for (const p of initialTrail ?? []) {
+      const card = p.level.kind === "ontology" ? cardKeyOf(p) : undefined;
+      if (card) shown = revealPath(shown, steps, card);
+    }
+    return shown;
+  });
+  const startCard = startAt ? cardKeyOf(startAt) : undefined;
+  const reveal = React.useCallback(
+    (action: "show" | "hide", nodeId: string, itemId: string) => {
+      const item = `${nodeId}|${itemId}`;
+      if (action === "show") {
+        setRevealed((shown) => (shown ? new Set([...shown, ...oneStep(steps, index, item, "downstream")]) : shown));
+        return;
+      }
+      // ‹ undoes ›: hide what the item leads to, and whatever is shown only through what is hidden.
+      setRevealed((shown) => {
+        if (!shown) return shown;
+        const keep = new Set([index.get(item), startCard].filter(Boolean) as string[]);
+        const hidden = new Set(oneStep(steps, index, item, "downstream").filter((c) => shown.has(c) && !keep.has(c)));
+        let grew = true;
+        while (grew) {
+          grew = false;
+          for (const card of shown) {
+            if (hidden.has(card) || keep.has(card)) continue;
+            const feeders = steps.filter((s) => s.to === card && s.from !== card && shown.has(s.from)).map((s) => s.from);
+            if (feeders.length && feeders.every((f) => hidden.has(f))) {
+              hidden.add(card);
+              grew = true;
+            }
+          }
+        }
+        return new Set([...shown].filter((c) => !hidden.has(c)));
+      });
+      setFocus((f) => {
+        const focused = f && cardKeyOf(f);
+        const stillShown = !focused || focused === index.get(item) || focused === startCard || !oneStep(steps, index, item, "downstream").includes(focused);
+        return stillShown ? f : { level: { kind: "ontology" }, nodeId, rowId: index.get(item)!.split("|")[1] };
+      });
+    },
+    [steps, index, startCard, cardKeyOf]
+  );
+
+  const go = React.useCallback(
+    (next: TwinPlace[]) => {
+      setTrail(next);
+      onPlaceChange?.(next[next.length - 1]!);
+    },
+    [onPlaceChange]
+  );
+
+  /** The index of the entry that opened the current level. */
+  const levelStart = React.useMemo(() => {
+    for (let i = trail.length - 1; i >= 0; i--) if (!trail[i]!.nodeId) return i;
+    return 0;
+  }, [trail]);
+
+  const select = React.useCallback(
+    (nodeId: string, rowId?: string) => {
+      const last = trail[trail.length - 1]!;
+      // A row of the selected card goes after it: object type, then its action.
+      const card = rowId ? itemOf(graph.nodes.find((n) => n.id === nodeId), rowId)?.card : undefined;
+      const keepCard = card && last.nodeId === nodeId && last.rowId === card;
+      const place = { level, nodeId, rowId };
+      if (level.kind === "ontology" && rowId) setFocus(place);
+      go([...(keepCard ? trail : trail.slice(0, levelStart + 1)), place]);
+    },
+    [trail, levelStart, level, go, graph]
+  );
+
+  const open = React.useCallback(
+    (target: TwinPlace) => {
+      // Following a reference on the ontology reveals the chain into its target, which becomes the focus.
+      const card = target.level.kind === "ontology" ? cardKeyOf(target) : undefined;
+      if (card) {
+        setRevealed((shown) => (shown ? revealPath(shown, steps, card) : shown));
+        setFocus(target);
+      }
+      if (sameLevel(target.level, level)) {
+        if (target.nodeId) select(target.nodeId, target.rowId);
+        return;
+      }
+      const opened: TwinPlace[] = [...trail, { level: target.level }];
+      go(target.nodeId ? [...opened, target] : opened);
+    },
+    [level, trail, select, go, cardKeyOf, steps]
+  );
+
+  const clear = React.useCallback(() => go(trail.slice(0, levelStart + 1)), [trail, levelStart, go]);
 
   const breadcrumbs = React.useMemo(
-    () => [
-      { id: "workflow", label: workflow.name },
-      ...(pack && packId ? [{ id: `pack-${packId}`, label: `${pack.name} (Pack)` }] : []),
-    ],
-    [workflow.name, pack, packId]
+    () =>
+      trail.map((place, i) => {
+        const g = graphOf(place.level);
+        let label: string;
+        if (!place.nodeId) {
+          label = place.level.kind === "ontology" ? businessName : place.level.kind === "pack" ? `${g?.name ?? place.level.id} (Pack)` : g?.name ?? place.level.id;
+        } else {
+          const node = g?.nodes.find((n) => n.id === place.nodeId);
+          label = (place.rowId ? itemOf(node, place.rowId)?.label : undefined) ?? String((node?.data as { label?: string } | undefined)?.label ?? place.nodeId);
+        }
+        return { id: `crumb-${i}`, label };
+      }),
+    [trail, graphOf, businessName]
   );
 
-  const navigate = React.useCallback(
-    (next: string | null) => {
-      setPackId(next);
-      setSelectedStepId(undefined);
-      onNodeSelect?.(null);
-      onNavigationChange?.(next ? { level: "agent-pack", packId: next } : { level: "sts" });
-    },
-    [onNodeSelect, onNavigationChange]
-  );
+  const selectionLabel = breadcrumbs.length > 1 ? breadcrumbs[breadcrumbs.length - 1]!.label : businessName;
+  const levelKey = level.kind === "ontology" ? "ontology" : `${level.kind}:${level.id}`;
 
   return (
-    <div className={className ?? "relative h-screen w-full overflow-hidden"} data-testid="unified-flow-builder">
-      <NodeEditor
-        breadcrumbs={breadcrumbs}
-        onBreadcrumbSelect={(index) => {
-          if (index === 0) navigate(null);
-        }}
-        workflowName={graph.name}
-        hideWorkflowName={true}
-        nodes={graph.nodes}
-        edges={graph.edges}
-        nodeStatuses={nodeStatuses}
-        status={status}
-        onNodeClick={(_event, node) => {
-          setSelectedStepId(undefined);
-          onNodeSelect?.(node);
-        }}
-        onEdgeClick={() => {
-          setSelectedStepId(undefined);
-          onNodeSelect?.(null);
-        }}
-        hideDefaultActions={true}
-        showMinimap={false}
-        interactive={false}
-        className="h-full w-full"
-        fitViewSignal={packId ?? "workflow"}
-      />
-      <InspectorSheet
-        open={Boolean(inspection)}
-        onClose={() => {
-          setSelectedStepId(undefined);
-          onNodeSelect?.(null);
-        }}
-        title={inspection?.title ?? ""}
-        description={inspection?.description}
-        icon={inspection?.icon}
-        groups={inspection?.groups ?? []}
-        selectedFileId={selectedStepId}
-        onFileSelect={(stepId) => {
-          setSelectedStepId(stepId);
-          const delegated = inspection?.stepDelegations?.[stepId];
-          if (delegated && packs[delegated]) navigate(delegated);
-        }}
-        disableItemClick={!Object.keys(inspection?.stepDelegations ?? {}).length}
-      />
-    </div>
+    <NodeEditor
+      className={className}
+      breadcrumbs={breadcrumbs}
+      onBreadcrumbSelect={(index) => go(trail.slice(0, index + 1))}
+      workflowName={graph.name}
+      hideWorkflowName={true}
+      nodes={graph.nodes}
+      edges={graph.edges}
+      status={status}
+      selection={current.nodeId ? { nodeId: current.nodeId, rowId: current.rowId } : null}
+      revealed={level.kind === "ontology" && revealed ? [...revealed] : undefined}
+      focus={level.kind === "ontology" && focus?.nodeId ? { nodeId: focus.nodeId, rowId: focus.rowId } : null}
+      onReveal={reveal}
+      onNodeClick={(_event, node) => select(node.id)}
+      onRowSelect={(nodeId, rowId) => select(nodeId, rowId)}
+      onEdgeClick={clear}
+      hideDefaultActions={true}
+      showMinimap={false}
+      interactive={false}
+      fitViewSignal={levelKey}
+      sidePanel={
+        <InspectorSheet
+          open={true}
+          onClose={clear}
+          title={inspection.title}
+          description={inspection.description}
+          icon={inspection.icon}
+          groups={inspection.groups}
+          onFileSelect={(rowId) => {
+            const target = inspection.targets?.[rowId];
+            if (target) open(target);
+          }}
+          disableItemClick={!Object.keys(inspection.targets ?? {}).length}
+        />
+      }
+      agentPanel={
+        <ChatPanel
+          messages={chatMessages}
+          approvalRequest={approvalRequest}
+          reviewConfig={{ allowedDecisions: ["approve", "reject"] }}
+          isApprovalProcessing={isApprovalProcessing}
+          onApprovalApprove={onApprovalApprove}
+          onApprovalReject={onApprovalReject}
+          onSubmit={onChatSubmit}
+          hideFileChangeActions={true}
+          sessionTitle={`Business builders · ${selectionLabel}`}
+          placeholder={`Ask about ${selectionLabel}`}
+        />
+      }
+      agentPanelAttention={Boolean(approvalRequest)}
+    />
   );
 }

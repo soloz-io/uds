@@ -10,7 +10,6 @@
 !.yarn/releases
 !.yarn/versions
 dist 
-references
 
 # testing
 /coverage

@@ -80,6 +80,11 @@ export interface ChatPanelProps {
    */
   onApprove?: () => void;
   /**
+   * Hide the approve and reject controls of the file-change review. The changes
+   * still show; approving happens elsewhere (e.g. an approval request).
+   */
+  hideFileChangeActions?: boolean;
+  /**
    * Handler to reject file changes
    */
   onReject?: () => void;
@@ -324,6 +329,7 @@ export const ChatPanel = React.memo<ChatPanelProps>(
   ({
     messages,
     fileChanges = [],
+    hideFileChangeActions = false,
     onSubmit,
     onApprove,
     onReject,
@@ -528,8 +534,8 @@ export const ChatPanel = React.memo<ChatPanelProps>(
               title="Review and approve these file changes"
               state={fileChangeState}
               approval={approval}
-              onApprove={handleApprove}
-              onReject={handleReject}
+              onApprove={hideFileChangeActions ? undefined : handleApprove}
+              onReject={hideFileChangeActions ? undefined : handleReject}
             />
           </div>
         </div>

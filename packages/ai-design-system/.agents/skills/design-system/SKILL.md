@@ -831,6 +831,11 @@ All components MUST meet **WCAG 2.1 Level AA**:
 - ✅ Color contrast requirements (4.5:1 for text)
 - ✅ Touch target size (44x44px minimum)
 
+**Exception — dense rows on a graph canvas only.** Rows inside a canvas node (e.g. the typed rows of a group card) may be compact, to keep a whole graph readable at a glance. The exception covers those rows and nothing else:
+- every row stays a focusable button, reachable and operable by keyboard;
+- real controls on or beside the rows (collapse, step ‹ ›, toolbar buttons) keep a 44x44px hit area, even when drawn smaller;
+- no other layer or component may use this exception.
+
 ## References
 
 For detailed information on specific topics, see:

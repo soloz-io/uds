@@ -429,9 +429,10 @@ export type { OutcomeListProps, ComputerOutcome } from './OutcomeList'
 export { OrganisationMembers } from './OrganisationMembers'
 export type { OrganisationMembersProps, OrganisationMember, OrganisationRole } from './OrganisationMembers'
 
-// GraphNodeCard Composite
-export { GraphNodeCard } from './GraphNodeCard'
-export type { GraphNodeCardData, GraphNodeTone } from './GraphNodeCard'
+
+// GroupNode Composite
+export { GroupNode, groupItemSource, groupItemTarget } from './GroupNode'
+export type { GroupNodeCard, GroupNodeChange, GroupNodeData, GroupNodeFlag, GroupNodeMark, GroupNodeRow, GroupNodeSection, GroupNodeTone } from './GroupNode'
 
 // GraphStatusBanner Composite
 export { GraphStatusBanner } from './GraphStatusBanner'
