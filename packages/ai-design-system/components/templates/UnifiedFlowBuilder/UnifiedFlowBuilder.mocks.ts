@@ -14,7 +14,7 @@ import type { FlowGraph, TwinInspection, TwinPlace } from "./UnifiedFlowBuilder"
  *   - invalid.patch: a revision that does not compile (the Error story)
  * Regenerate: waypoint/packages/authoring-sdk/tests/fixtures/digital-twin/generate.sh
  *
- * Revision 9f903a32cac39404fbb76e2fe4a69ada3d9ce946e6dbab7b7d6781759bcf230c (baseline) and e7fd6d3acea23656d162141f81f4b27e26c903c3233c9b4fb6ac0868317cb83c (proposed).
+ * Revision 7814d03ccb12194824a290108e698ae65a6ffcd5488992fe6740499c8b684afa (baseline) and 92edcb411453dbbbab0680c1b309812e2a4660b415fc48ef8dad8b244c9448e0 (proposed).
  * Live state: no run records exist for this business; every live fact is shown as missing.
  * Chat: SCRIPTED. Every fact it states is `waypoint-authoring query` output on the fixture.
  */
@@ -28,8 +28,8 @@ export const mockStartAt: TwinPlace = {
   "nodeId": "objects-1",
   "rowId": "com.northbean.business"
 };
-export const mockBaselineRevision = "9f903a32cac39404fbb76e2fe4a69ada3d9ce946e6dbab7b7d6781759bcf230c";
-export const mockProposedRevision = "e7fd6d3acea23656d162141f81f4b27e26c903c3233c9b4fb6ac0868317cb83c";
+export const mockBaselineRevision = "7814d03ccb12194824a290108e698ae65a6ffcd5488992fe6740499c8b684afa";
+export const mockProposedRevision = "92edcb411453dbbbab0680c1b309812e2a4660b415fc48ef8dad8b244c9448e0";
 
 // The canvases carry the fields Waypoint's adapters emit (graphWorkflowToCanvasGraph,
 // graphPackToCanvasGraph), some of which the design system's node types do not declare.
@@ -55,7 +55,7 @@ export const mockOntology = {
             "id": "com.northbean.actor",
             "title": "Actor",
             "icon": "user",
-            "definition": "Someone who acts in the business: performs the user steps of its workflows.",
+            "definition": "Someone who acts in the business: performs the user steps of its workflows. Its role is the Actor role people and agents are assigned.",
             "owner": "business-model-agent",
             "marks": [
               {
@@ -83,6 +83,12 @@ export const mockOntology = {
                   {
                     "id": "com.northbean.actor#role",
                     "label": "role",
+                    "caption": "string",
+                    "icon": "hexagon"
+                  },
+                  {
+                    "id": "com.northbean.actor#responsibility",
+                    "label": "responsibility",
                     "caption": "string",
                     "icon": "hexagon"
                   }
@@ -3925,7 +3931,7 @@ export const mockInspections: Record<string, TwinInspection> = {
           {
             "id": "r0",
             "name": "Actor",
-            "description": "Someone who acts in the business: performs the user steps of its workflows.",
+            "description": "Someone who acts in the business: performs the user steps of its workflows. Its role is the Actor role people and agents are assigned.",
             "icon": "user"
           }
         ]
@@ -4571,7 +4577,7 @@ export const mockInspections: Record<string, TwinInspection> = {
   },
   "ontology|actors|com.northbean.actor": {
     "title": "Actor",
-    "description": "Someone who acts in the business: performs the user steps of its workflows.",
+    "description": "Someone who acts in the business: performs the user steps of its workflows. Its role is the Actor role people and agents are assigned.",
     "icon": "user",
     "groups": [
       {
@@ -4654,6 +4660,12 @@ export const mockInspections: Record<string, TwinInspection> = {
             "name": "role",
             "description": "string",
             "icon": "hexagon"
+          },
+          {
+            "id": "r9",
+            "name": "responsibility",
+            "description": "string",
+            "icon": "hexagon"
           }
         ]
       },
@@ -4664,7 +4676,7 @@ export const mockInspections: Record<string, TwinInspection> = {
         "defaultOpen": true,
         "files": [
           {
-            "id": "r9",
+            "id": "r10",
             "name": "No live binding",
             "icon": "warning",
             "clickable": false
@@ -4721,6 +4733,13 @@ export const mockInspections: Record<string, TwinInspection> = {
         },
         "nodeId": "actors",
         "rowId": "com.northbean.actor#role"
+      },
+      "r9": {
+        "level": {
+          "kind": "ontology"
+        },
+        "nodeId": "actors",
+        "rowId": "com.northbean.actor#responsibility"
       }
     }
   },
@@ -4853,6 +4872,49 @@ export const mockInspections: Record<string, TwinInspection> = {
       }
     }
   },
+  "ontology|actors|com.northbean.actor#responsibility": {
+    "title": "responsibility",
+    "description": "Property of Actor",
+    "icon": "hexagon",
+    "groups": [
+      {
+        "id": "g0",
+        "title": "Type",
+        "icon": "hexagon",
+        "defaultOpen": true,
+        "files": [
+          {
+            "id": "r0",
+            "name": "string",
+            "icon": "hexagon",
+            "clickable": false
+          }
+        ]
+      },
+      {
+        "id": "g1",
+        "title": "Of",
+        "icon": "box",
+        "defaultOpen": true,
+        "files": [
+          {
+            "id": "r1",
+            "name": "Actor",
+            "icon": "user"
+          }
+        ]
+      }
+    ],
+    "targets": {
+      "r1": {
+        "level": {
+          "kind": "ontology"
+        },
+        "nodeId": "actors",
+        "rowId": "com.northbean.actor"
+      }
+    }
+  },
   "ontology|actors|actor-customer": {
     "title": "Customer",
     "description": "Actor · actor-customer",
@@ -4891,7 +4953,13 @@ export const mockInspections: Record<string, TwinInspection> = {
           },
           {
             "id": "r3",
-            "name": "role: Subscribes to Northbean coffee",
+            "name": "role: customer",
+            "icon": "hexagon",
+            "clickable": false
+          },
+          {
+            "id": "r4",
+            "name": "responsibility: Subscribes to Northbean coffee",
             "icon": "hexagon",
             "clickable": false
           }
@@ -4904,27 +4972,27 @@ export const mockInspections: Record<string, TwinInspection> = {
         "defaultOpen": true,
         "files": [
           {
-            "id": "r4",
+            "id": "r5",
             "name": "performs → Request refund",
             "icon": "link"
           },
           {
-            "id": "r5",
+            "id": "r6",
             "name": "performs → Cancel subscription",
             "icon": "link"
           },
           {
-            "id": "r6",
+            "id": "r7",
             "name": "performs → Pause subscription",
             "icon": "link"
           },
           {
-            "id": "r7",
+            "id": "r8",
             "name": "performs → Resume subscription",
             "icon": "link"
           },
           {
-            "id": "r8",
+            "id": "r9",
             "name": "performs → Start subscription",
             "icon": "link"
           }
@@ -4937,7 +5005,7 @@ export const mockInspections: Record<string, TwinInspection> = {
         "defaultOpen": true,
         "files": [
           {
-            "id": "r9",
+            "id": "r10",
             "name": "business-model-agent",
             "icon": "bot",
             "clickable": false
@@ -4953,35 +5021,35 @@ export const mockInspections: Record<string, TwinInspection> = {
         "nodeId": "actors",
         "rowId": "com.northbean.actor"
       },
-      "r4": {
+      "r5": {
         "level": {
           "kind": "workflow",
           "id": "refund"
         },
         "nodeId": "request"
       },
-      "r5": {
+      "r6": {
         "level": {
           "kind": "workflow",
           "id": "subscription-lifecycle"
         },
         "nodeId": "cancel"
       },
-      "r6": {
+      "r7": {
         "level": {
           "kind": "workflow",
           "id": "subscription-lifecycle"
         },
         "nodeId": "pause"
       },
-      "r7": {
+      "r8": {
         "level": {
           "kind": "workflow",
           "id": "subscription-lifecycle"
         },
         "nodeId": "resume"
       },
-      "r8": {
+      "r9": {
         "level": {
           "kind": "workflow",
           "id": "subscription-signup"
@@ -5028,7 +5096,13 @@ export const mockInspections: Record<string, TwinInspection> = {
           },
           {
             "id": "r3",
-            "name": "role: Runs Northbean and decides what it sells",
+            "name": "role: owner",
+            "icon": "hexagon",
+            "clickable": false
+          },
+          {
+            "id": "r4",
+            "name": "responsibility: Runs Northbean and decides what it sells",
             "icon": "hexagon",
             "clickable": false
           }
@@ -5041,7 +5115,7 @@ export const mockInspections: Record<string, TwinInspection> = {
         "defaultOpen": true,
         "files": [
           {
-            "id": "r4",
+            "id": "r5",
             "name": "performs → Retire coffee",
             "icon": "link"
           }
@@ -5054,7 +5128,7 @@ export const mockInspections: Record<string, TwinInspection> = {
         "defaultOpen": true,
         "files": [
           {
-            "id": "r5",
+            "id": "r6",
             "name": "business-model-agent",
             "icon": "bot",
             "clickable": false
@@ -5070,7 +5144,7 @@ export const mockInspections: Record<string, TwinInspection> = {
         "nodeId": "actors",
         "rowId": "com.northbean.actor"
       },
-      "r4": {
+      "r5": {
         "level": {
           "kind": "workflow",
           "id": "coffee-retirement"
@@ -5117,7 +5191,13 @@ export const mockInspections: Record<string, TwinInspection> = {
           },
           {
             "id": "r3",
-            "name": "role: Roasts, packs and ships orders",
+            "name": "role: roaster",
+            "icon": "hexagon",
+            "clickable": false
+          },
+          {
+            "id": "r4",
+            "name": "responsibility: Roasts, packs and ships orders",
             "icon": "hexagon",
             "clickable": false
           }
@@ -5130,7 +5210,7 @@ export const mockInspections: Record<string, TwinInspection> = {
         "defaultOpen": true,
         "files": [
           {
-            "id": "r4",
+            "id": "r5",
             "name": "performs → Fulfil order",
             "icon": "link"
           }
@@ -5143,7 +5223,7 @@ export const mockInspections: Record<string, TwinInspection> = {
         "defaultOpen": true,
         "files": [
           {
-            "id": "r5",
+            "id": "r6",
             "name": "business-model-agent",
             "icon": "bot",
             "clickable": false
@@ -5159,7 +5239,7 @@ export const mockInspections: Record<string, TwinInspection> = {
         "nodeId": "actors",
         "rowId": "com.northbean.actor"
       },
-      "r4": {
+      "r5": {
         "level": {
           "kind": "workflow",
           "id": "order-fulfilment"
@@ -5206,7 +5286,13 @@ export const mockInspections: Record<string, TwinInspection> = {
           },
           {
             "id": "r3",
-            "name": "role: Approves refunds that need a lead",
+            "name": "role: support-lead",
+            "icon": "hexagon",
+            "clickable": false
+          },
+          {
+            "id": "r4",
+            "name": "responsibility: Approves refunds that need a lead",
             "icon": "hexagon",
             "clickable": false
           }
@@ -5219,12 +5305,12 @@ export const mockInspections: Record<string, TwinInspection> = {
         "defaultOpen": true,
         "files": [
           {
-            "id": "r4",
+            "id": "r5",
             "name": "performs → Approve refund",
             "icon": "link"
           },
           {
-            "id": "r5",
+            "id": "r6",
             "name": "performs → Reject refund",
             "icon": "link"
           }
@@ -5237,7 +5323,7 @@ export const mockInspections: Record<string, TwinInspection> = {
         "defaultOpen": true,
         "files": [
           {
-            "id": "r6",
+            "id": "r7",
             "name": "business-model-agent",
             "icon": "bot",
             "clickable": false
@@ -5253,14 +5339,14 @@ export const mockInspections: Record<string, TwinInspection> = {
         "nodeId": "actors",
         "rowId": "com.northbean.actor"
       },
-      "r4": {
+      "r5": {
         "level": {
           "kind": "workflow",
           "id": "refund"
         },
         "nodeId": "approve"
       },
-      "r5": {
+      "r6": {
         "level": {
           "kind": "workflow",
           "id": "refund"
@@ -22668,7 +22754,7 @@ export const mockProposedOntology = {
             "id": "com.northbean.actor",
             "title": "Actor",
             "icon": "user",
-            "definition": "Someone who acts in the business: performs the user steps of its workflows.",
+            "definition": "Someone who acts in the business: performs the user steps of its workflows. Its role is the Actor role people and agents are assigned.",
             "owner": "business-model-agent",
             "marks": [
               {
@@ -22696,6 +22782,12 @@ export const mockProposedOntology = {
                   {
                     "id": "com.northbean.actor#role",
                     "label": "role",
+                    "caption": "string",
+                    "icon": "hexagon"
+                  },
+                  {
+                    "id": "com.northbean.actor#responsibility",
+                    "label": "responsibility",
                     "caption": "string",
                     "icon": "hexagon"
                   }
@@ -26305,7 +26397,7 @@ export const mockProposedInspections: Record<string, TwinInspection> = {
           {
             "id": "r0",
             "name": "Actor",
-            "description": "Someone who acts in the business: performs the user steps of its workflows.",
+            "description": "Someone who acts in the business: performs the user steps of its workflows. Its role is the Actor role people and agents are assigned.",
             "icon": "user"
           }
         ]
@@ -26951,7 +27043,7 @@ export const mockProposedInspections: Record<string, TwinInspection> = {
   },
   "ontology|actors|com.northbean.actor": {
     "title": "Actor",
-    "description": "Someone who acts in the business: performs the user steps of its workflows.",
+    "description": "Someone who acts in the business: performs the user steps of its workflows. Its role is the Actor role people and agents are assigned.",
     "icon": "user",
     "groups": [
       {
@@ -27034,6 +27126,12 @@ export const mockProposedInspections: Record<string, TwinInspection> = {
             "name": "role",
             "description": "string",
             "icon": "hexagon"
+          },
+          {
+            "id": "r9",
+            "name": "responsibility",
+            "description": "string",
+            "icon": "hexagon"
           }
         ]
       },
@@ -27044,7 +27142,7 @@ export const mockProposedInspections: Record<string, TwinInspection> = {
         "defaultOpen": true,
         "files": [
           {
-            "id": "r9",
+            "id": "r10",
             "name": "No live binding",
             "icon": "warning",
             "clickable": false
@@ -27101,6 +27199,13 @@ export const mockProposedInspections: Record<string, TwinInspection> = {
         },
         "nodeId": "actors",
         "rowId": "com.northbean.actor#role"
+      },
+      "r9": {
+        "level": {
+          "kind": "ontology"
+        },
+        "nodeId": "actors",
+        "rowId": "com.northbean.actor#responsibility"
       }
     }
   },
@@ -27233,6 +27338,49 @@ export const mockProposedInspections: Record<string, TwinInspection> = {
       }
     }
   },
+  "ontology|actors|com.northbean.actor#responsibility": {
+    "title": "responsibility",
+    "description": "Property of Actor",
+    "icon": "hexagon",
+    "groups": [
+      {
+        "id": "g0",
+        "title": "Type",
+        "icon": "hexagon",
+        "defaultOpen": true,
+        "files": [
+          {
+            "id": "r0",
+            "name": "string",
+            "icon": "hexagon",
+            "clickable": false
+          }
+        ]
+      },
+      {
+        "id": "g1",
+        "title": "Of",
+        "icon": "box",
+        "defaultOpen": true,
+        "files": [
+          {
+            "id": "r1",
+            "name": "Actor",
+            "icon": "user"
+          }
+        ]
+      }
+    ],
+    "targets": {
+      "r1": {
+        "level": {
+          "kind": "ontology"
+        },
+        "nodeId": "actors",
+        "rowId": "com.northbean.actor"
+      }
+    }
+  },
   "ontology|actors|actor-customer": {
     "title": "Customer",
     "description": "Actor · actor-customer",
@@ -27271,7 +27419,13 @@ export const mockProposedInspections: Record<string, TwinInspection> = {
           },
           {
             "id": "r3",
-            "name": "role: Subscribes to Northbean coffee",
+            "name": "role: customer",
+            "icon": "hexagon",
+            "clickable": false
+          },
+          {
+            "id": "r4",
+            "name": "responsibility: Subscribes to Northbean coffee",
             "icon": "hexagon",
             "clickable": false
           }
@@ -27284,27 +27438,27 @@ export const mockProposedInspections: Record<string, TwinInspection> = {
         "defaultOpen": true,
         "files": [
           {
-            "id": "r4",
+            "id": "r5",
             "name": "performs → Request refund",
             "icon": "link"
           },
           {
-            "id": "r5",
+            "id": "r6",
             "name": "performs → Cancel subscription",
             "icon": "link"
           },
           {
-            "id": "r6",
+            "id": "r7",
             "name": "performs → Pause subscription",
             "icon": "link"
           },
           {
-            "id": "r7",
+            "id": "r8",
             "name": "performs → Resume subscription",
             "icon": "link"
           },
           {
-            "id": "r8",
+            "id": "r9",
             "name": "performs → Start subscription",
             "icon": "link"
           }
@@ -27317,7 +27471,7 @@ export const mockProposedInspections: Record<string, TwinInspection> = {
         "defaultOpen": true,
         "files": [
           {
-            "id": "r9",
+            "id": "r10",
             "name": "business-model-agent",
             "icon": "bot",
             "clickable": false
@@ -27333,35 +27487,35 @@ export const mockProposedInspections: Record<string, TwinInspection> = {
         "nodeId": "actors",
         "rowId": "com.northbean.actor"
       },
-      "r4": {
+      "r5": {
         "level": {
           "kind": "workflow",
           "id": "refund"
         },
         "nodeId": "request"
       },
-      "r5": {
+      "r6": {
         "level": {
           "kind": "workflow",
           "id": "subscription-lifecycle"
         },
         "nodeId": "cancel"
       },
-      "r6": {
+      "r7": {
         "level": {
           "kind": "workflow",
           "id": "subscription-lifecycle"
         },
         "nodeId": "pause"
       },
-      "r7": {
+      "r8": {
         "level": {
           "kind": "workflow",
           "id": "subscription-lifecycle"
         },
         "nodeId": "resume"
       },
-      "r8": {
+      "r9": {
         "level": {
           "kind": "workflow",
           "id": "subscription-signup"
@@ -27408,7 +27562,13 @@ export const mockProposedInspections: Record<string, TwinInspection> = {
           },
           {
             "id": "r3",
-            "name": "role: Runs Northbean and decides what it sells",
+            "name": "role: owner",
+            "icon": "hexagon",
+            "clickable": false
+          },
+          {
+            "id": "r4",
+            "name": "responsibility: Runs Northbean and decides what it sells",
             "icon": "hexagon",
             "clickable": false
           }
@@ -27421,7 +27581,7 @@ export const mockProposedInspections: Record<string, TwinInspection> = {
         "defaultOpen": true,
         "files": [
           {
-            "id": "r4",
+            "id": "r5",
             "name": "performs → Retire coffee",
             "icon": "link"
           }
@@ -27434,7 +27594,7 @@ export const mockProposedInspections: Record<string, TwinInspection> = {
         "defaultOpen": true,
         "files": [
           {
-            "id": "r5",
+            "id": "r6",
             "name": "business-model-agent",
             "icon": "bot",
             "clickable": false
@@ -27450,7 +27610,7 @@ export const mockProposedInspections: Record<string, TwinInspection> = {
         "nodeId": "actors",
         "rowId": "com.northbean.actor"
       },
-      "r4": {
+      "r5": {
         "level": {
           "kind": "workflow",
           "id": "coffee-retirement"
@@ -27497,7 +27657,13 @@ export const mockProposedInspections: Record<string, TwinInspection> = {
           },
           {
             "id": "r3",
-            "name": "role: Roasts, packs and ships orders",
+            "name": "role: roaster",
+            "icon": "hexagon",
+            "clickable": false
+          },
+          {
+            "id": "r4",
+            "name": "responsibility: Roasts, packs and ships orders",
             "icon": "hexagon",
             "clickable": false
           }
@@ -27510,7 +27676,7 @@ export const mockProposedInspections: Record<string, TwinInspection> = {
         "defaultOpen": true,
         "files": [
           {
-            "id": "r4",
+            "id": "r5",
             "name": "performs → Fulfil order",
             "icon": "link"
           }
@@ -27523,7 +27689,7 @@ export const mockProposedInspections: Record<string, TwinInspection> = {
         "defaultOpen": true,
         "files": [
           {
-            "id": "r5",
+            "id": "r6",
             "name": "business-model-agent",
             "icon": "bot",
             "clickable": false
@@ -27539,7 +27705,7 @@ export const mockProposedInspections: Record<string, TwinInspection> = {
         "nodeId": "actors",
         "rowId": "com.northbean.actor"
       },
-      "r4": {
+      "r5": {
         "level": {
           "kind": "workflow",
           "id": "order-fulfilment"
@@ -27586,7 +27752,13 @@ export const mockProposedInspections: Record<string, TwinInspection> = {
           },
           {
             "id": "r3",
-            "name": "role: Approves refunds that need a lead",
+            "name": "role: support-lead",
+            "icon": "hexagon",
+            "clickable": false
+          },
+          {
+            "id": "r4",
+            "name": "responsibility: Approves refunds that need a lead",
             "icon": "hexagon",
             "clickable": false
           }
@@ -27599,12 +27771,12 @@ export const mockProposedInspections: Record<string, TwinInspection> = {
         "defaultOpen": true,
         "files": [
           {
-            "id": "r4",
+            "id": "r5",
             "name": "performs → Approve refund",
             "icon": "link"
           },
           {
-            "id": "r5",
+            "id": "r6",
             "name": "performs → Reject refund",
             "icon": "link"
           }
@@ -27617,7 +27789,7 @@ export const mockProposedInspections: Record<string, TwinInspection> = {
         "defaultOpen": true,
         "files": [
           {
-            "id": "r6",
+            "id": "r7",
             "name": "business-model-agent",
             "icon": "bot",
             "clickable": false
@@ -27633,14 +27805,14 @@ export const mockProposedInspections: Record<string, TwinInspection> = {
         "nodeId": "actors",
         "rowId": "com.northbean.actor"
       },
-      "r4": {
+      "r5": {
         "level": {
           "kind": "workflow",
           "id": "refund"
         },
         "nodeId": "approve"
       },
-      "r5": {
+      "r6": {
         "level": {
           "kind": "workflow",
           "id": "refund"
@@ -45141,7 +45313,7 @@ export const mockReleasedOntology = {
             "id": "com.northbean.actor",
             "title": "Actor",
             "icon": "user",
-            "definition": "Someone who acts in the business: performs the user steps of its workflows.",
+            "definition": "Someone who acts in the business: performs the user steps of its workflows. Its role is the Actor role people and agents are assigned.",
             "owner": "business-model-agent",
             "marks": [
               {
@@ -45169,6 +45341,12 @@ export const mockReleasedOntology = {
                   {
                     "id": "com.northbean.actor#role",
                     "label": "role",
+                    "caption": "string",
+                    "icon": "hexagon"
+                  },
+                  {
+                    "id": "com.northbean.actor#responsibility",
+                    "label": "responsibility",
                     "caption": "string",
                     "icon": "hexagon"
                   }
@@ -49038,7 +49216,7 @@ export const mockReleasedInspections: Record<string, TwinInspection> = {
           {
             "id": "r0",
             "name": "Actor",
-            "description": "Someone who acts in the business: performs the user steps of its workflows.",
+            "description": "Someone who acts in the business: performs the user steps of its workflows. Its role is the Actor role people and agents are assigned.",
             "icon": "user"
           }
         ]
@@ -49684,7 +49862,7 @@ export const mockReleasedInspections: Record<string, TwinInspection> = {
   },
   "ontology|actors|com.northbean.actor": {
     "title": "Actor",
-    "description": "Someone who acts in the business: performs the user steps of its workflows.",
+    "description": "Someone who acts in the business: performs the user steps of its workflows. Its role is the Actor role people and agents are assigned.",
     "icon": "user",
     "groups": [
       {
@@ -49767,6 +49945,12 @@ export const mockReleasedInspections: Record<string, TwinInspection> = {
             "name": "role",
             "description": "string",
             "icon": "hexagon"
+          },
+          {
+            "id": "r9",
+            "name": "responsibility",
+            "description": "string",
+            "icon": "hexagon"
           }
         ]
       },
@@ -49777,7 +49961,7 @@ export const mockReleasedInspections: Record<string, TwinInspection> = {
         "defaultOpen": true,
         "files": [
           {
-            "id": "r9",
+            "id": "r10",
             "name": "No live binding",
             "icon": "warning",
             "clickable": false
@@ -49834,6 +50018,13 @@ export const mockReleasedInspections: Record<string, TwinInspection> = {
         },
         "nodeId": "actors",
         "rowId": "com.northbean.actor#role"
+      },
+      "r9": {
+        "level": {
+          "kind": "ontology"
+        },
+        "nodeId": "actors",
+        "rowId": "com.northbean.actor#responsibility"
       }
     }
   },
@@ -49966,6 +50157,49 @@ export const mockReleasedInspections: Record<string, TwinInspection> = {
       }
     }
   },
+  "ontology|actors|com.northbean.actor#responsibility": {
+    "title": "responsibility",
+    "description": "Property of Actor",
+    "icon": "hexagon",
+    "groups": [
+      {
+        "id": "g0",
+        "title": "Type",
+        "icon": "hexagon",
+        "defaultOpen": true,
+        "files": [
+          {
+            "id": "r0",
+            "name": "string",
+            "icon": "hexagon",
+            "clickable": false
+          }
+        ]
+      },
+      {
+        "id": "g1",
+        "title": "Of",
+        "icon": "box",
+        "defaultOpen": true,
+        "files": [
+          {
+            "id": "r1",
+            "name": "Actor",
+            "icon": "user"
+          }
+        ]
+      }
+    ],
+    "targets": {
+      "r1": {
+        "level": {
+          "kind": "ontology"
+        },
+        "nodeId": "actors",
+        "rowId": "com.northbean.actor"
+      }
+    }
+  },
   "ontology|actors|actor-customer": {
     "title": "Customer",
     "description": "Actor · actor-customer",
@@ -50004,7 +50238,13 @@ export const mockReleasedInspections: Record<string, TwinInspection> = {
           },
           {
             "id": "r3",
-            "name": "role: Subscribes to Northbean coffee",
+            "name": "role: customer",
+            "icon": "hexagon",
+            "clickable": false
+          },
+          {
+            "id": "r4",
+            "name": "responsibility: Subscribes to Northbean coffee",
             "icon": "hexagon",
             "clickable": false
           }
@@ -50017,27 +50257,27 @@ export const mockReleasedInspections: Record<string, TwinInspection> = {
         "defaultOpen": true,
         "files": [
           {
-            "id": "r4",
+            "id": "r5",
             "name": "performs → Request refund",
             "icon": "link"
           },
           {
-            "id": "r5",
+            "id": "r6",
             "name": "performs → Cancel subscription",
             "icon": "link"
           },
           {
-            "id": "r6",
+            "id": "r7",
             "name": "performs → Pause subscription",
             "icon": "link"
           },
           {
-            "id": "r7",
+            "id": "r8",
             "name": "performs → Resume subscription",
             "icon": "link"
           },
           {
-            "id": "r8",
+            "id": "r9",
             "name": "performs → Start subscription",
             "icon": "link"
           }
@@ -50050,7 +50290,7 @@ export const mockReleasedInspections: Record<string, TwinInspection> = {
         "defaultOpen": true,
         "files": [
           {
-            "id": "r9",
+            "id": "r10",
             "name": "business-model-agent",
             "icon": "bot",
             "clickable": false
@@ -50066,35 +50306,35 @@ export const mockReleasedInspections: Record<string, TwinInspection> = {
         "nodeId": "actors",
         "rowId": "com.northbean.actor"
       },
-      "r4": {
+      "r5": {
         "level": {
           "kind": "workflow",
           "id": "refund"
         },
         "nodeId": "request"
       },
-      "r5": {
+      "r6": {
         "level": {
           "kind": "workflow",
           "id": "subscription-lifecycle"
         },
         "nodeId": "cancel"
       },
-      "r6": {
+      "r7": {
         "level": {
           "kind": "workflow",
           "id": "subscription-lifecycle"
         },
         "nodeId": "pause"
       },
-      "r7": {
+      "r8": {
         "level": {
           "kind": "workflow",
           "id": "subscription-lifecycle"
         },
         "nodeId": "resume"
       },
-      "r8": {
+      "r9": {
         "level": {
           "kind": "workflow",
           "id": "subscription-signup"
@@ -50141,7 +50381,13 @@ export const mockReleasedInspections: Record<string, TwinInspection> = {
           },
           {
             "id": "r3",
-            "name": "role: Runs Northbean and decides what it sells",
+            "name": "role: owner",
+            "icon": "hexagon",
+            "clickable": false
+          },
+          {
+            "id": "r4",
+            "name": "responsibility: Runs Northbean and decides what it sells",
             "icon": "hexagon",
             "clickable": false
           }
@@ -50154,7 +50400,7 @@ export const mockReleasedInspections: Record<string, TwinInspection> = {
         "defaultOpen": true,
         "files": [
           {
-            "id": "r4",
+            "id": "r5",
             "name": "performs → Retire coffee",
             "icon": "link"
           }
@@ -50167,7 +50413,7 @@ export const mockReleasedInspections: Record<string, TwinInspection> = {
         "defaultOpen": true,
         "files": [
           {
-            "id": "r5",
+            "id": "r6",
             "name": "business-model-agent",
             "icon": "bot",
             "clickable": false
@@ -50183,7 +50429,7 @@ export const mockReleasedInspections: Record<string, TwinInspection> = {
         "nodeId": "actors",
         "rowId": "com.northbean.actor"
       },
-      "r4": {
+      "r5": {
         "level": {
           "kind": "workflow",
           "id": "coffee-retirement"
@@ -50230,7 +50476,13 @@ export const mockReleasedInspections: Record<string, TwinInspection> = {
           },
           {
             "id": "r3",
-            "name": "role: Roasts, packs and ships orders",
+            "name": "role: roaster",
+            "icon": "hexagon",
+            "clickable": false
+          },
+          {
+            "id": "r4",
+            "name": "responsibility: Roasts, packs and ships orders",
             "icon": "hexagon",
             "clickable": false
           }
@@ -50243,7 +50495,7 @@ export const mockReleasedInspections: Record<string, TwinInspection> = {
         "defaultOpen": true,
         "files": [
           {
-            "id": "r4",
+            "id": "r5",
             "name": "performs → Fulfil order",
             "icon": "link"
           }
@@ -50256,7 +50508,7 @@ export const mockReleasedInspections: Record<string, TwinInspection> = {
         "defaultOpen": true,
         "files": [
           {
-            "id": "r5",
+            "id": "r6",
             "name": "business-model-agent",
             "icon": "bot",
             "clickable": false
@@ -50272,7 +50524,7 @@ export const mockReleasedInspections: Record<string, TwinInspection> = {
         "nodeId": "actors",
         "rowId": "com.northbean.actor"
       },
-      "r4": {
+      "r5": {
         "level": {
           "kind": "workflow",
           "id": "order-fulfilment"
@@ -50319,7 +50571,13 @@ export const mockReleasedInspections: Record<string, TwinInspection> = {
           },
           {
             "id": "r3",
-            "name": "role: Approves refunds that need a lead",
+            "name": "role: support-lead",
+            "icon": "hexagon",
+            "clickable": false
+          },
+          {
+            "id": "r4",
+            "name": "responsibility: Approves refunds that need a lead",
             "icon": "hexagon",
             "clickable": false
           }
@@ -50332,12 +50590,12 @@ export const mockReleasedInspections: Record<string, TwinInspection> = {
         "defaultOpen": true,
         "files": [
           {
-            "id": "r4",
+            "id": "r5",
             "name": "performs → Approve refund",
             "icon": "link"
           },
           {
-            "id": "r5",
+            "id": "r6",
             "name": "performs → Reject refund",
             "icon": "link"
           }
@@ -50350,7 +50608,7 @@ export const mockReleasedInspections: Record<string, TwinInspection> = {
         "defaultOpen": true,
         "files": [
           {
-            "id": "r6",
+            "id": "r7",
             "name": "business-model-agent",
             "icon": "bot",
             "clickable": false
@@ -50366,14 +50624,14 @@ export const mockReleasedInspections: Record<string, TwinInspection> = {
         "nodeId": "actors",
         "rowId": "com.northbean.actor"
       },
-      "r4": {
+      "r5": {
         "level": {
           "kind": "workflow",
           "id": "refund"
         },
         "nodeId": "approve"
       },
-      "r5": {
+      "r6": {
         "level": {
           "kind": "workflow",
           "id": "refund"
@@ -68008,7 +68266,7 @@ export const mockConversation = [
           "command": "waypoint-authoring query --changes"
         },
         "status": "completed",
-        "result": "{\n  \"hash\": \"e7fd6d3acea23656d162141f81f4b27e26c903c3233c9b4fb6ac0868317cb83c\",\n  \"valid\": true,\n  \"parentRelease\": \"rev1\",\n  \"changes\": {\n    \"added\": [\n      \"seg-gifters\"\n    ],\n    \"removed\": [],\n    \"changed\": []\n  }\n}"
+        "result": "{\n  \"hash\": \"92edcb411453dbbbab0680c1b309812e2a4660b415fc48ef8dad8b244c9448e0\",\n  \"valid\": true,\n  \"parentRelease\": \"rev1\",\n  \"changes\": {\n    \"added\": [\n      \"seg-gifters\"\n    ],\n    \"removed\": [],\n    \"changed\": []\n  }\n}"
       },
       {
         "id": "tc3",
@@ -68025,15 +68283,15 @@ export const mockConversation = [
     "id": "m3",
     "type": "ai",
     "role": "orchestrator",
-    "content": "Proposed revision e7fd6d3acea2 (from 9f903a32cac3):\n\n**Added:** seg-gifters (Instance \"Gifters\"); action com.northbean.gift-subscription (\"Gift subscription\", on Subscription).\n**Impact:** Gift subscription runs subscription-signup/start (Start subscription), which it shares with Start subscription; performed by Customer; exercising Recurring billing. Nothing that exists today changes.\n\n_The added action comes from a diff of the two compiled business definitions: `query --changes` does not report action types._\n\nNothing changes until you approve. Approving submits it as a pull request; the business changes when that revision is compiled and released."
+    "content": "Proposed revision 92edcb411453 (from 7814d03ccb12):\n\n**Added:** seg-gifters (Instance \"Gifters\"); action com.northbean.gift-subscription (\"Gift subscription\", on Subscription).\n**Impact:** Gift subscription runs subscription-signup/start (Start subscription), which it shares with Start subscription; performed by Customer; exercising Recurring billing. Nothing that exists today changes.\n\n_The added action comes from a diff of the two compiled business definitions: `query --changes` does not report action types._\n\nNothing changes until you approve. Approving submits it as a pull request; the business changes when that revision is compiled and released."
   }
 ] as RefinementMessage[];
 export const mockApprovalRequest = {
   "name": "waypoint-authoring business submit",
   "args": {
     "summary": "Offer gift subscriptions",
-    "revision": "e7fd6d3acea23656d162141f81f4b27e26c903c3233c9b4fb6ac0868317cb83c",
-    "parent": "9f903a32cac39404fbb76e2fe4a69ada3d9ce946e6dbab7b7d6781759bcf230c",
+    "revision": "92edcb411453dbbbab0680c1b309812e2a4660b415fc48ef8dad8b244c9448e0",
+    "parent": "7814d03ccb12194824a290108e698ae65a6ffcd5488992fe6740499c8b684afa",
     "added": [
       "seg-gifters",
       "com.northbean.gift-subscription"
@@ -68048,13 +68306,13 @@ export const mockAfterApproval = {
   "id": "m4",
   "type": "ai",
   "role": "orchestrator",
-  "content": "Submitted as a pull request. The view shows revision e7fd6d3acea2 once it is compiled and released; until then the business is unchanged."
+  "content": "Submitted as a pull request. The view shows revision 92edcb411453 once it is compiled and released; until then the business is unchanged."
 } as RefinementMessage;
 export const mockAfterRelease = {
   "id": "m5",
   "type": "ai",
   "role": "orchestrator",
-  "content": "Revision e7fd6d3acea2 is compiled and released."
+  "content": "Revision 92edcb411453 is compiled and released."
 } as RefinementMessage;
 export const mockAfterRejection = {
   "id": "m4r",
@@ -68075,7 +68333,7 @@ export const mockProposalStatus: NodeEditorStatus = {
   "tone": "info",
   "title": "Proposed change, not applied",
   "details": [
-    "Revision e7fd6d3acea2 is a proposal: what it adds and changes is marked in place. Nothing changes until it is approved, compiled and released."
+    "Revision 92edcb411453 is a proposal: what it adds and changes is marked in place. Nothing changes until it is approved, compiled and released."
   ]
 };
 export const mockErrorStatus: NodeEditorStatus = {
@@ -68089,6 +68347,6 @@ export const mockPendingStatus: NodeEditorStatus = {
   "tone": "warning",
   "title": "Approved: pending compile and release",
   "details": [
-    "Submitted as a pull request. The business is unchanged until revision e7fd6d3acea2 is compiled and released."
+    "Submitted as a pull request. The business is unchanged until revision 92edcb411453 is compiled and released."
   ]
 };
