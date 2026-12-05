@@ -71,3 +71,11 @@ export type { ComparisonReportProps, ComparisonCriterion, ComparisonSide } from 
 // EvalImprovementPanel Block
 export { EvalImprovementPanel, nextExperiment } from './EvalImprovementPanel'
 export type { EvalImprovementPanelProps, EvalImprovementTarget, EvalProposedChange, EvalExperiment, EvalExperimentStep } from './EvalImprovementPanel'
+
+// ReleasesListPanel Block
+export { ReleasesListPanel } from './ReleasesListPanel'
+export type { ReleasesListPanelProps, ReleasesListRowItem } from './ReleasesListPanel'
+
+// ReleaseDetailPanel Block
+export { ReleaseDetailPanel } from './ReleaseDetailPanel'
+export type { ReleaseDetailPanelProps, ReleaseDetailData, ReleaseDetailActionItem } from './ReleaseDetailPanel'

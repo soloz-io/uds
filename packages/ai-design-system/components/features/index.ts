@@ -55,10 +55,6 @@ export type {
   GitConnectionsFeatureData,
   GitConnectionsFeatureActionHandlers,
   ConnectedOrganization,
-  ActiveBusinessRelease,
-  BusinessReconcilerStatus,
-  BusinessRelease,
-  BusinessReleasePlan,
   BusinessRepository,
   BoxConnectionItem,
   GitConnectionState,
@@ -72,4 +68,24 @@ export type {
   InspectorSheetGroup,
   UseInspectorSheetReturn,
 } from "./InspectorSheet";
+
+// ReleasesFeature Feature
+export { ReleasesFeature } from "./ReleasesFeature";
+export type {
+  ReleasesFeatureProps,
+  UseReleasesFeatureReturn,
+  ReleaseLifecycleStatus,
+  ReleaseDeployedBy,
+  ReleaseMilestone,
+  ReleaseMilestoneStatus,
+  ReleaseAttentionAction,
+  ReleaseAttentionItem,
+  ReleaseInProgressItem,
+  ReleasePlanRow,
+  ReleaseApprovalDetail,
+  ReleaseLogEntry,
+  ReleaseChangeCounts,
+  ReleaseRowItem,
+  ReleaseDetailItem,
+} from "./ReleasesFeature";
 

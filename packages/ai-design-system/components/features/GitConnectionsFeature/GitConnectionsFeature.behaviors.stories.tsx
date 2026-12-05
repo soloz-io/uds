@@ -65,7 +65,7 @@ export const BehaviorReadyToProvision: Story = {
   },
 }
 
-/** Repository already provisioned and release published */
+/** Repository already provisioned */
 export const BehaviorProvisioned: Story = {
   name: 'Behavior: Repository Provisioned',
   args: {
@@ -74,7 +74,7 @@ export const BehaviorProvisioned: Story = {
   },
   play: async ({ canvasElement, args }) => {
     const canvas = within(canvasElement)
-    expect(await canvas.findByText("Release status")).toBeInTheDocument()
+    expect(await canvas.findByText("soloz-io/expense-re-v2-business")).toBeInTheDocument()
 
     const openButton = await canvas.findByRole('button', { name: /Open repository/i })
     expect(openButton).toBeInTheDocument()

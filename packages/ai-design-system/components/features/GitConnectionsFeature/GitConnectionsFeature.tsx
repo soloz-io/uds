@@ -32,9 +32,6 @@ export function GitConnectionsFeature({
     suggestedRepoName,
     defaultBranch = "main",
     repository,
-    activeRelease = null,
-    releases = [],
-    reconcilers = [],
     boxes = [],
     busy,
   } = data;
@@ -62,9 +59,6 @@ export function GitConnectionsFeature({
         suggestedRepoName={suggestedRepoName}
         defaultBranch={defaultBranch}
         repository={repository}
-        activeRelease={activeRelease}
-        releases={releases}
-        reconcilers={reconcilers}
         busy={busy}
         onSelectOrg={actions.onSelectOrg}
         onCreateRepository={actions.onCreateRepository}

@@ -6,7 +6,6 @@ export const mockUninstalledData: GitConnectionsFeatureData = {
   suggestedRepoName: 'expense-re-v2-business',
   defaultBranch: 'main',
   repository: null,
-  releases: [],
   boxes: [],
   busy: null,
 };
@@ -21,7 +20,6 @@ export const mockReadyData: GitConnectionsFeatureData = {
   suggestedRepoName: 'expense-re-v2-business',
   defaultBranch: 'main',
   repository: null,
-  releases: [],
   boxes: [],
   busy: null,
 };
@@ -39,14 +37,6 @@ export const mockProvisionedData: GitConnectionsFeatureData = {
     url: 'https://github.com/soloz-io/expense-re-v2-business',
     defaultBranch: 'main',
   },
-  releases: [
-    {
-      version: '0.1.0',
-      commit_sha: '7a2b9ef184d0b1',
-      digest: 'sha256:4a3e21890cfb129038d818274a91cbf2109',
-      image: 'ghcr.io/soloz-io/expense-re-v2-business',
-    },
-  ],
   boxes: [],
   busy: null,
 };
