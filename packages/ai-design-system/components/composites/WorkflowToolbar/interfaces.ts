@@ -3,6 +3,9 @@ import type React from "react";
 export interface WorkflowVersion {
   id: string;
   label: string;
+  description?: string;
+  badge?: string;
+  badgeVariant?: "default" | "secondary" | "outline" | "destructive";
 }
 
 export interface ToolbarActionSwitcherItem {
@@ -36,6 +39,10 @@ export interface ToolbarAction {
   id: string;
   icon: string | React.ReactNode;
   title: string;
+  /** Optional text label rendered alongside the icon; omitted keeps the icon-only button */
+  label?: string;
+  /** Explicit visual variant (e.g. "default" primary action or "outline"/"secondary") */
+  variant?: "default" | "secondary" | "outline" | "ghost" | "destructive";
   onClick?: () => void;
   disabled?: boolean;
   loading?: boolean;

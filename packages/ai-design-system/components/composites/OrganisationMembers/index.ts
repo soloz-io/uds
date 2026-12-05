@@ -3,4 +3,6 @@ export type {
   OrganisationMembersProps,
   OrganisationMember,
   OrganisationRole,
+  MemberRoleOption,
+  MemberGrantOption,
 } from "./OrganisationMembers";

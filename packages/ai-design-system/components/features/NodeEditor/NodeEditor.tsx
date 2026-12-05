@@ -124,6 +124,8 @@ export interface NodeEditorProps {
   agentPanel?: ReactNode;
   /** Opens the agent panel when it becomes true, e.g. when the agent asks for something */
   agentPanelAttention?: boolean;
+  /** Optional centered overlay shown inside the canvas when there are no nodes */
+  emptyState?: ReactNode;
 }
 
 /** A selected node, and the item (a group's card or row) when one is selected. */
@@ -213,6 +215,7 @@ export function NodeEditor({
   sidePanel,
   agentPanel,
   agentPanelAttention,
+  emptyState,
 }: NodeEditorProps) {
   const attention = Boolean(agentPanelAttention);
   const [showAgent, setShowAgent] = useState(attention);
@@ -398,6 +401,7 @@ export function NodeEditor({
   const hasBreadcrumbs = Boolean(breadcrumbs && breadcrumbs.length > 0);
 
   const canvas = (
+    <div className="relative h-full w-full">
       <WorkflowCanvas
         className="h-full w-full"
         edges={view.edges}
@@ -449,6 +453,12 @@ export function NodeEditor({
         onNodeDoubleClick={onNodeDoubleClick}
         onEdgeClick={onEdgeClick}
       />
+      {view.nodes.length === 0 && emptyState && (
+        <div className="pointer-events-none absolute inset-0 flex items-center justify-center p-6">
+          <div className="pointer-events-auto">{emptyState}</div>
+        </div>
+      )}
+    </div>
   );
 
   // Without panels the editor is exactly the canvas, as it has always been.

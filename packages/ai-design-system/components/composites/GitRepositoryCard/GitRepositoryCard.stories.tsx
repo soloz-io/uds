@@ -40,14 +40,11 @@ export const Provisioned: Story = {
       fullName: "acme-corp/acme-business",
       url: "https://github.com/acme-corp/acme-business",
     },
-    releases: [
-      {
-        version: "0.1.0",
-        commit_sha: "abcd1234ef56",
-        digest: "sha256:1234567890abcdef1234567890abcdef",
-        image: "ghcr.io/acme-corp/acme-business",
-      },
-    ],
+    activeRelease: {
+      version: "0.1.0",
+      digest: "sha256:1234567890abcdef1234567890abcdef",
+      activated_at: "2026-12-04T10:00:00Z",
+    },
     onOpenRepository: () => console.log("openRepo"),
   },
 };

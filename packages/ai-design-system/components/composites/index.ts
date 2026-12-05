@@ -379,7 +379,14 @@ export type {
 
 // ShareDialog Composite
 export { ShareDialog } from './ShareDialog'
-export type { ShareDialogProps, ShareItem, ExpiryDuration } from './ShareDialog'
+export type {
+  ShareDialogProps,
+  ShareItem,
+  ExpiryDuration,
+  ShareDialogInviteOption,
+  ShareDialogGrantOption,
+  ShareDialogInviteInput,
+} from './ShareDialog'
 
 // ConfirmDialog Composite
 export { ConfirmDialog } from './ConfirmDialog'
@@ -427,7 +434,13 @@ export type { OutcomeListProps, ComputerOutcome } from './OutcomeList'
 
 // OrganisationMembers Composite
 export { OrganisationMembers } from './OrganisationMembers'
-export type { OrganisationMembersProps, OrganisationMember, OrganisationRole } from './OrganisationMembers'
+export type {
+  OrganisationMembersProps,
+  OrganisationMember,
+  OrganisationRole,
+  MemberRoleOption,
+  MemberGrantOption,
+} from './OrganisationMembers'
 
 
 // GroupNode Composite
@@ -452,7 +465,10 @@ export type {
   GitRepositoryCardProps,
   GitOrganizationOption,
   GitRepositoryInfo,
+  GitActiveRelease,
+  GitReconcilerItem,
   GitReleaseItem,
+  GitReleasePlan,
 } from './GitRepositoryCard'
 
 // KamarkatBoxesCard Composite

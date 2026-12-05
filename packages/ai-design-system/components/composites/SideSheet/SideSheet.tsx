@@ -154,6 +154,7 @@ export const SideSheet = React.memo<SideSheetProps>(
               </div>
               {showCloseButton && (
                 <Button
+                  type="button"
                   variant="ghost"
                   size="icon"
                   onClick={() => onOpenChange(false)}

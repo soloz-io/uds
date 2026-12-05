@@ -43,6 +43,8 @@ export interface InspectorSheetProps {
   onFileSelect?: (fileId: string) => void;
   /** Disable click events and selection highlights on the rows */
   disableItemClick?: boolean;
+  /** Optional header content rendered above the grouped items (e.g. a pending approval banner) */
+  headerContent?: React.ReactNode;
   className?: string;
 }
 
@@ -63,6 +65,7 @@ export function InspectorSheet({
   selectedFileId,
   onFileSelect,
   disableItemClick = false,
+  headerContent,
   className,
 }: InspectorSheetProps) {
   const fileById = React.useMemo(
@@ -95,6 +98,7 @@ export function InspectorSheet({
       className={cn(DOCKED, className)}
       contentClassName="text-xs gap-4"
     >
+      {headerContent}
       {groups.length > 0 && (
         <FileQueue
           groups={groups}

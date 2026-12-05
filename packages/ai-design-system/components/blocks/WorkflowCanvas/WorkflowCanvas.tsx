@@ -178,32 +178,16 @@ function WorkflowCanvasInner({
         zoomOnDoubleClick={false}
         onEdgeClick={onEdgeClick as (event: React.MouseEvent, edge: XYFlowEdge) => void}
       >
-        {topLeft && (
+        {(topLeft || topCenter || topRight) && (
           <Panel
-            className="pointer-events-auto border-none bg-transparent p-0"
+            className="!inset-x-0 !top-0 !m-0 flex w-full flex-wrap items-start justify-between gap-2 border-none bg-transparent p-3 pointer-events-none"
             position="top-left"
           >
-            {topLeft}
-          </Panel>
-        )}
-        {topRight && (
-          <Panel
-            className="pointer-events-auto border-none bg-transparent p-0"
-            position="top-right"
-          >
-            {topRight}
-          </Panel>
-        )}
-        {topCenter && (
-          // Rendered top-left, not top-center — the prop name is legacy
-          // (its one real consumer, the device-preview toolbar, moved to
-          // left alignment; nothing else uses this slot for content that
-          // actually wants centering).
-          <Panel
-            className="pointer-events-auto border-none bg-transparent p-0"
-            position="top-left"
-          >
-            {topCenter}
+            <div className="pointer-events-auto flex flex-wrap items-start gap-2">
+              {topLeft}
+              {topCenter}
+            </div>
+            {topRight && <div className="pointer-events-auto ml-auto">{topRight}</div>}
           </Panel>
         )}
         <Panel

@@ -27,11 +27,38 @@ export interface GitRepositoryInfo {
   url: string;
 }
 
+export interface GitReleasePlan {
+  roles?: { create?: string[]; delete?: string[] };
+  agents?: { create?: string[]; delete?: string[] };
+  actions?: { add?: string[]; change?: string[]; remove?: string[] };
+  windows?: { open?: string[]; close?: string[] };
+}
+
 export interface GitReleaseItem {
   version: string;
   commit_sha: string;
   digest: string;
   image: string;
+  created_at?: string;
+  release_url?: string | null;
+  activation?: "pending" | "activated" | "failed";
+  activation_error?: string | null;
+  plan?: GitReleasePlan | null;
+}
+
+export interface GitActiveRelease {
+  version: string;
+  digest: string;
+  activated_at: string;
+}
+
+export interface GitReconcilerItem {
+  reconciler: string;
+  status: string;
+  condition: string | null;
+  drift: string[] | null;
+  attempts?: number;
+  updated_at?: string;
 }
 
 export interface GitRepositoryCardProps {
@@ -41,7 +68,9 @@ export interface GitRepositoryCardProps {
   suggestedRepoName: string;
   defaultBranch?: string;
   repository?: GitRepositoryInfo | null;
+  activeRelease?: GitActiveRelease | null;
   releases?: GitReleaseItem[];
+  reconcilers?: GitReconcilerItem[];
   busy?: string | null;
   onSelectOrg?: (installationId: string) => void;
   onCreateRepository?: (installationId?: string) => void;
@@ -49,6 +78,12 @@ export interface GitRepositoryCardProps {
   onSelectBranch?: (branch: string) => void;
   onCancel?: () => void;
   className?: string;
+}
+
+function formatTimestamp(iso?: string): string | null {
+  if (!iso) return null;
+  const d = new Date(iso);
+  return Number.isNaN(d.getTime()) ? iso : d.toLocaleString();
 }
 
 /**
@@ -63,7 +98,8 @@ export function GitRepositoryCard({
   suggestedRepoName,
   defaultBranch = "main",
   repository,
-  releases = [],
+  activeRelease,
+  reconcilers = [],
   busy,
   onSelectOrg,
   onCreateRepository,
@@ -76,7 +112,6 @@ export function GitRepositoryCard({
     selectedOrgId ?? (organizations.length > 0 ? organizations[0].installationId : undefined);
   const currentOrg = organizations.find((o) => o.installationId === currentOrgId);
   const isProvisioned = state === "provisioned" && !!repository;
-  const latestRelease = releases[0];
 
   return (
     <section className={cn("flex flex-col gap-3", className)}>
@@ -204,32 +239,87 @@ export function GitRepositoryCard({
             </div>
           </div>
 
-          {/* Row 4: Release Status (When provisioned) */}
+          {/* Row 4: Active Release (When provisioned) */}
           {isProvisioned && (
             <div className="flex flex-col justify-between gap-2 p-5 sm:flex-row sm:items-center">
               <div className="flex flex-col gap-1">
                 <Label className="text-sm font-medium text-foreground">
-                  Release status
+                  Active release
                 </Label>
                 <p className="text-xs text-muted-foreground">
-                  Immutable Business Release published to GitHub Container Registry.
+                  Immutable Business Release currently serving this project.
                 </p>
               </div>
               <div className="shrink-0">
-                {latestRelease ? (
+                {activeRelease ? (
                   <div className="flex flex-col items-start gap-1 sm:items-end">
-                    <Badge variant="success" className="font-mono text-xs">
-                      v{latestRelease.version} · {latestRelease.commit_sha.slice(0, 7)}
-                    </Badge>
-                    <span className="max-w-[280px] truncate font-mono text-[11px] text-muted-foreground">
-                      {latestRelease.image}@{latestRelease.digest.slice(0, 19)}…
+                    <div className="flex items-center gap-2">
+                      <Badge variant="success" className="font-mono text-xs">
+                        v{activeRelease.version}
+                      </Badge>
+                      <span className="text-xs text-muted-foreground">
+                        Activated {formatTimestamp(activeRelease.activated_at)}
+                      </span>
+                    </div>
+                    <span className="max-w-[340px] truncate font-mono text-[11px] text-muted-foreground">
+                      {activeRelease.digest}
                     </span>
                   </div>
                 ) : (
                   <span className="text-xs text-muted-foreground">
-                    No release yet: the first merge to main publishes one.
+                    No active release yet: the first merge to main activates one.
                   </span>
                 )}
+              </div>
+            </div>
+          )}
+
+          {/* Row 5: Reconcilers */}
+          {isProvisioned && reconcilers.length > 0 && (
+            <div className="flex flex-col gap-3 p-5">
+              <div className="flex flex-col gap-1">
+                <Label className="text-sm font-medium text-foreground">
+                  Reconcilers
+                </Label>
+                <p className="text-xs text-muted-foreground">
+                  Live convergence conditions and detected drift for the active release.
+                </p>
+              </div>
+              <div className="flex flex-col divide-y divide-border rounded-md border border-border">
+                {reconcilers.map((rec) => {
+                  const isConverged = rec.status === "converged";
+                  return (
+                    <div key={rec.reconciler} className="flex flex-col gap-1 p-3">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <span className="font-mono text-xs font-medium text-foreground">
+                          {rec.reconciler}
+                        </span>
+                        <div className="flex items-center gap-2">
+                          <Badge variant={isConverged ? "success" : "destructive"} className="text-[11px]">
+                            {rec.status}
+                          </Badge>
+                          {rec.updated_at && (
+                            <span className="text-[11px] text-muted-foreground">
+                              {formatTimestamp(rec.updated_at)}
+                            </span>
+                          )}
+                        </div>
+                      </div>
+                      {rec.condition && (
+                        <p className="text-xs text-destructive break-all">{rec.condition}</p>
+                      )}
+                      {rec.drift && rec.drift.length > 0 ? (
+                        <ul className="list-disc pl-4 text-xs text-muted-foreground">
+                          {rec.drift.map((d) => (
+                            <li key={d}>{d}</li>
+                          ))}
+                        </ul>
+                      ) : (
+                        <p className="text-xs text-muted-foreground">No drift</p>
+                      )}
+                    </div>
+                  );
+                })}
               </div>
             </div>
           )}

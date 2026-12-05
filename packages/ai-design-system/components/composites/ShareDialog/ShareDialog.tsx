@@ -41,16 +41,44 @@ export interface ShareItem {
 	revokedAt: string | null;
 	/** The share's public link; null when it can no longer be shown (revoke and share again). */
 	url: string | null;
+	/** Optional display label (e.g. invitee email and role for project invitations). */
+	label?: string;
+}
+
+export interface ShareDialogInviteOption {
+	value: string;
+	label: string;
+}
+
+export interface ShareDialogGrantOption {
+	key: string;
+	label: string;
+	description?: string;
+}
+
+export interface ShareDialogInviteInput {
+	email: string;
+	role: string;
+	grants: string[];
+	expiresIn: ExpiryDuration;
 }
 
 export interface ShareDialogProps {
 	open?: boolean;
 	onOpenChange?: (open: boolean) => void;
 	shares?: ShareItem[];
-	onCreate: (
+	onCreate?: (
 		expiresIn: ExpiryDuration,
 	) => Promise<{ url: string; expiresAt: string | null }>;
+	/** When provided, switches the dialog into person-invitation mode with roles and grants (e.g. publisher, releaser). */
+	onInvite?: (
+		input: ShareDialogInviteInput,
+	) => Promise<{ url: string; expiresAt: string | null }>;
 	onRevoke: (id: string) => Promise<void>;
+	title?: string;
+	description?: string;
+	roleOptions?: ShareDialogInviteOption[];
+	grantOptions?: ShareDialogGrantOption[];
 	loading?: boolean;
 	error?: string | Error | null;
 	initialUrl?: string;
@@ -82,13 +110,24 @@ export const ShareDialog: React.FC<ShareDialogProps> = ({
 	onOpenChange,
 	shares = [],
 	onCreate,
+	onInvite,
 	onRevoke,
+	title,
+	description,
+	roleOptions = [
+		{ value: "member", label: "Member" },
+		{ value: "administrator", label: "Administrator" },
+	],
+	grantOptions = [],
 	loading = false,
 	error,
 	initialUrl = "",
 	className,
 }) => {
 	const [expiresIn, setExpiresIn] = React.useState<ExpiryDuration>("30d");
+	const [inviteEmail, setInviteEmail] = React.useState("");
+	const [inviteRole, setInviteRole] = React.useState(roleOptions[0]?.value ?? "member");
+	const [inviteGrants, setInviteGrants] = React.useState<string[]>([]);
 	const [createdUrl, setCreatedUrl] = React.useState<string>(initialUrl);
 	const [isCreating, setIsCreating] = React.useState(false);
 	const [shareToRevoke, setShareToRevoke] = React.useState<string | null>(null);
@@ -109,6 +148,9 @@ export const ShareDialog: React.FC<ShareDialogProps> = ({
 	const handleOpenChange = (nextOpen: boolean) => {
 		if (!nextOpen) {
 			setCreatedUrl("");
+			setInviteEmail("");
+			setInviteRole(roleOptions[0]?.value ?? "member");
+			setInviteGrants([]);
 			setCopied(false);
 			setCopyHint(null);
 			setShareToRevoke(null);
@@ -117,17 +159,32 @@ export const ShareDialog: React.FC<ShareDialogProps> = ({
 		onOpenChange?.(nextOpen);
 	};
 
+	const toggleGrant = (key: string) => {
+		setInviteGrants((prev) => (prev.includes(key) ? prev.filter((k) => k !== key) : [...prev, key]));
+	};
+
 	const handleCreate = async () => {
 		try {
 			setIsCreating(true);
-			const res = await onCreate(expiresIn);
+			const res = onInvite
+				? await onInvite({
+						email: inviteEmail.trim().toLowerCase(),
+						role: inviteRole,
+						grants: inviteGrants,
+						expiresIn,
+					})
+				: await onCreate!(expiresIn);
 			setCreatedUrl(res.url);
+			if (onInvite) {
+				setInviteEmail("");
+				setInviteGrants([]);
+			}
 			setCopied(false);
 			setCopyHint(null);
-			toast.success("Share link created");
+			toast.success(onInvite ? "Invitation created" : "Share link created");
 		} catch (err) {
 			const message =
-				err instanceof Error ? err.message : "Failed to create share link";
+				err instanceof Error ? err.message : onInvite ? "Failed to create invitation" : "Failed to create share link";
 			toast.error(message);
 		} finally {
 			setIsCreating(false);
@@ -204,9 +261,12 @@ export const ShareDialog: React.FC<ShareDialogProps> = ({
 					data-testid="share-dialog-content"
 				>
 					<DialogHeader>
-						<DialogTitle>Share conversation</DialogTitle>
+						<DialogTitle>{title ?? (onInvite ? "Invite person" : "Share conversation")}</DialogTitle>
 						<DialogDescription>
-							Anyone with the link can view a replay of this conversation.
+							{description ??
+								(onInvite
+									? "Invite a person to this project and optionally grant release permissions."
+									: "Anyone with the link can view a replay of this conversation.")}
 						</DialogDescription>
 					</DialogHeader>
 
@@ -222,6 +282,56 @@ export const ShareDialog: React.FC<ShareDialogProps> = ({
 
 					{/* Creation Section */}
 					<div className="space-y-4">
+						{onInvite && (
+							<div className="space-y-3">
+								<div className="flex flex-col sm:flex-row gap-2">
+									<Input
+										type="email"
+										placeholder="colleague@example.com"
+										value={inviteEmail}
+										onChange={(e) => setInviteEmail(e.target.value)}
+										aria-label="Invitee email"
+										data-testid="share-invite-email-input"
+										className="flex-1"
+									/>
+									<Select value={inviteRole} onValueChange={setInviteRole}>
+										<SelectTrigger className="w-full sm:w-[150px]" aria-label="Project role" data-testid="share-invite-role-select">
+											<SelectValue placeholder="Role" />
+										</SelectTrigger>
+										<SelectContent>
+											{roleOptions.map((r) => (
+												<SelectItem key={r.value} value={r.value}>
+													{r.label}
+												</SelectItem>
+											))}
+										</SelectContent>
+									</Select>
+								</div>
+								{grantOptions.length > 0 && (
+									<div className="flex flex-wrap items-center gap-2">
+										<span className="text-xs text-muted-foreground">Release permissions (people only):</span>
+										{grantOptions.map((g) => {
+											const active = inviteGrants.includes(g.key);
+											return (
+												<Button
+													key={g.key}
+													type="button"
+													size="sm"
+													variant={active ? "default" : "outline"}
+													aria-pressed={active}
+													onClick={() => toggleGrant(g.key)}
+													className="h-7 px-2.5 text-xs"
+													data-testid={`share-invite-grant-${g.key}`}
+													title={g.description ?? g.label}
+												>
+													{g.label}
+												</Button>
+											);
+										})}
+									</div>
+								)}
+							</div>
+						)}
 						<div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
 							<div className="flex items-center gap-2 flex-1">
 								<span className="text-sm text-muted-foreground whitespace-nowrap">
@@ -248,10 +358,10 @@ export const ShareDialog: React.FC<ShareDialogProps> = ({
 							<Button
 								type="button"
 								onClick={handleCreate}
-								disabled={isCreating || loading}
+								disabled={isCreating || loading || (Boolean(onInvite) && !inviteEmail.trim())}
 								data-testid="share-create-btn"
 							>
-								{isCreating ? "Creating..." : "Create link"}
+								{isCreating ? "Creating..." : onInvite ? "Create invite" : "Create link"}
 							</Button>
 						</div>
 
@@ -328,8 +438,8 @@ export const ShareDialog: React.FC<ShareDialogProps> = ({
 										>
 											<div className="space-y-1 min-w-0">
 												<div className="flex items-center gap-2">
-													<span className="font-medium text-foreground text-xs">
-														Created {formatDate(share.createdAt)}
+													<span className="font-medium text-foreground text-xs truncate">
+														{share.label ?? `Created ${formatDate(share.createdAt)}`}
 													</span>
 													{status === "revoked" ? (
 														<Badge

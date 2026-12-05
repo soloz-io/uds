@@ -222,3 +222,33 @@ export const NoUrlAppearsInList: Story = {
 		await expect(listText).not.toContain("/share/");
 	},
 };
+
+export const ProjectInvitationWithReleaseGrants: Story = {
+	args: {
+		title: "Invite team member",
+		description: "Send an invitation link and optionally grant Publisher or Releaser.",
+		roleOptions: [
+			{ value: "member", label: "Member" },
+			{ value: "administrator", label: "Administrator" },
+		],
+		grantOptions: [
+			{ key: "publisher", label: "Publisher" },
+			{ key: "releaser", label: "Releaser" },
+		],
+		shares: [
+			{
+				id: "inv-1",
+				label: "emu-user-2@local.dev · member",
+				createdAt: "2026-12-04T10:00:00Z",
+				expiresAt: "2026-12-11T10:00:00Z",
+				revokedAt: null,
+				url: "https://waypoint.local/settings/invitations/accept?token=tok123",
+			},
+		],
+		onInvite: fn(async ({ email }) => ({
+			url: `https://waypoint.local/settings/invitations/accept?token=${encodeURIComponent(email)}`,
+			expiresAt: "2026-12-11T10:00:00Z",
+		})),
+		onRevoke: fn(async () => {}),
+	},
+};

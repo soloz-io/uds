@@ -7,6 +7,7 @@ export type * from './primitives';
 export type { AppHeaderProps, TabItem } from './composites/AppHeader/interfaces';
 export type * from './blocks';
 export type * from './features';
+export type * from './templates';
 
 // Composites (value exports not covered by export type *)
 export {

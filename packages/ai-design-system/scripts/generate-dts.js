@@ -176,7 +176,7 @@ import type { Node, Connection, EdgeChange, NodeChange, OnConnectStartParams } f
     }
   }
 
-  const hookContractFiles = await glob('components/features/*/use*.d.ts', {
+  const hookContractFiles = await glob('components/{features,templates}/*/use*.d.ts', {
     cwd: path.join(__dirname, '..'),
     absolute: true,
   });
@@ -203,7 +203,7 @@ import type { Node, Connection, EdgeChange, NodeChange, OnConnectStartParams } f
     }
   }
 
-  const featureComponentTypeFiles = await glob('components/features/*/*.tsx', {
+  const featureComponentTypeFiles = await glob('components/{features,templates}/*/*.tsx', {
     cwd: path.join(__dirname, '..'),
     absolute: true,
   });
@@ -249,7 +249,7 @@ import type { Node, Connection, EdgeChange, NodeChange, OnConnectStartParams } f
 
 `;
 
-  const componentFiles = await glob('components/features/*/*.tsx', {
+  const componentFiles = await glob('components/{features,templates}/*/*.tsx', {
     cwd: path.join(__dirname, '..'),
     absolute: true,
   });

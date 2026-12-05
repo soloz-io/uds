@@ -100,3 +100,54 @@ export const Empty: Story = {
     canManage: true,
   },
 };
+
+/**
+ * Project access roster with `administrator` / `member` roles and people-only `publisher` & `releaser` grants.
+ */
+export const ProjectReleaseRoles: Story = {
+  render: () => (
+    <OrganisationMembers<"administrator" | "member">
+      title="Project members"
+      description="Manage project access and release permissions. Only people may hold Publisher or Releaser."
+      addLabel="Add person"
+      emptyMessage="No project members yet."
+      currentUserId="emu-user-1"
+      roleOptions={[
+        { value: "administrator", label: "Administrator" },
+        { value: "member", label: "Member" },
+      ]}
+      immutableRoles={[]}
+      grantOptions={[
+        { key: "publisher", label: "Publisher", description: "Can approve Publish" },
+        { key: "releaser", label: "Releaser", description: "Can confirm impact and approve Deploy" },
+      ]}
+      members={[
+        {
+          userId: "emu-user-1",
+          email: "emu@local.dev",
+          role: "administrator",
+          isCurrentUser: true,
+          principalType: "user",
+          grants: ["publisher", "releaser"],
+        },
+        {
+          userId: "emu-user-2",
+          email: "emu-user-2@local.dev",
+          role: "member",
+          principalType: "user",
+          grants: ["releaser"],
+        },
+        {
+          userId: "agent:business-builders",
+          email: "business-builders",
+          role: "member",
+          principalType: "agent",
+          grants: [],
+        },
+      ]}
+      onChangeRole={fn()}
+      onToggleGrant={fn()}
+      onRemove={fn()}
+    />
+  ),
+};

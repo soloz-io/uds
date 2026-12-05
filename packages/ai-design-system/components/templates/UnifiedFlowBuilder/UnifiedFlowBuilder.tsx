@@ -51,7 +51,11 @@ export interface UnifiedFlowBuilderProps {
   inspection: TwinInspection;
   /** Where the viewer now is (a level, and what is selected on it). The consumer answers with the inspection */
   onPlaceChange?: (place: TwinPlace) => void;
-  /** Where the viewer starts; defaults to the ontology with nothing selected */
+  /** Controlled breadcrumb trail for URL-synchronized navigation; when omitted, trail state is internal */
+  trail?: TwinPlace[];
+  /** Invoked whenever the breadcrumb trail changes */
+  onTrailChange?: (trail: TwinPlace[]) => void;
+  /** Where the viewer starts when uncontrolled; defaults to the ontology with nothing selected */
   initialTrail?: TwinPlace[];
   /**
    * The ontology card the view starts at (e.g. the business). The first view
@@ -61,13 +65,47 @@ export interface UnifiedFlowBuilderProps {
   startAt?: TwinPlace;
   /** The state of the data the canvas shows, e.g. that there is no live data */
   status?: NodeEditorStatus;
+  /** Optional centered overlay shown inside the canvas when the active graph has no nodes */
+  emptyState?: NodeEditorProps["emptyState"];
+  /** Runtime status highlights per node id (applied by NodeEditor on active graphs) */
+  nodeStatuses?: NodeEditorProps["nodeStatuses"];
+  /** Per-node actions on workflow/pack levels (forwarded to NodeEditor) */
+  nodeActions?: NodeEditorProps["nodeActions"];
+  /** Extra canvas toolbar action groups (forwarded to NodeEditor) */
+  extraActions?: NodeEditorProps["extraActions"];
+  /** Version options shown in the top-left selector (forwarded to NodeEditor) */
+  versions?: NodeEditorProps["versions"];
+  /** Currently selected version id (forwarded to NodeEditor) */
+  currentVersionId?: NodeEditorProps["currentVersionId"];
+  /** Called when the viewer picks a version in the selector (forwarded to NodeEditor) */
+  onVersionSelect?: NodeEditorProps["onVersionSelect"];
+  /** Hides NodeEditor's default undo/redo/save actions (defaults to true) */
+  hideDefaultActions?: NodeEditorProps["hideDefaultActions"];
+  /** Consumer-provided overlay in the canvas top-center (forwarded to NodeEditor) */
+  topCenter?: NodeEditorProps["topCenter"];
+  /** Pan behavior forwarded to NodeEditor */
+  panOnDrag?: NodeEditorProps["panOnDrag"];
+  /** Appended to NodeEditor fitViewSignal when external panels or layout sizes change */
+  fitViewKey?: string;
+  /** Hides breadcrumb navigation in the top-left corner */
+  hideBreadcrumbs?: boolean;
+  /** Hides the docked inspector sheet (e.g. on canvas-only views) */
+  hideInspector?: boolean;
+  /** Optional header content rendered at the top of InspectorSheet above inspection groups */
+  inspectorSlot?: React.ReactNode;
+  /** Called when a clickable inspector row has no navigation target in `inspection.targets` */
+  onInspectItemSelect?: (itemId: string) => void;
+  /** Hides the docked agent chat panel and its toolbar toggle */
+  hideAgentPanel?: boolean;
   /** The agent chat, opened from the canvas toolbar: the agent's conversation, reasoning, tools and proposals */
-  chatMessages: RefinementMessage[];
+  chatMessages?: RefinementMessage[];
   /** An approval the agent asks for; it opens the chat. Approving or rejecting it is the only change the viewer can make */
   approvalRequest?: ChatPanelProps["approvalRequest"];
+  reviewConfig?: ChatPanelProps["reviewConfig"];
   isApprovalProcessing?: boolean;
   onApprovalApprove?: () => void;
   onApprovalReject?: (reason: string) => void;
+  onApprovalEdit?: ChatPanelProps["onApprovalEdit"];
   onChatSubmit?: ChatPanelProps["onSubmit"];
   className?: string;
 }
@@ -171,18 +209,41 @@ export function UnifiedFlowBuilder({
   packs,
   inspection,
   onPlaceChange,
+  trail: controlledTrail,
+  onTrailChange,
   initialTrail,
   startAt,
   status,
+  emptyState,
+  nodeStatuses,
+  nodeActions,
+  extraActions,
+  versions,
+  currentVersionId,
+  onVersionSelect,
+  hideDefaultActions = true,
+  topCenter,
+  panOnDrag,
+  fitViewKey,
+  hideBreadcrumbs = false,
+  hideInspector = false,
+  inspectorSlot,
+  onInspectItemSelect,
+  hideAgentPanel = false,
   chatMessages,
   approvalRequest,
+  reviewConfig,
   isApprovalProcessing,
   onApprovalApprove,
   onApprovalReject,
+  onApprovalEdit,
   onChatSubmit,
   className,
 }: UnifiedFlowBuilderProps) {
-  const [trail, setTrail] = React.useState<TwinPlace[]>(() => (initialTrail?.length ? initialTrail : [ROOT]));
+  const [uncontrolledTrail, setUncontrolledTrail] = React.useState<TwinPlace[]>(() =>
+    initialTrail?.length ? initialTrail : [ROOT]
+  );
+  const trail = controlledTrail?.length ? controlledTrail : uncontrolledTrail;
   const current = trail[trail.length - 1]!;
   const level = current.level;
 
@@ -197,7 +258,7 @@ export function UnifiedFlowBuilder({
   const steps = React.useMemo(() => cardSteps(ontology, index), [ontology, index]);
   const cardKeyOf = React.useCallback((p: TwinPlace) => (p.nodeId && p.rowId ? index.get(`${p.nodeId}|${p.rowId}`) : undefined), [index]);
   const [focus, setFocus] = React.useState<TwinPlace | undefined>(
-    () => [...(initialTrail ?? [])].reverse().find((p) => p.level.kind === "ontology" && p.rowId) ?? startAt
+    () => [...(trail ?? [])].reverse().find((p) => p.level.kind === "ontology" && p.rowId) ?? startAt
   );
   const [revealed, setRevealed] = React.useState<Set<string> | undefined>(() => {
     const start = startAt && cardKeyOf(startAt);
@@ -210,6 +271,18 @@ export function UnifiedFlowBuilder({
     return shown;
   });
   const startCard = startAt ? cardKeyOf(startAt) : undefined;
+  const seededStartCardRef = React.useRef<string | undefined>(startCard);
+  React.useEffect(() => {
+    if (!startCard || startCard === seededStartCardRef.current) return;
+    seededStartCardRef.current = startCard;
+    let shown = new Set([startCard, ...oneStep(steps, index, startCard, "downstream")]);
+    for (const p of trail ?? []) {
+      const card = p.level.kind === "ontology" ? cardKeyOf(p) : undefined;
+      if (card) shown = revealPath(shown, steps, card);
+    }
+    setRevealed(shown);
+    setFocus((prev) => prev ?? ([...(trail ?? [])].reverse().find((p) => p.level.kind === "ontology" && p.rowId) ?? startAt));
+  }, [startCard, steps, index, trail, cardKeyOf, startAt]);
   const reveal = React.useCallback(
     (action: "show" | "hide", nodeId: string, itemId: string) => {
       const item = `${nodeId}|${itemId}`;
@@ -247,10 +320,11 @@ export function UnifiedFlowBuilder({
 
   const go = React.useCallback(
     (next: TwinPlace[]) => {
-      setTrail(next);
+      if (!controlledTrail) setUncontrolledTrail(next);
+      onTrailChange?.(next);
       onPlaceChange?.(next[next.length - 1]!);
     },
-    [onPlaceChange]
+    [controlledTrail, onTrailChange, onPlaceChange]
   );
 
   /** The index of the entry that opened the current level. */
@@ -259,8 +333,11 @@ export function UnifiedFlowBuilder({
     return 0;
   }, [trail]);
 
+  const [inspectorOpen, setInspectorOpen] = React.useState(true);
+
   const select = React.useCallback(
     (nodeId: string, rowId?: string) => {
+      setInspectorOpen(true);
       const last = trail[trail.length - 1]!;
       // A row of the selected card goes after it: object type, then its action.
       const card = rowId ? itemOf(graph.nodes.find((n) => n.id === nodeId), rowId)?.card : undefined;
@@ -274,6 +351,7 @@ export function UnifiedFlowBuilder({
 
   const open = React.useCallback(
     (target: TwinPlace) => {
+      setInspectorOpen(true);
       // Following a reference on the ontology reveals the chain into its target, which becomes the focus.
       const card = target.level.kind === "ontology" ? cardKeyOf(target) : undefined;
       if (card) {
@@ -291,6 +369,10 @@ export function UnifiedFlowBuilder({
   );
 
   const clear = React.useCallback(() => go(trail.slice(0, levelStart + 1)), [trail, levelStart, go]);
+  const closeInspector = React.useCallback(() => {
+    setInspectorOpen(false);
+    clear();
+  }, [clear]);
 
   const breadcrumbs = React.useMemo(
     () =>
@@ -310,17 +392,43 @@ export function UnifiedFlowBuilder({
 
   const selectionLabel = breadcrumbs.length > 1 ? breadcrumbs[breadcrumbs.length - 1]!.label : businessName;
   const levelKey = level.kind === "ontology" ? "ontology" : `${level.kind}:${level.id}`;
+  const fitSignal = `${levelKey}${fitViewKey ? `-${fitViewKey}` : ""}`;
+  const canClickInspectorItem = Boolean(Object.keys(inspection.targets ?? {}).length || onInspectItemSelect);
+  const mergedExtraActions = React.useMemo(() => {
+    if (hideInspector) return extraActions;
+    return [
+      ...(extraActions ?? []),
+      [
+        {
+          id: "inspector",
+          icon: "info" as const,
+          title: inspectorOpen ? "Hide inspector" : "Show inspector",
+          active: inspectorOpen,
+          onClick: () => setInspectorOpen((wasOpen) => !wasOpen),
+        },
+      ],
+    ];
+  }, [hideInspector, extraActions, inspectorOpen]);
 
   return (
     <NodeEditor
       className={className}
-      breadcrumbs={breadcrumbs}
-      onBreadcrumbSelect={(index) => go(trail.slice(0, index + 1))}
+      breadcrumbs={hideBreadcrumbs ? undefined : breadcrumbs}
+      onBreadcrumbSelect={hideBreadcrumbs ? undefined : (index) => go(trail.slice(0, index + 1))}
       workflowName={graph.name}
       hideWorkflowName={true}
       nodes={graph.nodes}
       edges={graph.edges}
       status={status}
+      emptyState={emptyState}
+      nodeStatuses={nodeStatuses}
+      nodeActions={level.kind !== "ontology" ? nodeActions : undefined}
+      extraActions={mergedExtraActions}
+      versions={versions}
+      currentVersionId={currentVersionId}
+      onVersionSelect={onVersionSelect}
+      topCenter={topCenter}
+      panOnDrag={panOnDrag}
       selection={current.nodeId ? { nodeId: current.nodeId, rowId: current.rowId } : null}
       revealed={level.kind === "ontology" && revealed ? [...revealed] : undefined}
       focus={level.kind === "ontology" && focus?.nodeId ? { nodeId: focus.nodeId, rowId: focus.rowId } : null}
@@ -328,40 +436,50 @@ export function UnifiedFlowBuilder({
       onNodeClick={(_event, node) => select(node.id)}
       onRowSelect={(nodeId, rowId) => select(nodeId, rowId)}
       onEdgeClick={clear}
-      hideDefaultActions={true}
+      hideDefaultActions={hideDefaultActions}
       showMinimap={false}
       interactive={false}
-      fitViewSignal={levelKey}
+      fitViewSignal={fitSignal}
       sidePanel={
-        <InspectorSheet
-          open={true}
-          onClose={clear}
-          title={inspection.title}
-          description={inspection.description}
-          icon={inspection.icon}
-          groups={inspection.groups}
-          onFileSelect={(rowId) => {
-            const target = inspection.targets?.[rowId];
-            if (target) open(target);
-          }}
-          disableItemClick={!Object.keys(inspection.targets ?? {}).length}
-        />
+        hideInspector ? undefined : (
+          <InspectorSheet
+            open={inspectorOpen}
+            onClose={closeInspector}
+            title={inspection.title}
+            description={inspection.description}
+            icon={inspection.icon}
+            headerContent={inspectorSlot}
+            groups={inspection.groups}
+            onFileSelect={(rowId) => {
+              const target = inspection.targets?.[rowId];
+              if (target) {
+                open(target);
+                return;
+              }
+              onInspectItemSelect?.(rowId);
+            }}
+            disableItemClick={!canClickInspectorItem}
+          />
+        )
       }
       agentPanel={
-        <ChatPanel
-          messages={chatMessages}
-          approvalRequest={approvalRequest}
-          reviewConfig={{ allowedDecisions: ["approve", "reject"] }}
-          isApprovalProcessing={isApprovalProcessing}
-          onApprovalApprove={onApprovalApprove}
-          onApprovalReject={onApprovalReject}
-          onSubmit={onChatSubmit}
-          hideFileChangeActions={true}
-          sessionTitle={`Business builders · ${selectionLabel}`}
-          placeholder={`Ask about ${selectionLabel}`}
-        />
+        !hideAgentPanel && chatMessages !== undefined ? (
+          <ChatPanel
+            messages={chatMessages}
+            approvalRequest={approvalRequest}
+            reviewConfig={reviewConfig ?? { allowedDecisions: ["approve", "reject"] }}
+            isApprovalProcessing={isApprovalProcessing}
+            onApprovalApprove={onApprovalApprove}
+            onApprovalReject={onApprovalReject}
+            onApprovalEdit={onApprovalEdit}
+            onSubmit={onChatSubmit}
+            hideFileChangeActions={true}
+            sessionTitle={`Business builders · ${selectionLabel}`}
+            placeholder={`Ask about ${selectionLabel}`}
+          />
+        ) : undefined
       }
-      agentPanelAttention={Boolean(approvalRequest)}
+      agentPanelAttention={Boolean(!hideAgentPanel && approvalRequest)}
     />
   );
 }

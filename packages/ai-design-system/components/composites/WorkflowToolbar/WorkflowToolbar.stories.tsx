@@ -360,3 +360,25 @@ export const ManyWorkflows: Story = {
     })),
   },
 };
+
+/**
+ * Labeled toolbar actions with visual variants alongside an icon-only Save button.
+ */
+export const LabeledActionsWithVariants: Story = {
+  args: {
+    versions: [
+      { id: "draft", label: "Draft", badge: "Unpublished", badgeVariant: "outline" },
+      { id: "rel-2", label: "v1.0.2", badge: "Active", badgeVariant: "default", description: "Activated release" },
+      { id: "rel-1", label: "v1.0.1", badge: "failed", badgeVariant: "destructive", description: "Constraint check failed" },
+    ],
+    currentVersionId: "draft",
+    onVersionSelect: fn(),
+    actionGroups: [
+      [
+        { id: "save", icon: "save", title: "Save" },
+        { id: "pull", icon: "git-pull-request", title: "Pull latest from main", label: "Pull", variant: "outline" },
+        { id: "deploy", icon: "rocket", title: "Deploy release", label: "Deploy", variant: "default" },
+      ],
+    ],
+  },
+};

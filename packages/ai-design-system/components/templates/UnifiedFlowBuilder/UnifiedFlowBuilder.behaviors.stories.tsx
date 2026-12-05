@@ -341,3 +341,36 @@ export const BehaviorEdgesRunLeftToRight: Story = {
     await expect(backwards.map((e) => e.id)).toEqual([]);
   },
 };
+
+/** Version selector and labeled Pull/Deploy actions pass through to NodeEditor without enabling undo/redo/save. */
+export const BehaviorVersionSelectorAndReleaseActions: Story = {
+  name: "Behavior: Version Selector And Release Actions",
+  args: {
+    ...base,
+    versions: [
+      { id: "draft", label: "Draft", badge: "Unpublished", badgeVariant: "outline" },
+      { id: "v1.0.2", label: "Release 1.0.2", badge: "Active", badgeVariant: "default" },
+      { id: "v1.0.1", label: "Release 1.0.1", badge: "failed", badgeVariant: "destructive", description: "Missing actor role" },
+    ],
+    currentVersionId: "v1.0.2",
+    onVersionSelect: fn(),
+    extraActions: [
+      [
+        { id: "pull", icon: "git-pull-request", label: "Pull", title: "Pull latest from main", variant: "outline", onClick: fn() },
+        { id: "deploy", icon: "rocket", label: "Deploy", title: "Deploy PR", variant: "default", onClick: fn() },
+      ],
+    ],
+  },
+  play: async ({ canvasElement, args }) => {
+    const canvas = within(canvasElement);
+    await expect(canvas.queryByTitle("Undo")).toBeNull();
+    await expect(canvas.queryByTitle("Save")).toBeNull();
+    const versionTrigger = await canvas.findByTitle("Select version");
+    await userEvent.click(versionTrigger);
+    const draftOption = await canvas.findByText("Draft");
+    await userEvent.click(draftOption);
+    await expect(args.onVersionSelect).toHaveBeenCalledWith("draft");
+    await expect(canvas.getByRole("button", { name: "Pull" })).toBeInTheDocument();
+    await expect(canvas.getByRole("button", { name: "Deploy" })).toBeInTheDocument();
+  },
+};

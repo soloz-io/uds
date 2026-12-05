@@ -1,5 +1,6 @@
 "use client";
 
+import { Badge } from "@/components/primitives/Badge";
 import { Button } from "@/components/primitives/Button";
 import { ButtonGroup } from "@/components/primitives/ButtonGroup";
 import {
@@ -37,17 +38,22 @@ export function WorkflowToolbarActions({
       {actionGroups.map((group, groupIndex) => (
         <ButtonGroup key={groupIndex} orientation="horizontal">
           {group.map((action) => {
+            const hasLabel = Boolean(action.label);
             const button = (
               <Button
                 key={action.id}
-                className="relative border hover:bg-black/5 dark:hover:bg-white/5 disabled:[&>svg]:text-muted-foreground"
+                className={cn(
+                  "relative border disabled:[&>svg]:text-muted-foreground",
+                  (!action.variant && !action.active) && "hover:bg-black/5 dark:hover:bg-white/5",
+                  hasLabel && "gap-1.5 px-3",
+                )}
                 disabled={action.disabled || action.loading || action.switcher?.disabled}
                 onClick={action.onClick}
-                size="icon"
+                size={hasLabel ? "sm" : "icon"}
                 title={action.title}
-                aria-label={action.title}
+                aria-label={action.label ?? action.title}
                 {...(action.active !== undefined ? { "aria-pressed": action.active } : {})}
-                variant={action.active ? "default" : "secondary"}
+                variant={action.variant ?? (action.active ? "default" : "secondary")}
               >
                 {action.loading ? (
                   <Icon name="loader-2" size="sm" className="animate-spin" />
@@ -56,6 +62,7 @@ export function WorkflowToolbarActions({
                 ) : (
                   action.icon
                 )}
+                {hasLabel && <span>{action.label}</span>}
                 {action.indicator && !action.loading && (
                   <div className="absolute top-1.5 right-1.5 size-2 rounded-full bg-primary" />
                 )}
@@ -198,15 +205,29 @@ export function WorkflowToolbar({
                 <Icon name="chevron-down" size="xs" className="ml-1 opacity-50" />
               </Button>
             </DropdownMenuTrigger>
-            <DropdownMenuContent align="start">
+            <DropdownMenuContent align="start" className="min-w-[220px]">
               {versions.map((v) => (
                 <DropdownMenuItem
-                  className="flex items-center justify-between"
+                  className="flex flex-col items-start gap-0.5"
                   key={v.id}
                   onClick={() => onVersionSelect?.(v.id)}
                 >
-                  {v.label}
-                  {v.id === currentVersionId && <Icon name="check" size="sm" className="ml-4" />}
+                  <div className="flex w-full items-center justify-between gap-3">
+                    <div className="flex items-center gap-2">
+                      <span>{v.label}</span>
+                      {v.badge && (
+                        <Badge variant={v.badgeVariant ?? "secondary"} className="text-[10px] px-1.5 py-0">
+                          {v.badge}
+                        </Badge>
+                      )}
+                    </div>
+                    {v.id === currentVersionId && <Icon name="check" size="sm" className="ml-2 shrink-0" />}
+                  </div>
+                  {v.description && (
+                    <span className="max-w-[280px] text-[11px] text-muted-foreground line-clamp-2">
+                      {v.description}
+                    </span>
+                  )}
                 </DropdownMenuItem>
               ))}
             </DropdownMenuContent>

@@ -11,12 +11,38 @@ export interface ConnectedOrganization {
   accountType: 'Organization' | 'User';
 }
 
+export interface BusinessReleasePlan {
+  roles?: { create?: string[]; delete?: string[] };
+  agents?: { create?: string[]; delete?: string[] };
+  actions?: { add?: string[]; change?: string[]; remove?: string[] };
+  windows?: { open?: string[]; close?: string[] };
+}
+
 export interface BusinessRelease {
   version: string;
   commit_sha: string;
   digest: string;
   image: string;
   created_at?: string;
+  release_url?: string | null;
+  activation?: 'pending' | 'activated' | 'failed';
+  activation_error?: string | null;
+  plan?: BusinessReleasePlan | null;
+}
+
+export interface ActiveBusinessRelease {
+  version: string;
+  digest: string;
+  activated_at: string;
+}
+
+export interface BusinessReconcilerStatus {
+  reconciler: string;
+  status: string;
+  condition: string | null;
+  drift: string[] | null;
+  attempts?: number;
+  updated_at?: string;
 }
 
 export interface BusinessRepository {
@@ -52,7 +78,9 @@ export interface GitConnectionsFeatureData {
   suggestedRepoName: string;
   defaultBranch: string;
   repository?: BusinessRepository | null;
+  activeRelease?: ActiveBusinessRelease | null;
   releases: BusinessRelease[];
+  reconcilers?: BusinessReconcilerStatus[];
   boxes: BoxConnectionItem[];
   busy?: string | null;
 }
