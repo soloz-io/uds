@@ -1,5 +1,5 @@
 import * as React from "react"
-import type { EvalExperiment, EvalImprovement, EvalImprovementTarget, UseEvalDashboardFeatureReturn } from "./useEvalDashboardFeature.d"
+import type { EvalExperiment, EvalImprovement, EvalImprovementTarget, EvalOfflineProgress, EvalQueueTarget, UseEvalDashboardFeatureReturn } from "./useEvalDashboardFeature.d"
 import { nextExperiment } from "@/components/blocks/EvalImprovementPanel"
 import { evalDashboardFeatureStateMock, experimentSteps, outcomeOf, playedPullRequest, playedScore, proposedTargets } from "./EvalDashboardFeature.mocks"
 
@@ -92,6 +92,92 @@ export function useEvalDashboardFeatureMock(options: { gitConnected?: boolean } 
   const [selectedItemId, setSelectedItemId] = React.useState<string | null>(evalDashboardFeatureStateMock.inbox.selectedItemId)
   const [improvement, setImprovement] = React.useState<EvalImprovement>(() => start(gitConnected))
   const [run, setRun] = React.useState(0)
+
+  // ── Offline: this session's progress, played a stage at a time ──
+  // Each banner action stands in for the work done on its own page: "Open queue" labels the
+  // queue's items, then adds them to a dataset; "Open dataset" runs the baseline, then the
+  // improved build, then approves.
+  const [offline, setOffline] = React.useState<EvalOfflineProgress>({ queues: [], datasets: [] })
+  const setDataset = React.useCallback(
+    (id: string, patch: (d: EvalOfflineProgress["datasets"][number]) => Partial<EvalOfflineProgress["datasets"][number]>) =>
+      setOffline((o) => ({ ...o, datasets: o.datasets.map((d) => (d.id === id ? { ...d, ...patch(d) } : d)) })),
+    [],
+  )
+
+  /** A dataset run: running, a replay at a time, then completed. */
+  const playRun = React.useCallback(
+    (datasetId: string, kind: "baseline" | "improved", total: number) => {
+      const id = `run_${kind}_${Date.now().toString(36)}`
+      setDataset(datasetId, () => ({ [kind]: { id, status: "running", done: 0, total } }))
+      let done = 0
+      const timer = window.setInterval(() => {
+        done += 1
+        setDataset(datasetId, () => ({ [kind]: { id, status: done >= total ? "completed" : "running", done, total } }))
+        if (done >= total) window.clearInterval(timer)
+      }, STEP_MS / 2)
+    },
+    [setDataset],
+  )
+
+  const onOpenQueue = React.useCallback(
+    (queueId: string) => {
+      const q = offline.queues.find((x) => x.id === queueId)
+      if (!q) return
+      // Labeled: pass/fail and a reference for each item.
+      if (q.pending > 0) {
+        setOffline((o) => ({ ...o, queues: o.queues.map((x) => (x.id === queueId ? { ...x, pending: 0, labelled: x.total, notInDataset: x.total } : x)) }))
+        return
+      }
+      // Added to the queue's dataset; the improver then reads it and proposes changes.
+      if (q.notInDataset > 0) {
+        setOffline((o) => ({
+          queues: o.queues.map((x) => (x.id === queueId ? { ...x, notInDataset: 0 } : x)),
+          datasets: o.datasets.some((d) => d.id === `ds_${queueId}`)
+            ? o.datasets
+            : [...o.datasets, { id: `ds_${queueId}`, name: q.name, pack: "business-builders", building: false, built: false, baseline: null, improved: null, approved: null }],
+        }))
+        setImprovement((p) => (p.targets.length ? p : { ...p, stage: "proposing" }))
+      }
+    },
+    [offline.queues],
+  )
+
+  const onOpenDataset = React.useCallback(
+    (datasetId: string) => {
+      const d = offline.datasets.find((x) => x.id === datasetId)
+      if (!d) return
+      const total = offline.queues.reduce((a, q) => a + q.total, 0) || 1
+      if (d.baseline?.status !== "completed") {
+        if (d.baseline?.status !== "running") playRun(datasetId, "baseline", total)
+        return
+      }
+      if (d.built && d.improved?.status !== "completed") {
+        if (d.improved?.status !== "running") playRun(datasetId, "improved", total)
+        return
+      }
+      if (d.improved?.status === "completed" && !d.approved) setDataset(datasetId, () => ({ approved: { pullRequest: "https://github.com/acme/agent-packs/pull/42" } }))
+    },
+    [offline, playRun, setDataset],
+  )
+
+  const onAddTurnsToQueue = React.useCallback((turnIds: string[], target: EvalQueueTarget) => {
+    setOffline((o) => {
+      const id = "queueId" in target ? target.queueId : `aq_${Date.now().toString(36)}`
+      const known = [...o.queues, ...(evalDashboardFeatureStateMock.data?.queueOptions ?? [])].find((q) => q.id === id)
+      const name = "queueId" in target ? known?.name ?? id : target.newQueue.name
+      const existing = o.queues.find((q) => q.id === id)
+      const queue = { id, name, total: (existing?.total ?? 0) + turnIds.length, pending: (existing?.pending ?? 0) + turnIds.length, labelled: existing?.labelled ?? 0, notInDataset: existing?.notInDataset ?? 0 }
+      return { ...o, queues: [...o.queues.filter((q) => q.id !== id), queue] }
+    })
+  }, [])
+
+  const onStartOfflineExperiment = React.useCallback((_targetId: string, datasetId: string) => {
+    setOffline((o) => ({ ...o, datasets: o.datasets.map((d) => (d.id === datasetId ? { ...d, building: true, built: false, improved: null } : d)) }))
+    window.setTimeout(
+      () => setOffline((o) => ({ ...o, datasets: o.datasets.map((d) => (d.id === datasetId ? { ...d, building: false, built: true } : d)) })),
+      STEP_MS * 2,
+    )
+  }, [])
 
   // Grading ends on its own, and your review opens.
   React.useEffect(() => {
@@ -235,7 +321,7 @@ export function useEvalDashboardFeatureMock(options: { gitConnected?: boolean } 
       selectedItemId,
       onSelectItem: setSelectedItemId,
     },
-    data: evalDashboardFeatureStateMock.data ? { ...evalDashboardFeatureStateMock.data, improvement } : null,
+    data: evalDashboardFeatureStateMock.data ? { ...evalDashboardFeatureStateMock.data, improvement, offline } : null,
     actionHandlers: {
       ...evalDashboardFeatureStateMock.actionHandlers,
       onTriggerEvaluation,
@@ -248,6 +334,10 @@ export function useEvalDashboardFeatureMock(options: { gitConnected?: boolean } 
       onPackAction,
       onOpenPullRequest: (url) => window.open(url, "_blank", "noopener"),
       onOpenConnections: (url) => window.open(url, "_blank", "noopener"),
+      onAddTurnsToQueue,
+      onStartOfflineExperiment,
+      onOpenQueue,
+      onOpenDataset,
     },
   }
 }

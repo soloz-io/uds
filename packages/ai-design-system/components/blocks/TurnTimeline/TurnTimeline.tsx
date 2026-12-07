@@ -1,6 +1,7 @@
 import * as React from "react"
 import { Badge } from "@/components/primitives/Badge"
 import { Button } from "@/components/primitives/Button"
+import { Checkbox } from "@/components/primitives/Checkbox"
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/primitives/Collapsible"
 import { Icon } from "@/components/primitives/Icon"
 import { ToolCallDisplay } from "@/components/composites/ToolCallDisplay"
@@ -41,9 +42,13 @@ export interface TurnTimelineProps {
   onOpenTrace?: (turnId: string) => void
   /** Per turn id, why its trace could not be opened. */
   traceNotices?: Record<string, string>
-  onAddToDataset?: (turnId: string) => void
   /** Asks the eval agent about one turn; absent hides the action. */
   onAskAboutTurn?: (turnId: string) => void
+  /** Recorded turns selected for a bulk action; with onToggleTurn, each recorded turn shows a checkbox. */
+  selectedTurnIds?: string[]
+  onToggleTurn?: (turnId: string) => void
+  /** Actions on the selected turns, shown above the timeline while any is selected. */
+  selectionActions?: Array<{ id: string; label: string; onClick: (turnIds: string[]) => void }>
   emptyMessage?: string
   className?: string
 }
@@ -65,15 +70,23 @@ const TurnCard = React.memo<{
   index: number
   onOpenTrace?: (turnId: string) => void
   traceNotice?: string
-  onAddToDataset?: (turnId: string) => void
   onAskAboutTurn?: (turnId: string) => void
-}>(({ turn, index, onOpenTrace, traceNotice, onAddToDataset, onAskAboutTurn }) => {
+  selected?: boolean
+  onToggle?: (turnId: string) => void
+}>(({ turn, index, onOpenTrace, traceNotice, onAskAboutTurn, selected, onToggle }) => {
   const toolCalls = turn.events.filter((e) => e.kind === "tool_call").length
   const positive = (turn.feedback ?? []).filter((f) => f.rating === "positive").length
   const negative = (turn.feedback ?? []).filter((f) => f.rating === "negative").length
   return (
     <Collapsible defaultOpen={index === 0} className="rounded-lg border border-border bg-card">
       <div className="flex flex-wrap items-center gap-2 px-3 py-2">
+        {turn.id && onToggle && (
+          <Checkbox
+            checked={Boolean(selected)}
+            onCheckedChange={() => onToggle(turn.id!)}
+            aria-label={`Select turn ${turn.id.slice(0, 8)}`}
+          />
+        )}
         <CollapsibleTrigger asChild>
           <Button variant="ghost" size="sm" className="group h-7 gap-1 px-1.5 font-medium">
             <Icon name="chevron-right" size="xs" className="transition-transform group-data-[state=open]:rotate-90" />
@@ -97,11 +110,6 @@ const TurnCard = React.memo<{
           {turn.id && onOpenTrace && (
             <Button variant="outline" size="sm" className="h-7" onClick={() => onOpenTrace(turn.id!)}>
               Trace
-            </Button>
-          )}
-          {turn.id && onAddToDataset && (
-            <Button variant="outline" size="sm" className="h-7" onClick={() => onAddToDataset(turn.id!)}>
-              Add to dataset
             </Button>
           )}
           {turn.id && onAskAboutTurn && (
@@ -151,10 +159,21 @@ TurnCard.displayName = "TurnCard"
  * steps with every tool call beside its result.
  */
 export const TurnTimeline = React.memo<TurnTimelineProps>(
-  ({ turns, onOpenTrace, traceNotices, onAddToDataset, onAskAboutTurn, emptyMessage = "No turns recorded for this session.", className }) => {
+  ({ turns, onOpenTrace, traceNotices, onAskAboutTurn, selectedTurnIds, onToggleTurn, selectionActions, emptyMessage = "No turns recorded for this session.", className }) => {
     if (turns.length === 0) return <p className={cn("text-sm text-muted-foreground", className)}>{emptyMessage}</p>
+    const selected = selectedTurnIds ?? []
     return (
       <div className={cn("grid gap-3", className)}>
+        {selected.length > 0 && selectionActions?.length ? (
+          <div className="flex flex-wrap items-center gap-2" role="toolbar" aria-label="Selected turns">
+            <span className="text-sm text-muted-foreground">{selected.length} selected</span>
+            {selectionActions.map((a) => (
+              <Button key={a.id} variant="outline" size="sm" onClick={() => a.onClick(selected)}>
+                {a.label}
+              </Button>
+            ))}
+          </div>
+        ) : null}
         {turns.map((turn, index) => (
           <TurnCard
             key={turn.id ?? `unrecorded-${index}`}
@@ -162,8 +181,9 @@ export const TurnTimeline = React.memo<TurnTimelineProps>(
             index={index}
             onOpenTrace={onOpenTrace}
             traceNotice={turn.id ? traceNotices?.[turn.id] : undefined}
-            onAddToDataset={onAddToDataset}
             onAskAboutTurn={onAskAboutTurn}
+            selected={turn.id ? selectedTurnIds?.includes(turn.id) : false}
+            onToggle={onToggleTurn}
           />
         ))}
       </div>

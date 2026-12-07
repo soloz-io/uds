@@ -89,3 +89,11 @@ export type {
   ReleaseDetailItem,
 } from "./ReleasesFeature";
 
+
+// AnnotationQueuesFeature
+export { AnnotationQueuesFeature } from './AnnotationQueuesFeature'
+export type { AnnotationQueuesFeatureProps, AnnotationQueueSummary, AnnotationQueueData, AnnotationQueueItemData, AnnotationDatasetTarget } from './AnnotationQueuesFeature'
+
+// DatasetsFeature
+export { DatasetsFeature } from './DatasetsFeature'
+export type { DatasetsFeatureProps, DatasetSummary } from './DatasetsFeature'

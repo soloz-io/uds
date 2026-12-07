@@ -470,3 +470,7 @@ export type {
 // KamarkatBoxesCard Composite
 export { KamarkatBoxesCard } from './KamarkatBoxesCard'
 export type { KamarkatBoxesCardProps, KamarkatBoxItem } from './KamarkatBoxesCard'
+
+// AnnotationQueueDialog Composite
+export { AnnotationQueueDialog } from './AnnotationQueueDialog'
+export type { AnnotationQueueDialogProps, AnnotationQueueOption, AnnotationQueueChoice, AnnotationQueueDatasetChoice } from './AnnotationQueueDialog'

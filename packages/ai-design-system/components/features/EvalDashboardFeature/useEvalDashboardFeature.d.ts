@@ -210,6 +210,11 @@ export interface EvalDashboardFeatureData {
   rewards?: EvalTurnReward[];
   /** The evaluation's improvement run, when one exists (ADR-063 §7, §8). */
   improvement?: EvalImprovement | null;
+  /** The app's annotation queues and datasets, offered when adding turns to a queue. */
+  queueOptions?: Array<{ id: string; name: string }>;
+  datasetOptions?: Array<{ id: string; name: string }>;
+  /** This session's offline progress: its turns in queues, and the datasets they went to with their runs. Absent hides Offline. */
+  offline?: EvalOfflineProgress | null;
   runsHistory?: Array<{
     id: string;
     session_id: string;
@@ -221,6 +226,50 @@ export interface EvalDashboardFeatureData {
 
 import type { FileDownloadResult } from '@/components/composites/FileTreeExplorer';
 
+/** Where a new queue's annotated items go by default: an existing dataset, or a new one by name. */
+export type EvalDatasetTarget = { datasetId: string } | { newDatasetName: string };
+
+/** "Add to annotation queue": an existing queue, or a new one with its rubric. */
+export type EvalQueueTarget =
+  | { queueId: string }
+  | {
+      newQueue: {
+        name: string;
+        description?: string;
+        rubricInstructions: string;
+        feedbackKey: string;
+        feedbackDescription: string;
+        defaultDataset: EvalDatasetTarget;
+      };
+    };
+
+/** A run's progress: replays finished of all. */
+export interface EvalOfflineRun {
+  id: string;
+  status: 'pending' | 'running' | 'completed' | 'failed';
+  done: number;
+  total: number;
+}
+
+/** One session's offline progress (the Offline workflow's stages). */
+export interface EvalOfflineProgress {
+  /** The queues holding this session's turns. */
+  queues: Array<{ id: string; name: string; total: number; pending: number; labelled: number; notInDataset: number }>;
+  /** The datasets this session's turns went to, with the build and runs on each. */
+  datasets: Array<{
+    id: string;
+    name: string;
+    pack: string;
+    /** An offline experiment is committing and building the approved changes. */
+    building: boolean;
+    /** The approved changes are built for this dataset. */
+    built: boolean;
+    baseline: EvalOfflineRun | null;
+    improved: EvalOfflineRun | null;
+    approved: { pullRequest: string | null } | null;
+  }>;
+}
+
 export interface EvalDashboardFeatureActionHandlers {
   onTriggerEvaluation?: () => void;
   onDownloadPrompt?: () => Promise<FileDownloadResult | undefined>;
@@ -229,8 +278,14 @@ export interface EvalDashboardFeatureActionHandlers {
   onTimeRangeChange?: (range: string) => void;
   /** Opens a turn's trace; absent hides the link. */
   onOpenTrace?: (turnId: string) => void;
-  /** Adds a turn to the app's evaluation dataset; absent hides the action. */
-  onAddTurnToDataset?: (turnId: string) => void;
+  /** Adds the selected turns to an annotation queue, existing or new; absent hides the action. */
+  onAddTurnsToQueue?: (turnIds: string[], target: EvalQueueTarget) => void;
+  /** Opens an annotation queue on its own page. */
+  onOpenQueue?: (queueId: string) => void;
+  /** Opens a dataset on its own page. */
+  onOpenDataset?: (datasetId: string) => void;
+  /** Offline: commits and builds a pack's approved group for a dataset (no golden run); baseline and improved run from the dataset. */
+  onStartOfflineExperiment?: (targetId: string, datasetId: string) => void;
   /** Opens where a person decides on an evaluated improvement candidate. */
   onOpenDecision?: (candidateId: string) => void;
   /** Records a person's verdict on one graded row; absent hides labelling. */

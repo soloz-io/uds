@@ -14,7 +14,6 @@ type Story = StoryObj<typeof meta>
 export const Default: Story = {
   args: {
     onOpenTrace: fn(),
-    onAddToDataset: fn(),
     traceNotices: { "3e2b5816b9c740f5": "Trace store not available: requested from the Kamarkat platform team (KR-1)" },
     turns: [
       {
@@ -48,4 +47,9 @@ export const Default: Story = {
 
 export const Empty: Story = {
   args: { turns: [] },
+}
+
+/** Selectable for a bulk action ("Add to annotation queue"): each recorded turn has a checkbox. */
+export const Selectable: Story = {
+  args: { ...Default.args, selectedTurnIds: ["3e2b5816b9c740f5"], onToggleTurn: fn(), selectionActions: [{ id: "queue", label: "Add to annotation queue", onClick: fn() }] },
 }

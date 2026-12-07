@@ -1,4 +1,4 @@
-import type { EvalExperimentOutcome, EvalExperimentStep, EvalScore, EvalImprovement, EvalImprovementTarget, EvalProposedChange, UseEvalDashboardFeatureReturn } from "./useEvalDashboardFeature.d"
+import type { EvalExperimentOutcome, EvalOfflineProgress, EvalExperimentStep, EvalScore, EvalImprovement, EvalImprovementTarget, EvalProposedChange, UseEvalDashboardFeatureReturn } from "./useEvalDashboardFeature.d"
 import type { TaskItem } from "@/components/composites/TaskQueue"
 import type { WorkflowNode, WorkflowEdge } from "@/components/blocks/WorkflowCanvas"
 import type { RefinementMessage } from "@/components/features/ChatPanel"
@@ -31,6 +31,24 @@ export const workflowMockEdges: WorkflowEdge[] = [
   { id: 'e-4-transition-4', source: 'state-4', target: 'transition-4' },
   { id: 'e-transition-4-5', source: 'transition-4', target: 'state-5' },
 ]
+
+// ── Offline: this session's progress (business-builders) ──
+
+export const mockOffline: EvalOfflineProgress = {
+  queues: [{ id: "aq_writes", name: "writes-only-business", total: 3, pending: 0, labelled: 3, notInDataset: 0 }],
+  datasets: [
+    {
+      id: "ds_writes",
+      name: "writes-only-business",
+      pack: "business-builders",
+      building: false,
+      built: true,
+      baseline: { id: "run_b", status: "completed", done: 12, total: 12 },
+      improved: null,
+      approved: null,
+    },
+  ],
+}
 
 export const evalDashboardFeatureStateMock: UseEvalDashboardFeatureReturn = {
   inbox: {
@@ -145,12 +163,14 @@ export const evalDashboardFeatureStateMock: UseEvalDashboardFeatureReturn = {
         at: "2026-07-16T10:09:00Z",
       },
     ],
+    offline: mockOffline,
+    queueOptions: [{ id: "aq_writes", name: "writes-only-business" }],
+    datasetOptions: [{ id: "ds_writes", name: "writes-only-business" }],
   },
   actionHandlers: {
     onTriggerEvaluation: () => {},
     onDownloadPrompt: async () => undefined,
     onLabelVerdict: () => {},
-    onAddTurnToDataset: () => {},
     onAskAboutVerdict: () => {},
     onAskAboutTurn: () => {},
   }

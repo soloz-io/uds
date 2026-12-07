@@ -23,4 +23,8 @@ export type {
   EvalImprovementTarget,
   EvalProposedChange,
   EvalGitConnection,
+  EvalDatasetTarget,
+  EvalQueueTarget,
+  EvalOfflineProgress,
+  EvalOfflineRun,
 } from "./useEvalDashboardFeature.d"

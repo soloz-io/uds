@@ -12,6 +12,7 @@ import { ConfirmDialog } from "@/components/composites/ConfirmDialog"
 import { AppBreadcrumb } from "@/components/composites/AppBreadcrumb"
 import { EvalImprovementPanel, candidateOf, nextExperiment, packEndings, getBlockedReason, type PackEndingAction } from "@/components/blocks/EvalImprovementPanel"
 import { TaskQueue } from "@/components/composites/TaskQueue"
+import { AnnotationQueueDialog } from "@/components/composites/AnnotationQueueDialog"
 import { StageTrack, type StageTrackStage } from "@/components/composites/StageTrack"
 import { DYNAMIC_TABLE_SCHEMA_VERSION, dynamicTableSchema } from "ui-schema-contracts"
 import type { DashboardRow } from "@/components/composites/DataTable"
@@ -22,6 +23,7 @@ import type {
   EvalDashboardFeatureInboxState,
   EvalDashboardFeatureData,
   EvalDashboardFeatureActionHandlers,
+  EvalOfflineProgress,
 } from "./useEvalDashboardFeature.d"
 
 
@@ -61,8 +63,7 @@ const REWARDS_TABLE = tableSchema(
 )
 
 /** Views the feature composes itself; the others are EvalSessionDetailsPanel's. */
-const OWN_VIEWS = new Set(["turns", "feedback", "rewards", "improvement"])
-
+const OWN_VIEWS = new Set(["turns", "feedback", "rewards", "improvement", "offline"])
 
 const TARGET_LABEL: Record<string, string> = { judge: "Judge", builder: "Builder" }
 
@@ -105,6 +106,53 @@ function milestonesOf(improvement: ImprovementData | null | undefined): StageTra
         : prs
   }
   return [grading, review, improve, prs]
+}
+
+// ── Offline (a dataset's baseline and improved runs) ──
+
+/** The dataset the Offline workflow is on: the newest one not yet approved, else the newest. */
+export const offlineFocus = (offline: EvalOfflineProgress | null | undefined) => {
+  const ds = offline?.datasets ?? []
+  return [...ds].reverse().find((d) => !d.approved) ?? ds[ds.length - 1] ?? null
+}
+
+const runDone = (r: { status: string } | null | undefined) => r?.status === "completed"
+const runText = (r: { status: string; done: number; total: number }) => `${r.done} of ${r.total} replays`
+
+/**
+ * The Offline workflow's milestones: annotate this session's turns, save them to a
+ * dataset, improve the pack for it, run the baseline and the improved build, approve.
+ */
+function offlineMilestonesOf(offline: EvalOfflineProgress | null | undefined, hasPendingProposals: boolean): StageTrackStage[] {
+  const queues = offline?.queues ?? []
+  const focus = offlineFocus(offline)
+  const total = queues.reduce((a, q) => a + q.total, 0)
+  const pending = queues.reduce((a, q) => a + q.pending, 0)
+  const notInDataset = queues.reduce((a, q) => a + q.notInDataset, 0)
+  const done = [
+    total > 0 && pending === 0,
+    Boolean(focus) && notInDataset === 0,
+    Boolean(focus?.built) && !focus?.building,
+    runDone(focus?.baseline),
+    runDone(focus?.improved),
+    Boolean(focus?.approved),
+  ]
+  const first = done.findIndex((d) => !d)
+  const status = (i: number): StageTrackStage["status"] => (done[i] && (first === -1 || i < first) ? "completed" : i === first ? "active" : "upcoming")
+  const detail = [
+    total ? `${total - pending} of ${total} labeled` : undefined,
+    focus ? focus.name : notInDataset ? `${notInDataset} not in a dataset` : undefined,
+    focus?.building ? "building" : !done[2] && hasPendingProposals ? "proposals to decide" : undefined,
+    focus?.baseline && !runDone(focus.baseline) ? runText(focus.baseline) : undefined,
+    focus?.improved && !runDone(focus.improved) ? runText(focus.improved) : undefined,
+    focus?.approved ? "pull request ready" : undefined,
+  ]
+  return (["Annotate", "Dataset", "Improve", "Baseline", "Improved", "Approve"] as const).map((label, i) => ({
+    id: `offline-${label.toLowerCase()}`,
+    label,
+    status: status(i),
+    detail: detail[i],
+  }))
 }
 
 const EXPERIMENT_OUTCOME_TEXT: Record<string, string> = { improved: "Improved", unchanged: "Unchanged", degraded: "Degraded" }
@@ -158,7 +206,14 @@ export const EvalDashboardFeature = React.memo<EvalDashboardFeatureProps>(
           : { ...actionHandlers, onAskAboutVerdict: undefined, onAskAboutTurn: undefined },
       [actionHandlers, agentPanel]
     )
-    const [activeTab, setActiveTab] = React.useState("golden-evals")
+    const [activeTab, setActiveTabState] = React.useState("golden-evals")
+    // The workflow the banner guides: the last of Experiments' Online or Offline chosen, kept while other views are open.
+    const [workflow, setWorkflow] = React.useState<"online" | "offline">("online")
+    const setActiveTab = React.useCallback((tab: string) => {
+      setActiveTabState(tab)
+      if (tab === "offline") setWorkflow("offline")
+      else if (tab === "improvement") setWorkflow("online")
+    }, [])
     const [selectedRecommendation, setSelectedRecommendation] = React.useState<{ kind: "agent" | "evals"; id: number } | null>(null)
     const [isDownloading, setIsDownloading] = React.useState(false)
     const downloadRef = React.useRef<HTMLAnchorElement>(null)
@@ -257,6 +312,13 @@ export const EvalDashboardFeature = React.memo<EvalDashboardFeatureProps>(
       }
       return null
     }, [targets, selectedExperimentId])
+    // Offline: the turns selected for an annotation queue, and its dialog.
+    const [selectedTurnIds, setSelectedTurnIds] = React.useState<string[]>([])
+    const [queueDialogOpen, setQueueDialogOpen] = React.useState(false)
+    const toggleTurn = React.useCallback(
+      (turnId: string) => setSelectedTurnIds((ids) => (ids.includes(turnId) ? ids.filter((x) => x !== turnId) : [...ids, turnId])),
+      [],
+    )
     // What the page shows goes with every message to the chat, so "this experiment" means the one open.
     const contextPack = selectedExperiment?.target.id ?? selectedTargetId ?? targets[0]?.id ?? null
     const contextExperiment = selectedExperiment?.experiment.number ?? null
@@ -429,11 +491,134 @@ export const EvalDashboardFeature = React.memo<EvalDashboardFeatureProps>(
       return { items, progress, complete }
     }, [improvement, targets, selectedSession, actionHandlers, openTarget])
 
+    // The Offline workflow's next step, as the banner's items: one stage at a time.
+    const offlineAttention = React.useMemo(() => {
+      const items: AttentionItem[] = []
+      const progress: AttentionProgress[] = []
+      const offline = data?.offline
+      const queues = offline?.queues ?? []
+      const focus = offlineFocus(offline)
+      const group = focus?.name ?? "This session"
+      const openDataset = (id: string) => () => actionHandlers?.onOpenDataset?.(id)
+      // 1. Annotate
+      if (!queues.length) {
+        items.push({
+          id: "offline-annotate",
+          group: "This session",
+          message: "Select turns on Turns and add them to an annotation queue.",
+          actions: [{ label: "Open Turns", onClick: () => setActiveTab("turns") }],
+        })
+        return { items, progress, complete: null }
+      }
+      const toLabel = queues.filter((q) => q.pending > 0)
+      if (toLabel.length) {
+        for (const q of toLabel)
+          items.push({
+            id: `offline-label-${q.id}`,
+            group: q.name,
+            message: `${q.pending} item${q.pending > 1 ? "s" : ""} to label: give each a pass or fail and its reference output, then add it to a dataset.`,
+            actions: [{ label: "Open queue", onClick: () => actionHandlers?.onOpenQueue?.(q.id) }],
+          })
+        return { items, progress, complete: null }
+      }
+      // 2. Dataset
+      const unsaved = queues.filter((q) => q.notInDataset > 0)
+      if (unsaved.length || !focus) {
+        for (const q of unsaved.length ? unsaved : queues)
+          items.push({
+            id: `offline-dataset-${q.id}`,
+            group: q.name,
+            message: `${q.notInDataset || "The"} labeled item${q.notInDataset === 1 ? " isn't" : "s aren't"} in a dataset yet: add them with their reference output.`,
+            actions: [{ label: "Open queue", onClick: () => actionHandlers?.onOpenQueue?.(q.id) }],
+          })
+        return { items, progress, complete: null }
+      }
+      // 3. Improve
+      if (focus.building) {
+        progress.push({ id: "offline-building", group, message: "Committing the approved changes to the pull request and building them." })
+        return { items, progress, complete: null }
+      }
+      if (!focus.built) {
+        const target = targets.find((t) => t.id === focus.pack && !t.finished)
+        const pending = target?.changes.filter((c) => c.decision === "pending").length ?? 0
+        const next = target ? nextExperiment(target) : null
+        // An approved group can be built while other proposals still wait for a decision, as Online.
+        if (target && next && actionHandlers?.onStartOfflineExperiment) {
+          items.push({
+            id: "offline-build",
+            group,
+            message: `Build the approved changes (${next.changes.map((n) => `#${n}`).join(", ")}) for ${focus.name}.`,
+            actions: [{ label: "Start experiment", onClick: () => actionHandlers.onStartOfflineExperiment?.(target.id, focus.id) }],
+          })
+        }
+        if (pending) {
+          items.push({
+            id: "offline-proposals",
+            group,
+            message: `${pending} proposal${pending > 1 ? "s" : ""} await${pending > 1 ? "" : "s"} your decision.`,
+            actions: [
+              {
+                label: "Review proposals",
+                variant: next ? "secondary" : undefined,
+                onClick: () => {
+                  setActiveTab("offline")
+                  if (target) setSelectedTargetId(target.id)
+                },
+              },
+            ],
+          })
+        }
+        if (!items.length) {
+          items.push({
+            id: "offline-ask",
+            group,
+            message: `Ask the improver to improve ${focus.pack} for ${focus.name}, then approve its proposals.`,
+            actions: agentPanel ? [{ label: "Open chat", onClick: () => setShowAgent(true) }] : [],
+          })
+        }
+        return { items, progress, complete: null }
+      }
+      // 4. Baseline, 5. Improved
+      for (const [kind, run] of [["baseline", focus.baseline], ["improved", focus.improved]] as const) {
+        if (run && !runDone(run) && run.status !== "failed") {
+          progress.push({ id: `offline-${kind}`, group, message: `The ${kind} run on ${focus.name}: ${runText(run)}.` })
+          return { items, progress, complete: null }
+        }
+        if (!runDone(run)) {
+          items.push({
+            id: `offline-run-${kind}`,
+            group,
+            message:
+              kind === "baseline"
+                ? `Run the baseline on ${focus.name}: the production instructions.${run?.status === "failed" ? " The last run failed." : ""}`
+                : `Run improved on ${focus.name}: the built changes.${run?.status === "failed" ? " The last run failed." : ""}`,
+            actions: [{ label: "Open dataset", onClick: openDataset(focus.id) }],
+          })
+          return { items, progress, complete: null }
+        }
+      }
+      // 6. Approve
+      if (!focus.approved) {
+        items.push({
+          id: "offline-approve",
+          group,
+          message: "Compare baseline and improved, then approve the result. Not as expected? Ask the improver for changes and run improved again.",
+          actions: [{ label: "Open dataset", onClick: openDataset(focus.id) }],
+        })
+        return { items, progress, complete: null }
+      }
+      return {
+        items,
+        progress,
+        complete: { title: "Offline improvement approved", message: `The pull request for ${focus.name} is ready for review, and CI is running on it.` },
+      }
+    }, [data?.offline, targets, actionHandlers, agentPanel, setActiveTab])
+
     // The experiments chart and the clicked experiment's details: a section of its own,
     // dragged smaller to minimize it and larger to expand it, like the page's other sections.
     // Not on the Experiments landing table: the graph is one pack's, so it shows once a pack is open.
     const onExperimentsLanding = activeTab === "improvement" && !targets.some((t) => t.id === selectedTargetId)
-    const experimentsPanel: React.ReactNode = selectedSession && !onExperimentsLanding ? (
+    const experimentsPanel: React.ReactNode = selectedSession && !onExperimentsLanding && activeTab !== "offline" ? (
       <div className="flex h-full min-h-0 flex-col gap-2 overflow-auto px-4 py-2">
           <div className="h-56 shrink-0">
             <DashboardChart
@@ -516,9 +701,13 @@ export const EvalDashboardFeature = React.memo<EvalDashboardFeatureProps>(
     const improvementBanner: React.ReactNode = selectedSession ? (
       <>
         <div className="border-b px-4 py-1.5">
-          <StageTrack stages={milestonesOf(improvement)} />
+          <StageTrack stages={workflow === "offline" && data?.offline ? offlineMilestonesOf(data?.offline, targets.some((t) => t.changes.some((c) => c.decision === "pending"))) : milestonesOf(improvement)} />
         </div>
-        <AttentionList items={attention.items} inProgress={attention.progress} complete={attention.complete} />
+        {workflow === "offline" && data?.offline ? (
+          <AttentionList items={offlineAttention.items} inProgress={offlineAttention.progress} complete={offlineAttention.complete} />
+        ) : (
+          <AttentionList items={attention.items} inProgress={attention.progress} complete={attention.complete} />
+        )}
         {/* A pack's details are open: where they sit, and the way back to the table of packs. */}
         {activeTab === "improvement" && openPack && (
           <div className="border-b px-4 py-1.5">
@@ -561,8 +750,12 @@ export const EvalDashboardFeature = React.memo<EvalDashboardFeatureProps>(
               turns={data?.turns ?? []}
               traceNotices={data?.traceNotices}
               onOpenTrace={actionHandlers?.onOpenTrace}
-              onAddToDataset={actionHandlers?.onAddTurnToDataset}
               onAskAboutTurn={askHandlers.onAskAboutTurn}
+              selectedTurnIds={actionHandlers?.onAddTurnsToQueue ? selectedTurnIds : undefined}
+              onToggleTurn={actionHandlers?.onAddTurnsToQueue ? toggleTurn : undefined}
+              selectionActions={
+                actionHandlers?.onAddTurnsToQueue ? [{ id: "queue", label: "Add to annotation queue", onClick: () => setQueueDialogOpen(true) }] : undefined
+              }
             />
           )
         case "feedback":
@@ -581,6 +774,7 @@ export const EvalDashboardFeature = React.memo<EvalDashboardFeatureProps>(
               rowActions={[]}
             />
           )
+        case "offline":
         case "improvement":
           return (
             <EvalImprovementPanel
@@ -591,7 +785,14 @@ export const EvalDashboardFeature = React.memo<EvalDashboardFeatureProps>(
               onSelectTarget={setSelectedTargetId}
               onApproveChange={actionHandlers?.onApproveChange}
               onRejectChange={actionHandlers?.onRejectChange}
-              onTestApproved={actionHandlers?.onTestApproved}
+              onTestApproved={
+                activeTab === "offline"
+                  ? (() => {
+                      const focus = offlineFocus(data?.offline)
+                      return focus && actionHandlers?.onStartOfflineExperiment ? (targetId: string) => actionHandlers.onStartOfflineExperiment?.(targetId, focus.id) : undefined
+                    })()
+                  : actionHandlers?.onTestApproved
+              }
               onPackAction={packAction}
               onOpenPullRequest={actionHandlers?.onOpenPullRequest}
               selectedExperimentId={selectedExperimentId}
@@ -693,9 +894,11 @@ export const EvalDashboardFeature = React.memo<EvalDashboardFeatureProps>(
                               ...(data?.feedback ? [{ name: "Feedback", id: "feedback", group: "Session" }] : []),
                               { name: "Golden Evals", id: "golden-evals", group: "Grading" },
                               { name: "Recommendations", id: "recommendations", group: "Grading" },
-                              ...(data?.improvement ? [{ name: "Experiments", id: "improvement" }] : []),
+                              ...(data?.improvement ? [{ name: "Online", id: "improvement", group: "Experiments" }] : []),
+                              ...(data?.offline ? [{ name: "Offline", id: "offline", group: "Experiments" }] : []),
                               ...(workflowContent ? [{ name: "Workflow", id: "workflow", group: "Eval run" }] : []),
                               ...(data?.rewards ? [{ name: "Rewards", id: "rewards", group: "Eval run" }] : []),
+
                             ],
                             activeId: activeTab,
                             onSelect: setActiveTab,
@@ -765,6 +968,20 @@ export const EvalDashboardFeature = React.memo<EvalDashboardFeatureProps>(
         />
         </div>
         <a ref={downloadRef} style={{ display: 'none' }} />
+        {actionHandlers?.onAddTurnsToQueue && (
+          <AnnotationQueueDialog
+            open={queueDialogOpen}
+            onOpenChange={setQueueDialogOpen}
+            itemCount={selectedTurnIds.length}
+            queues={data?.queueOptions ?? []}
+            datasets={data?.datasetOptions ?? []}
+            onSubmit={(choice) => {
+              actionHandlers.onAddTurnsToQueue?.(selectedTurnIds, choice)
+              setSelectedTurnIds([])
+              setQueueDialogOpen(false)
+            }}
+          />
+        )}
       </>
     )
   }
