@@ -280,6 +280,15 @@ export { cn } from '@/lib/utils';
 // Calendar days in the reader's time zone
 export { formatDayLabel, dayKey, isSameDay, userTimeZone } from '@/lib/date';
 export type { DayOptions } from '@/lib/date';
+export { formatValue } from '@/lib/value-format';
+export type { ValueFormat } from '@/lib/value-format';
+// Analytics dashboard parts, composed by design-schema's analytics renderer
+export { ChartPanel } from './blocks';
+export type { ChartPanelProps, ChartPanelState, ChartPanelVisual } from './blocks';
+export { DashboardSection, DashboardControl } from './composites';
+export type { DashboardSectionProps, DashboardControlOption, DashboardControlProps } from './composites';
+// The page's agent chat panel
+export type { AppHeaderAgentToggleProps } from './composites';
 export { ButtonSwitcher } from './composites';
 export type { ButtonSwitcherProps, ButtonSwitcherItem } from './composites';
 

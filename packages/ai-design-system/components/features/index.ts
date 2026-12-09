@@ -7,7 +7,7 @@
 
 // PageLayout Feature
 export { PageLayout } from "./PageLayout";
-export type { PageLayoutProps } from "./PageLayout";
+export type { PageLayoutProps, PageLayoutAgentPanel } from "./PageLayout";
 
 // ChatPanel Feature
 export { ChatPanel, ChatPanel as RefinementPanel } from "./ChatPanel";
@@ -97,3 +97,7 @@ export type { AnnotationQueuesFeatureProps, AnnotationQueueSummary, AnnotationQu
 // DatasetsFeature
 export { DatasetsFeature } from './DatasetsFeature'
 export type { DatasetsFeatureProps, DatasetSummary } from './DatasetsFeature'
+
+// AnalyticsDashboardFeature Feature
+export { AnalyticsDashboardFeature } from "./AnalyticsDashboardFeature";
+export type { AnalyticsDashboardFeatureProps, AnalyticsDashboardSummary, UseAnalyticsDashboardFeatureReturn } from "./AnalyticsDashboardFeature";

@@ -152,6 +152,20 @@ export interface PageLayoutProps {
    * If provided, renders an AppBreadcrumb bar between the header and content.
    */
   appBreadcrumbProps?: AppBreadcrumbProps
+  /**
+   * The page's agent chat: a toggle in the AppHeader and a resizable pane on the
+   * right of the content. Absent, the page has no chat and shows no toggle.
+   */
+  agentPanel?: PageLayoutAgentPanel
+}
+
+export interface PageLayoutAgentPanel {
+  /** The chat, rendered while the panel is open */
+  content: React.ReactNode
+  open: boolean
+  onOpenChange: (open: boolean) => void
+  /** Who the chat is with, e.g. "Ask the eval agent": the toggle's accessible name */
+  label: string
 }
 
 /**
@@ -182,14 +196,15 @@ export const PageLayout = React.memo<PageLayoutProps>(
     layoutStorageKey,
     dragHandleColor = "border",
     appBreadcrumbProps,
+    agentPanel,
   }) => {
-    const processedHeader = React.useMemo(() => {
-      if (!projectSwitcherProps) return header
-      return {
-        ...header,
-        title: <ProjectSwitcher {...projectSwitcherProps} />
-      }
-    }, [header, projectSwitcherProps])
+    const processedHeader = React.useMemo<AppHeaderProps>(() => ({
+      ...header,
+      ...(projectSwitcherProps ? { title: <ProjectSwitcher {...projectSwitcherProps} /> } : {}),
+      ...(agentPanel
+        ? { agentToggleProps: { open: agentPanel.open, label: agentPanel.label, onToggle: () => agentPanel.onOpenChange(!agentPanel.open) } }
+        : {}),
+    }), [header, projectSwitcherProps, agentPanel])
 
     const processedLayoutSections = React.useMemo(() => {
       if (!layoutSections || !chatToggleProps) return layoutSections
@@ -241,9 +256,32 @@ export const PageLayout = React.memo<PageLayoutProps>(
             <AppBreadcrumb {...appBreadcrumbProps} />
           </div>
         )}
-        <div className={`min-h-0 flex-1 flex flex-col overflow-x-hidden ${processedLayoutSections || isEmpty ? "overflow-hidden" : "overflow-y-auto"}`}>
-          {contentArea}
-        </div>
+        {/* The page and its agent's pane: the page keeps its place whether the pane is open or not. */}
+        <SectionLayout
+          dragHandleColor={dragHandleColor}
+          orientation="horizontal"
+          resizable={true}
+          padded={false}
+          className="min-h-0 flex-1"
+          storageKey="page-layout-agent"
+          sections={[
+            {
+              id: "page",
+              label: "Page",
+              variant: "ghost",
+              defaultSize: agentPanel?.open ? 70 : 100,
+              minSize: 50,
+              content: (
+                <div className={`min-h-0 flex-1 flex flex-col overflow-x-hidden ${processedLayoutSections || isEmpty ? "overflow-hidden" : "overflow-y-auto"}`}>
+                  {contentArea}
+                </div>
+              ),
+            },
+            ...(agentPanel?.open
+              ? [{ id: "agent", label: agentPanel.label, variant: "ghost" as const, defaultSize: 30, minSize: 25, maxSize: 50, content: <div className="h-full min-h-0 border-l">{agentPanel.content}</div> }]
+              : []),
+          ]}
+        />
       </PageContainer>
     )
 

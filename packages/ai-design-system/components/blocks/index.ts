@@ -91,3 +91,7 @@ export type { DatasetDetailProps, ExperimentDetailProps, ExperimentCompareProps,
 // AnnotationQueueForm Block
 export { AnnotationQueueForm } from './AnnotationQueueForm'
 export type { AnnotationQueueFormProps, AnnotationQueueFormValues, AnnotationQueueFormRubricItem, AnnotationQueueFormDataset } from './AnnotationQueueForm'
+
+// ChartPanel Block
+export { ChartPanel } from './ChartPanel'
+export type { ChartPanelProps, ChartPanelState, ChartPanelVisual } from './ChartPanel'

@@ -4,6 +4,7 @@ import { Separator } from "@/components/primitives/Separator"
 import { Tabs, TabsList, TabsTrigger } from "@/components/primitives/Tabs"
 import { ChatToggleButton } from "@/components/composites/ChatToggleButton"
 import { ButtonSwitcher } from "@/components/composites/ButtonSwitcher"
+import { IconButton } from "@/components/composites/IconButton"
 import type { AppHeaderProps } from "./interfaces"
 
 export const AppHeader = React.memo<AppHeaderProps>(({ 
@@ -19,7 +20,8 @@ export const AppHeader = React.memo<AppHeaderProps>(({
   showSidebarToggle = true,
   showTitle = true,
   buttonSwitcherProps,
-  chatToggleProps
+  chatToggleProps,
+  agentToggleProps
 }) => {
   const currentTab = activeTab ?? value;
 
@@ -68,6 +70,19 @@ export const AppHeader = React.memo<AppHeaderProps>(({
         <div className="flex min-w-0 items-center justify-end gap-2">
           {tabsPosition === 'right' && renderTabs()}
           {actions}
+          {agentToggleProps && (
+            <IconButton
+              onClick={agentToggleProps.onToggle}
+              variant={agentToggleProps.open ? "default" : "outline"}
+              size="sm"
+              className="h-8 w-8 p-0"
+              aria-label={agentToggleProps.label}
+              aria-pressed={agentToggleProps.open}
+              title={agentToggleProps.label}
+              icon="message-circle"
+              iconClassName="w-4 h-4"
+            />
+          )}
         </div>
       </div>
     </header>

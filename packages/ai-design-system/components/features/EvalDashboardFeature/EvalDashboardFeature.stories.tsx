@@ -5,6 +5,21 @@ import { evalAgentMessages, evalDashboardFeatureStateMock, improvementChat, work
 import { useEvalDashboardFeatureMock } from "./useEvalDashboardFeature.mock"
 import { NodeEditor } from "@/components/features/NodeEditor"
 import { ChatPanel } from "@/components/features/ChatPanel"
+import { PageLayout } from "@/components/features/PageLayout"
+
+/** The feature in the app's layout, with its chat in the layout's agent panel, as an app hosts it. */
+function InLayout({ chat, children }: { chat: React.ReactNode; children: (openAgent: () => void) => React.ReactNode }) {
+  const [open, setOpen] = React.useState(false)
+  return (
+    <PageLayout
+      className="h-[100dvh]"
+      header={{ title: "Evals", showSidebarToggle: false }}
+      agentPanel={{ content: chat, open, onOpenChange: setOpen, label: open ? "Hide the eval agent" : "Ask the eval agent" }}
+    >
+      {children(() => setOpen(true))}
+    </PageLayout>
+  )
+}
 
 const workflowMock = (
   <NodeEditor nodes={workflowMockNodes} edges={workflowMockEdges} showMinimap={false} interactive={false} />
@@ -46,7 +61,7 @@ export const Default: Story = {
  * lower, grey when equal; the pack's top scorer carries the badge. The
  * judge's #1 alone lowers the score; approve #2 and start
  * experiment 2. Passing pull requests link to GitHub to review and merge. Open
- * the chat (the speech bubble) to follow the improver; ▶ plays it again.
+ * the chat (the speech bubble in the header) to follow the improver; ▶ plays it again.
  */
 const noop = () => {}
 
@@ -55,27 +70,21 @@ export const WithStateManagement: Story = {
     const state = useEvalDashboardFeatureMock()
     const chat = improvementChat(state.data?.improvement)
     return (
-      <EvalDashboardFeature
-        {...state}
-        workflowContent={workflowMock}
-        agentPanel={<ChatPanel messages={chat.messages} tasks={chat.tasks} onSubmit={noop} />}
-        className="h-[100dvh]"
-      />
+      <InLayout chat={<ChatPanel messages={chat.messages} tasks={chat.tasks} onSubmit={noop} />}>
+        {(openAgent) => <EvalDashboardFeature {...state} workflowContent={workflowMock} onOpenAgent={openAgent} className="h-full" />}
+      </InLayout>
     )
   },
 }
 
-/** The eval agent's chat beside the details: "Ask why" on a graded row and "Ask about this turn" open it. */
+/** The eval agent's chat in the layout's agent panel: the header's chat button, "Ask why" on a graded row and "Ask about this turn" open it. */
 export const WithEvalAgent: Story = {
   render: () => {
     const state = useEvalDashboardFeatureMock()
     return (
-      <EvalDashboardFeature
-        {...state}
-        workflowContent={workflowMock}
-        agentPanel={<ChatPanel messages={evalAgentMessages} onSubmit={() => {}} />}
-        className="h-[100dvh]"
-      />
+      <InLayout chat={<ChatPanel messages={evalAgentMessages} onSubmit={noop} />}>
+        {(openAgent) => <EvalDashboardFeature {...state} workflowContent={workflowMock} onOpenAgent={openAgent} className="h-full" />}
+      </InLayout>
     )
   },
 }
@@ -91,12 +100,9 @@ export const WithoutGitConnection: Story = {
     const state = useEvalDashboardFeatureMock({ gitConnected: false })
     const chat = improvementChat(state.data?.improvement)
     return (
-      <EvalDashboardFeature
-        {...state}
-        workflowContent={workflowMock}
-        agentPanel={<ChatPanel messages={chat.messages} tasks={chat.tasks} onSubmit={() => {}} />}
-        className="h-[100dvh]"
-      />
+      <InLayout chat={<ChatPanel messages={chat.messages} tasks={chat.tasks} onSubmit={noop} />}>
+        {(openAgent) => <EvalDashboardFeature {...state} workflowContent={workflowMock} onOpenAgent={openAgent} className="h-full" />}
+      </InLayout>
     )
   },
 }

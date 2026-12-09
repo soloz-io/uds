@@ -174,3 +174,27 @@ export const WithButtonSwitcher: Story = {
     </SidebarProvider>
   ),
 }
+
+/**
+ * With Agent Toggle
+ *
+ * Header with the page's agent chat button at its end, pressed while the chat is open.
+ */
+export const WithAgentToggle: Story = {
+  render: () => (
+    <SidebarProvider>
+      <Sidebar />
+      <SidebarInset>
+        <AppHeader
+          title="Analytics"
+          actions={
+            <Button variant="outline" size="sm">
+              Refresh
+            </Button>
+          }
+          agentToggleProps={{ open: true, onToggle: fn(), label: "Hide the analytics reader" }}
+        />
+      </SidebarInset>
+    </SidebarProvider>
+  ),
+}

@@ -167,8 +167,8 @@ export interface EvalDashboardFeatureProps {
   actionHandlers?: EvalDashboardFeatureActionHandlers
   className?: string
   workflowContent?: React.ReactNode
-  /** The eval agent's chat about the selected evaluation, shown beside the details; absent hides it. */
-  agentPanel?: React.ReactNode
+  /** Opens the page's chat with the eval agent (the layout's agent panel); absent, the page offers no asks. */
+  onOpenAgent?: () => void
   /** What the person is looking at, for the eval agent: the open view and the selected recommendation. */
   onContextChange?: (context: EvalDashboardViewContext) => void
 }
@@ -181,30 +181,29 @@ export interface EvalDashboardViewContext {
 }
 
 export const EvalDashboardFeature = React.memo<EvalDashboardFeatureProps>(
-  ({ inbox, data, actionHandlers, className, workflowContent, agentPanel, onContextChange }) => {
+  ({ inbox, data, actionHandlers, className, workflowContent, onOpenAgent, onContextChange }) => {
     const [showInbox, setShowInbox] = React.useState(true)
-    const [showAgent, setShowAgent] = React.useState(false)
     // Asking opens the chat the question goes to.
     const askHandlers = React.useMemo(
       () =>
-        actionHandlers && agentPanel
+        actionHandlers && onOpenAgent
           ? {
               ...actionHandlers,
               onAskAboutVerdict: actionHandlers.onAskAboutVerdict
                 ? (row: Record<string, unknown>) => {
-                    setShowAgent(true)
+                    onOpenAgent()
                     actionHandlers.onAskAboutVerdict?.(row)
                   }
                 : undefined,
               onAskAboutTurn: actionHandlers.onAskAboutTurn
                 ? (turnId: string) => {
-                    setShowAgent(true)
+                    onOpenAgent()
                     actionHandlers.onAskAboutTurn?.(turnId)
                   }
                 : undefined,
             }
           : { ...actionHandlers, onAskAboutVerdict: undefined, onAskAboutTurn: undefined },
-      [actionHandlers, agentPanel]
+      [actionHandlers, onOpenAgent]
     )
     const [activeTab, setActiveTabState] = React.useState("golden-evals")
     // The workflow the banner guides: the last of Experiments' Online or Offline chosen, kept while other views are open.
@@ -573,7 +572,7 @@ export const EvalDashboardFeature = React.memo<EvalDashboardFeatureProps>(
             id: "offline-ask",
             group,
             message: `Ask the improver to improve ${focus.pack} for ${focus.name}, then approve its proposals.`,
-            actions: agentPanel ? [{ label: "Open chat", onClick: () => setShowAgent(true) }] : [],
+            actions: onOpenAgent ? [{ label: "Open chat", onClick: onOpenAgent }] : [],
           })
         }
         return { items, progress, complete: null }
@@ -612,7 +611,7 @@ export const EvalDashboardFeature = React.memo<EvalDashboardFeatureProps>(
         progress,
         complete: { title: "Offline improvement approved", message: `The pull request for ${focus.name} is ready for review, and CI is running on it.` },
       }
-    }, [data?.offline, targets, actionHandlers, agentPanel, setActiveTab])
+    }, [data?.offline, targets, actionHandlers, onOpenAgent, setActiveTab])
 
     // The experiments chart and the clicked experiment's details: a section of its own,
     // dragged smaller to minimize it and larger to expand it, like the page's other sections.
@@ -879,7 +878,7 @@ export const EvalDashboardFeature = React.memo<EvalDashboardFeatureProps>(
                       }] : []),
                       {
                         id: "details",
-                        defaultSize: (showInbox ? 75 : 100) - (agentPanel && showAgent ? 30 : 0),
+                        defaultSize: showInbox ? 75 : 100,
                         minSize: 50,
                         header: sessionDetails ? {
                           showTitle: false,
@@ -912,9 +911,6 @@ export const EvalDashboardFeature = React.memo<EvalDashboardFeatureProps>(
                           actions: actionHandlers?.onTriggerEvaluation ? (
                             <div className="flex items-center gap-2">
                               <EvalTriggerButton onClick={actionHandlers.onTriggerEvaluation} loading={actionHandlers.isTriggering} />
-                              {agentPanel && (
-                                <IconButton onClick={() => setShowAgent(!showAgent)} variant={showAgent ? "default" : "outline"} size="sm" className="h-8 w-8 p-0" title={showAgent ? "Hide the eval agent" : "Ask the eval agent"} icon="message-circle" iconClassName="w-4 h-4" />
-                              )}
                               {actionHandlers.onDownloadPrompt && (
                                 <IconButton onClick={handleDownloadClick} variant="outline" size="sm" className="h-8 w-8 p-0" title={isDownloading ? 'Preparing...' : 'Download Prompt'} icon={isDownloading ? 'loader-2' : 'download'} iconClassName={`w-4 h-4${isDownloading ? ' animate-spin' : ''}`} />
                               )}
@@ -952,13 +948,6 @@ export const EvalDashboardFeature = React.memo<EvalDashboardFeatureProps>(
                           </div>
                         )
                       },
-                      ...(agentPanel && showAgent ? [{
-                        id: "agent",
-                        defaultSize: 30,
-                        minSize: 25,
-                        maxSize: 50,
-                        content: <div className="h-full min-h-0 border-l">{agentPanel}</div>,
-                      }] : []),
                     ]}
                   />
                 </div>

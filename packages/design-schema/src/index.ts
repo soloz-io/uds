@@ -15,6 +15,15 @@ export { dashboardPreset, dashboardCatalog, buildUserPrompt } from "./presets/da
 export { formPreset, formCatalog } from "./presets/form/index.js";
 export { workflowPreset, workflowCatalog } from "./presets/workflow/index.js";
 export { fullPreset, fullCatalog } from "./presets/full/index.js";
+export { analyticsPreset, AnalyticsPage, footnotesOf } from "./presets/analytics/index.js";
+export type {
+	AnalyticsControlView,
+	AnalyticsDashboardView,
+	AnalyticsPageProps,
+	AnalyticsPageSpec,
+	AnalyticsPanelData,
+	AnalyticsPanelProvenance,
+} from "./presets/analytics/index.js";
 
 // Schema domains (backend-safe)
 export { coreSchemas } from "./schemas/core/index.js";
@@ -29,6 +38,7 @@ export {
 } from "./schemas/form/index.js";
 export { workflowSchemas } from "./schemas/workflow/index.js";
 export { aiSchemas } from "./schemas/ai/index.js";
+export { analyticsCatalog, analyticsPageSchemas, describeAnalyticsPage, validateAnalyticsPage } from "./schemas/analytics/index.js";
 
 export type {
 	FormFieldDefinition,

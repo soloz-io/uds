@@ -10,3 +10,6 @@ minimumReleaseAgeExclude:
   - design-schema@0.1.4
   - ui-schema-contracts
   - ui-schema-contracts@0.1.1
+overrides:
+  # design-schema builds against the design system beside it, not a published copy.
+  ai-design-system: link:packages/ai-design-system

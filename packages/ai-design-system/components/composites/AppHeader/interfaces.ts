@@ -7,6 +7,15 @@ export interface TabItem {
   label: string;
 }
 
+/** The page's agent chat toggle: shown at the header's end, beside its actions. */
+export interface AppHeaderAgentToggleProps {
+  /** Whether the agent panel is open */
+  open: boolean;
+  onToggle: () => void;
+  /** Who the chat is with, e.g. "Ask the eval agent"; the button's accessible name */
+  label: string;
+}
+
 export interface AppHeaderProps {
   title?: React.ReactNode;
   actions?: React.ReactNode;
@@ -21,4 +30,5 @@ export interface AppHeaderProps {
   showTitle?: boolean;
   buttonSwitcherProps?: ButtonSwitcherProps;
   chatToggleProps?: ChatToggleButtonProps;
+  agentToggleProps?: AppHeaderAgentToggleProps;
 }

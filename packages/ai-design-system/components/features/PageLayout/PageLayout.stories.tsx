@@ -14,6 +14,11 @@ import { ChatPanel } from '../ChatPanel/ChatPanel'
 import { mockEdges, mockNodes, mockVersions } from '@/components/features/NodeEditor/NodeEditor.mocks'
 import { DashboardFeature } from '../DashboardFeature/DashboardFeature'
 import { useDashboardIntegrationMock } from './useDashboardIntegration.mock'
+import { DashboardSection } from '@/components/composites/DashboardSection'
+import { ChartPanel } from '@/components/blocks/ChartPanel'
+import { mockSubscriptionPanels } from '@/components/features/AnalyticsDashboardFeature/AnalyticsDashboardFeature.mocks'
+
+const { id: _revenueId, ...revenuePanel } = mockSubscriptionPanels[0]!
 
 const meta = {
   title: 'Features/PageLayout',
@@ -256,3 +261,36 @@ export const WithMultipleSections: Story = {
   },
 }
 
+
+/**
+ * With Agent Panel
+ *
+ * The page's agent chat: the chat button at the header's end opens it as a
+ * resizable pane on the right; the page keeps its place beside it.
+ */
+export const WithAgentPanel: Story = {
+  args: {
+    header: mockHeaderConfig,
+    sidebar: mockSidebarConfig,
+    defaultSidebarOpen: false,
+  },
+  render: (args) => {
+    const [open, setOpen] = React.useState(true)
+    return (
+      <PageLayout
+        {...args}
+        className="h-[100dvh]"
+        agentPanel={{
+          content: <ChatPanel messages={mockPageLayoutRefinementMessages} onSubmit={() => {}} />,
+          open,
+          onOpenChange: setOpen,
+          label: open ? 'Hide the analytics reader' : 'Ask the analytics reader',
+        }}
+      >
+        <DashboardSection title="Subscriptions" description="Ask about what this page shows in the chat on the right." className="p-4 lg:p-6">
+          <ChartPanel {...revenuePanel} />
+        </DashboardSection>
+      </PageLayout>
+    )
+  },
+}

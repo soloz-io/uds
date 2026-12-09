@@ -373,6 +373,7 @@ export declare const SolutionsLayout: React.FC<SolutionsLayoutProps>;
 export declare const PromptTaskQueue: React.FC<PromptTaskQueueProps>;
 export declare const PromptInputWithQueue: React.FC<PromptInputWithQueueProps>;
 export declare const StoryPlayer: React.FC<StoryPlayerProps>;
+export declare const ChartPanel: React.FC<ChartPanelProps>;
 export declare const ScenePlayer: React.FC<ScenePlayerProps>;
 
 export type WorkspaceWakeStatus = 'idle' | 'waking' | 'starting' | 'error';
@@ -434,6 +435,9 @@ export declare const Tabs: React.FC<any>;
 export declare const TabsList: React.FC<any>;
 export declare const TabsTrigger: React.FC<any>;
 export declare const TabsContent: React.FC<any>;
+export declare const Alert: React.FC<any>;
+export declare const AlertTitle: React.FC<any>;
+export declare const AlertDescription: React.FC<any>;
 
 export declare const THEMES: readonly ["light", "dark-neutral", "dark-green", "dark-violet"];
 export type Theme = (typeof THEMES)[number];

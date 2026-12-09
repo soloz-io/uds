@@ -26,12 +26,6 @@
     "paths": {
       "@/*": [
         "./*"
-      ],
-      "design-schema": [
-        "../design-schema/src/index.ts"
-      ],
-      "design-schema/schemas/form": [
-        "../design-schema/src/schemas/form/index.ts"
       ]
     },
     "incremental": false
@@ -53,7 +47,6 @@
     "**/*.test.tsx",
     "**/*.spec.ts",
     "**/*.spec.tsx",
-    ".storybook",
-    "../design-schema"
+    ".storybook"
   ]
 }

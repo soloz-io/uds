@@ -1,3 +1,4 @@
+import * as React from 'react'
 import type { Meta, StoryObj } from '@storybook/react'
 import { expect, fn, userEvent, waitFor, within } from '@storybook/test'
 import { PageLayout } from './PageLayout'
@@ -158,5 +159,44 @@ export const TabSwitch: Story = {
     // Verify tab states updated
     await expect(agentTab).toHaveAttribute('data-state', 'inactive')
     await expect(editorTab).toHaveAttribute('data-state', 'active')
+  },
+}
+
+/**
+ * Agent Panel Toggle Behavior
+ *
+ * The header's chat button opens and closes the agent pane; the page's content
+ * is the same element throughout, so the page keeps its state.
+ */
+export const AgentPanelToggle: Story = {
+  args: {
+    header: mockHeaderConfig,
+    children: <div data-testid="page-content">Content</div>,
+  },
+  render: (args) => {
+    const [open, setOpen] = React.useState(false)
+    return (
+      <PageLayout
+        {...args}
+        className="h-[600px]"
+        agentPanel={{ content: <div>Agent chat</div>, open, onOpenChange: setOpen, label: 'Ask the agent' }}
+      />
+    )
+  },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    const page = canvas.getByTestId('page-content')
+    await expect(canvas.queryByText('Agent chat')).not.toBeInTheDocument()
+
+    const toggle = canvas.getByRole('button', { name: 'Ask the agent' })
+    await expect(toggle).toHaveAttribute('aria-pressed', 'false')
+    await userEvent.click(toggle)
+    await waitFor(() => expect(canvas.getByText('Agent chat')).toBeInTheDocument())
+    await expect(toggle).toHaveAttribute('aria-pressed', 'true')
+    await expect(canvas.getByTestId('page-content')).toBe(page)
+
+    await userEvent.click(toggle)
+    await waitFor(() => expect(canvas.queryByText('Agent chat')).not.toBeInTheDocument())
+    await expect(canvas.getByTestId('page-content')).toBe(page)
   },
 }

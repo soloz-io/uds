@@ -105,7 +105,7 @@ export type { NavUserProps } from './NavUser'
 
 // AppHeader Composite
 export { AppHeader } from './AppHeader'
-export type { AppHeaderProps } from './AppHeader'
+export type { AppHeaderProps, AppHeaderAgentToggleProps } from './AppHeader'
 
 // InteractiveChart Composite
 export { InteractiveChart } from './InteractiveChart'
@@ -474,3 +474,23 @@ export type { KamarkatBoxesCardProps, KamarkatBoxItem } from './KamarkatBoxesCar
 // AnnotationQueueDialog Composite
 export { AnnotationQueueDialog } from './AnnotationQueueDialog'
 export type { AnnotationQueueDialogProps, AnnotationQueueOption, AnnotationQueueChoice, AnnotationQueueDatasetChoice } from './AnnotationQueueDialog'
+
+// SeriesChart Composite
+export { SeriesChart } from './SeriesChart'
+export type { SeriesChartDatum, SeriesChartKind, SeriesChartProps, SeriesChartSeries } from './SeriesChart'
+
+// HeatmapGrid Composite
+export { HeatmapGrid } from './HeatmapGrid'
+export type { HeatmapGridProps, HeatmapGridRow } from './HeatmapGrid'
+
+// FunnelBars Composite
+export { FunnelBars } from './FunnelBars'
+export type { FunnelBarsProps, FunnelBarsStep } from './FunnelBars'
+
+// DashboardSection Composite
+export { DashboardSection } from './DashboardSection'
+export type { DashboardSectionProps } from './DashboardSection'
+
+// DashboardControl Composite
+export { DashboardControl } from './DashboardControl'
+export type { DashboardControlOption, DashboardControlProps } from './DashboardControl'

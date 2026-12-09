@@ -19,18 +19,21 @@ const entries: Record<string, string> = {
   "schemas/form": resolve(__dirname, "src/schemas/form/index.ts"),
   "schemas/workflow": resolve(__dirname, "src/schemas/workflow/index.ts"),
   "schemas/ai": resolve(__dirname, "src/schemas/ai/index.ts"),
+  "schemas/analytics": resolve(__dirname, "src/schemas/analytics/index.ts"),
 
   // React registries
   "registries/react/core": resolve(__dirname, "src/registries/react/core.tsx"),
   "registries/react/data": resolve(__dirname, "src/registries/react/data.tsx"),
   "registries/react/workflow": resolve(__dirname, "src/registries/react/workflow.tsx"),
   "registries/react/ai": resolve(__dirname, "src/registries/react/ai.tsx"),
+  "registries/react/analytics": resolve(__dirname, "src/registries/react/analytics.tsx"),
 
   // Presets (catalog + registry + prompt bundled)
   "presets/dashboard": resolve(__dirname, "src/presets/dashboard/index.ts"),
   "presets/form": resolve(__dirname, "src/presets/form/index.ts"),
   "presets/workflow": resolve(__dirname, "src/presets/workflow/index.ts"),
   "presets/full": resolve(__dirname, "src/presets/full/index.ts"),
+  "presets/analytics": resolve(__dirname, "src/presets/analytics/index.ts"),
 
   // Renderer re-exports (consumers import Renderer without @json-render/react directly)
   "renderer": resolve(__dirname, "src/renderer/index.ts"),
@@ -63,6 +66,9 @@ export default defineConfig({
   plugins: [
     react(),
     dts({
+      // tsconfig.json only references the app and node configs and lists no
+      // files itself, so the declarations come from the app config.
+      tsconfigPath: "./tsconfig.app.json",
       // Generate .d.ts files next to each output file
       include: ["src"],
       insertTypesEntry: true,

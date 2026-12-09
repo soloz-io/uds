@@ -21,9 +21,9 @@ export const EmptyState = React.forwardRef<HTMLDivElement, EmptyStateProps>(
         <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-muted/50 mb-6">
           <Icon name="plus" size="lg" className="text-muted-foreground" />
         </div>
-        <h3 className="mb-3 text-xl font-semibold tracking-tight text-card-foreground">
+        <h2 className="mb-3 text-xl font-semibold tracking-tight text-card-foreground">
           {title}
-        </h3>
+        </h2>
         <p className="mb-8 text-sm text-muted-foreground leading-relaxed">
           {description}
         </p>

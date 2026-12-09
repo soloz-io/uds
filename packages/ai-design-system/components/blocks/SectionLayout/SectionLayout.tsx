@@ -38,14 +38,14 @@ export const SectionLayout = React.memo<SectionLayoutProps>(
         (typeof section.header?.title === "string" ? section.header.title : undefined) ||
         section.header?.tabs?.[0]?.label,
       content: (
-        <div className="h-full min-h-0 flex flex-col overflow-hidden">
+        <section className="h-full min-h-0 flex flex-col overflow-hidden">
           {section.header && (
             <AppHeader {...section.header} />
           )}
           <div className="min-h-0 flex-1 overflow-hidden flex flex-col">
             {section.content}
           </div>
-        </div>
+        </section>
       ),
     }))
 
