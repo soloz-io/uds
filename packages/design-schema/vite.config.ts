@@ -51,7 +51,9 @@ const entries: Record<string, string> = {
 
 const externalDeps = [
   "react",
+  /^react\//,
   "react-dom",
+  /^react-dom\//,
   "ai-design-system",
   "ui-schema-contracts",
   /^ui-schema-contracts\//,
