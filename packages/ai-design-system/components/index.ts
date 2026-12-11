@@ -289,6 +289,9 @@ export { DashboardSection, DashboardControl } from './composites';
 export type { DashboardSectionProps, DashboardControlOption, DashboardControlProps } from './composites';
 // The page's agent chat panel
 export type { AppHeaderAgentToggleProps } from './composites';
+// A loading state, as the chat panel shows while it opens its session
+export { LoadingShimmer } from './composites';
+export type { LoadingShimmerProps } from './composites';
 export { ButtonSwitcher } from './composites';
 export type { ButtonSwitcherProps, ButtonSwitcherItem } from './composites';
 
