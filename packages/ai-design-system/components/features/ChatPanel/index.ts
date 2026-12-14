@@ -15,7 +15,7 @@
  */
 
 export { ChatPanel } from "./ChatPanel";
-export type { ChatPanelProps, RefinementMessage } from "./ChatPanel";
+export type { ChatPanelGoal, ChatPanelProps, RefinementMessage } from "./ChatPanel";
 export type { UserMessageAttachment } from "@/components/composites/UserMessage";
 export type {
   AttachmentAction,

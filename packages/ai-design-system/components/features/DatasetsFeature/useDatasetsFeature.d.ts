@@ -25,6 +25,10 @@ export interface DatasetsFeatureProps {
   onRunImproved?: (datasetId: string) => void;
   /** Approves the improved run against the baseline: the pull request is marked ready and CI runs. */
   onApprove?: (datasetId: string, baselineId: string, improvedId: string) => void;
+  /** Opens a run's replay session (its transcript and grades) on the Evals page. */
+  onOpenSession?: (sessionId: string) => void;
+  /** A run of the open dataset to show, by id: a link that names one run (e.g. from a chat's task list) opens it. */
+  openRunId?: string | null;
   className?: string;
 }
 

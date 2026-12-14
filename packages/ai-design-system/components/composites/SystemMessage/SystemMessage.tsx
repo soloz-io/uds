@@ -113,7 +113,7 @@ export const SystemMessage = React.memo<SystemMessageProps>(
           className={cn(
             "flex flex-col gap-2 rounded-2xl px-4 py-3",
             "bg-muted/80 text-foreground text-sm",
-            "max-w-[85%] w-fit overflow-hidden",
+            "max-w-[85%] w-fit overflow-hidden wrap-anywhere",
             origin === "user" ? "items-start border border-primary/25" : "items-start"
           )}
           data-origin={origin}

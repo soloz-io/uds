@@ -1,5 +1,5 @@
 import * as React from "react"
-import { DatasetDetail, ExperimentCompare, ExperimentDetail } from "@/components/blocks/EvalDatasetViews"
+import { DatasetDetail, ExperimentCompare, ExperimentDetail, baselineForExperiment } from "@/components/blocks/EvalDatasetViews"
 import { AppBreadcrumb } from "@/components/composites/AppBreadcrumb"
 import { EnhancedDataTable } from "@/components/composites/DataTable"
 import { DYNAMIC_TABLE_SCHEMA_VERSION, dynamicTableSchema } from "ui-schema-contracts"
@@ -26,7 +26,7 @@ const DATASETS_TABLE = dynamicTableSchema.parse({
  * example, and two runs compared side by side with Approve result.
  */
 export const DatasetsFeature = React.memo<DatasetsFeatureProps>(
-  ({ datasets, dataset, loading = false, error, onOpenDataset, onBack, onRunBaseline, onRunImproved, onApprove, className }) => {
+  ({ datasets, dataset, loading = false, error, onOpenDataset, onBack, onRunBaseline, onRunImproved, onApprove, onOpenSession, openRunId, className }) => {
     const [experimentId, setExperimentId] = React.useState<string | null>(null)
     const [comparing, setComparing] = React.useState<{ a: string; b: string } | null>(null)
     const datasetId = dataset?.id ?? null
@@ -34,6 +34,10 @@ export const DatasetsFeature = React.memo<DatasetsFeatureProps>(
       setExperimentId(null)
       setComparing(null)
     }, [datasetId])
+    // After the reset above: a link naming a run opens it.
+    React.useEffect(() => {
+      if (openRunId) setExperimentId(openRunId)
+    }, [openRunId, datasetId])
 
     if (dataset) {
       const experiment = dataset.experiments.find((e) => e.id === experimentId) ?? null
@@ -57,6 +61,8 @@ export const DatasetsFeature = React.memo<DatasetsFeatureProps>(
         body = (
           <ExperimentDetail
             experiment={experiment}
+            baseline={baselineForExperiment(dataset.experiments, experiment)}
+            onOpenSession={onOpenSession}
             compareOptions={dataset.experiments.filter((e) => e.id !== experiment.id && e.status === "completed").map((e) => ({ id: e.id, name: e.name }))}
             onCompare={(other) => {
               const o = dataset.experiments.find((e) => e.id === other)
@@ -102,7 +108,7 @@ export const DatasetsFeature = React.memo<DatasetsFeatureProps>(
       <div className={cn("h-full w-full overflow-auto bg-background p-4", className)}>
         <div className="mb-4 grid gap-1">
           <h1 className="text-lg font-semibold">Datasets</h1>
-          <p className="text-sm text-muted-foreground">One dataset per behavior: examples with an input and a reference output, run on the production instructions and on the improver&apos;s build.</p>
+          <p className="text-sm text-muted-foreground">One dataset per behavior: examples with a prompt and an expected output, run on the production instructions and on the improver&apos;s build.</p>
         </div>
         {error ? (
           <p className="text-sm text-destructive">{error}</p>

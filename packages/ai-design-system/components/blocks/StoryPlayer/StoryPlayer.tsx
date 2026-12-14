@@ -101,6 +101,7 @@ export const StoryPlayer = React.forwardRef<HTMLDivElement, StoryPlayerProps>(
       onTaskRetry,
       onTaskStopAll,
       onTaskClick,
+      onTaskQueueClick,
       taskQueueProps,
       showPromptInput = true,
       promptDisabled = false,
@@ -1165,6 +1166,7 @@ export const StoryPlayer = React.forwardRef<HTMLDivElement, StoryPlayerProps>(
                 onTaskRetry={onTaskRetry}
                 onTaskStopAll={onTaskStopAll}
                 onTaskClick={onTaskClick}
+                onTaskQueueClick={onTaskQueueClick}
               />
             )}
           </div>

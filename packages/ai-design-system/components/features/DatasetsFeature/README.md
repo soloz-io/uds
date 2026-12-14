@@ -1,6 +1,6 @@
 # DatasetsFeature
 
-The pack's behavior datasets: the list, and one dataset with its examples (input, reference output), Run baseline (production instructions) and Run improved (the improver's build), each run per example with a column per evaluator, and baseline vs improved side by side with Approve result.
+The pack's behavior datasets: the list, and one dataset with its examples (prompt, expected output), Run baseline (production instructions) and Run improved (the improver's build), each run per example with a column per evaluator, and baseline vs improved side by side with Approve result.
 
 ## Props
 

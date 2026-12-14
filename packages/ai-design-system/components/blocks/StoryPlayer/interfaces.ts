@@ -106,6 +106,7 @@ export interface StoryPlayerProps extends Omit<HTMLAttributes<HTMLDivElement>, "
   onTaskRetry?: (taskId: string) => void;
   onTaskStopAll?: () => void;
   onTaskClick?: (task: TaskItem) => void;
+  onTaskQueueClick?: () => void;
   taskQueueProps?: Partial<Omit<TaskQueueProps, "tasks" | "title" | "action">>;
   showPromptInput?: boolean;
   /** Keeps the prompt visible but refuses sends, e.g. while a change is being made. */

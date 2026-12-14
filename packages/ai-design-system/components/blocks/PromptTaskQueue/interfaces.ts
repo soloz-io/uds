@@ -43,6 +43,10 @@ export interface PromptTaskQueueProps extends Omit<PromptInputBlockProps, "class
    */
   onTaskClick?: (task: TaskItem) => void;
   /**
+   * Callback fired when the task queue itself is clicked (e.g. for in-app navigation).
+   */
+  onTaskQueueClick?: () => void;
+  /**
    * Additional props forwarded to the docked TaskQueue composite.
    */
   taskQueueProps?: Partial<TaskQueueProps>;

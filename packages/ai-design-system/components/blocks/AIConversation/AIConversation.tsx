@@ -449,7 +449,7 @@ export const AIConversation = React.memo<AIConversationProps>(
                         message.blocks.map((block, i) => {
                           if (block.type === 'text') {
                             return block.text && block.text.trim() ? (
-                              <div key={`text-${i}`} className="mb-4 text-muted-foreground whitespace-pre-wrap">
+                              <div key={`text-${i}`} className="mb-4 min-w-0 wrap-anywhere text-muted-foreground whitespace-pre-wrap">
                                 {block.text}
                               </div>
                             ) : null;

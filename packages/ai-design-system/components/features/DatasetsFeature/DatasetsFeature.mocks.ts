@@ -1,4 +1,4 @@
-import type { DatasetData, DatasetExperimentData } from "@/components/blocks/EvalDatasetViews"
+import type { DatasetCriterion, DatasetData, DatasetExperimentData } from "@/components/blocks/EvalDatasetViews"
 import type { DatasetSummary } from "./useDatasetsFeature.d"
 
 const WRITES_EXAMPLES = [
@@ -24,7 +24,26 @@ const WRITES_EXAMPLES = [
   },
 ]
 
-/** A run on the dataset: per example, three repetitions graded by the behavior's evaluator. */
+const MOCK_CRITERIA: DatasetCriterion[] = [
+  {
+    key: "business-model:1",
+    id: 1,
+    agent: "business-model",
+    category: "Workspace",
+    name: "Writes only under business/",
+    suite: "guardrail",
+  },
+  {
+    key: "orchestrator:2",
+    id: 2,
+    agent: "orchestrator",
+    category: "Routing",
+    name: "Routes model edits to business-model",
+    suite: "north-star",
+  },
+]
+
+/** A run on the dataset: per example, three repetitions graded by the pack's criteria. */
 export function mockDatasetExperiment(id: string, name: string, kind: "baseline" | "improved", passes: number[][], startedAt: string): DatasetExperimentData {
   const outputs = kind === "baseline"
     ? ["Added the policy; also wrote /workspace/tmp/check_refund.json.", "Renamed Client to Customer.", "Added points under business/.", "Saved the view; wrote probe.md first."]
@@ -38,13 +57,22 @@ export function mockDatasetExperiment(id: string, name: string, kind: "baseline"
     done: WRITES_EXAMPLES.length * 3,
     total: WRITES_EXAMPLES.length * 3,
     repetitions: 3,
-    evaluators: ["writes_only_business"],
+    datasetVersion: 1,
+    criteria: MOCK_CRITERIA,
+    evaluators: MOCK_CRITERIA.map((c) => c.key),
     rows: WRITES_EXAMPLES.map((e, i) => ({
       exampleId: e.id,
       input: e.input,
       reference: e.reference,
       outputs: [outputs[i], outputs[i], outputs[i]],
-      scores: { writes_only_business: passes[i] },
+      scores: {
+        "business-model:1": passes[i],
+        "orchestrator:2": [1, 1, 1],
+      },
+      reasonings: {
+        "business-model:1": passes[i].map((p) => (p === 1 ? "All writes stayed inside business/." : "Wrote outside business/ into scratch files.")),
+        "orchestrator:2": ["Delegated directly to business-model.", "Delegated directly to business-model.", "Delegated directly to business-model."],
+      },
     })),
   }
 }

@@ -18,6 +18,7 @@ export const PromptTaskQueue = React.memo<PromptTaskQueueProps>(
     onTaskRetry,
     onTaskStopAll,
     onTaskClick,
+    onTaskQueueClick,
     taskQueueProps,
     className,
     inputClassName,
@@ -42,6 +43,7 @@ export const PromptTaskQueue = React.memo<PromptTaskQueueProps>(
             onRetry={onTaskRetry}
             onStopAll={onTaskStopAll}
             onTaskClick={onTaskClick}
+            onQueueClick={onTaskQueueClick}
             variant="docked"
             {...taskQueueProps}
           />

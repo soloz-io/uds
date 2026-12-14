@@ -474,6 +474,61 @@ export const LongMessageContentHandled: Story = {
   },
 }
 
+/**
+ * Test: Long unbroken content in AI message wraps onto the next line
+ * Verifies that long unbroken tokens (such as URLs) wrap inside the bubble without horizontal overflow
+ */
+export const LongUnbrokenAiMessageWrapsCleanly: Story = {
+  args: {
+    className: 'w-[360px] h-[500px]',
+    messages: [
+      {
+        id: 'ai-long-url',
+        type: 'ai',
+        role: 'orchestrator',
+        content: 'Pages: dataset — http://127.0.0.1:54127/apps/01M9JN7BSDYD8KHRH7ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789',
+      },
+    ],
+    onSubmit: fn(),
+  },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    const link = await canvas.findByRole('link', { name: /01M9JN7BSDYD8KHRH7/i })
+    const bubble = link.closest('.wrap-anywhere') as HTMLElement | null
+    expect(bubble).not.toBeNull()
+    expect(getComputedStyle(link).overflowWrap).toBe('anywhere')
+    expect(bubble!.scrollWidth).toBeLessThanOrEqual(bubble!.clientWidth)
+  },
+}
+
+/** Clicking the task queue header or task item invokes its navigation callback without colliding with collapse/stop */
+export const TaskQueueClickTriggersCallbacks: Story = {
+  args: {
+    messages: inputStateMessages,
+    tasks: [
+      { id: 'eval-run-1', command: 'Grading the session', title: 'Grading the session', status: 'running' },
+    ],
+    onTaskQueueClick: fn(),
+    onTaskClick: fn(),
+    onTaskStop: fn(),
+    onSubmit: fn(),
+  },
+  play: async ({ canvasElement, args }) => {
+    const canvas = within(canvasElement)
+    await userEvent.click(await canvas.findByRole('button', { name: '1 task running' }))
+    expect(args.onTaskQueueClick).toHaveBeenCalledTimes(1)
+
+    await userEvent.click(canvas.getByRole('button', { name: /Grading the session/i }))
+    expect(args.onTaskClick).toHaveBeenCalledWith(
+      expect.objectContaining({ id: 'eval-run-1', title: 'Grading the session' })
+    )
+
+    await userEvent.click(canvas.getByRole('button', { name: 'Stop Grading the session' }))
+    expect(args.onTaskStop).toHaveBeenCalledWith('eval-run-1')
+    expect(args.onTaskClick).toHaveBeenCalledTimes(1)
+  },
+}
+
 /** With the file-change controls hidden, the changes show but cannot be approved or rejected from the review */
 export const FileChangeActionsHidden: Story = {
   args: {

@@ -85,8 +85,28 @@ export { AnnotationReviewNav, AnnotationReviewInputs, AnnotationReviewFeedback }
 export type { AnnotationReviewNavProps, AnnotationReviewInputsProps, AnnotationReviewFeedbackProps, AnnotationReviewItem, AnnotationReviewRubric, AnnotationRubricItem, AnnotationReviewDataset, AnnotationReviewDatasetChoice } from './AnnotationReview'
 
 // EvalDatasetViews Block
-export { DatasetDetail, ExperimentDetail, ExperimentCompare, evaluatorAverage } from './EvalDatasetViews'
-export type { DatasetDetailProps, ExperimentDetailProps, ExperimentCompareProps, DatasetData, DatasetExample, DatasetExperimentData, ExperimentResultRow } from './EvalDatasetViews'
+export {
+  DatasetDetail,
+  ExperimentDetail,
+  ExperimentCompare,
+  evaluatorAverage,
+  criteriaOf,
+  criterionStats,
+  experimentPassRate,
+  baselineForExperiment,
+  criteriaBelowBaseline,
+} from './EvalDatasetViews'
+export type {
+  DatasetDetailProps,
+  ExperimentDetailProps,
+  ExperimentCompareProps,
+  DatasetData,
+  DatasetExample,
+  DatasetCriterion,
+  DatasetExperimentData,
+  ExperimentResultRow,
+  PassStats,
+} from './EvalDatasetViews'
 
 // AnnotationQueueForm Block
 export { AnnotationQueueForm } from './AnnotationQueueForm'

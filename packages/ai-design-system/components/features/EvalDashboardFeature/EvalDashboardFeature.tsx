@@ -171,6 +171,8 @@ export interface EvalDashboardFeatureProps {
   onOpenAgent?: () => void
   /** What the person is looking at, for the eval agent: the open view and the selected recommendation. */
   onContextChange?: (context: EvalDashboardViewContext) => void
+  /** An experiment to open (its id, as a link to it names it): the Experiments view, its pack and its details. */
+  openExperimentId?: string | null
 }
 
 export interface EvalDashboardViewContext {
@@ -181,7 +183,7 @@ export interface EvalDashboardViewContext {
 }
 
 export const EvalDashboardFeature = React.memo<EvalDashboardFeatureProps>(
-  ({ inbox, data, actionHandlers, className, workflowContent, onOpenAgent, onContextChange }) => {
+  ({ inbox, data, actionHandlers, className, workflowContent, onOpenAgent, onContextChange, openExperimentId }) => {
     const [showInbox, setShowInbox] = React.useState(true)
     // Asking opens the chat the question goes to.
     const askHandlers = React.useMemo(
@@ -304,6 +306,17 @@ export const EvalDashboardFeature = React.memo<EvalDashboardFeatureProps>(
     const targets = React.useMemo(() => improvement?.targets ?? [], [improvement?.targets])
     // The experiment whose details show under the chart: clicking its point toggles it.
     const [selectedExperimentId, setSelectedExperimentId] = React.useState<string | null>(null)
+    // A link to an experiment opens it once its evaluation's improvement holds it (a just-started one arrives with the next read).
+    const openedExperimentRef = React.useRef<string | null>(null)
+    React.useEffect(() => {
+      if (!openExperimentId || openedExperimentRef.current === openExperimentId) return
+      const target = targets.find((t) => t.experiments.some((x) => x.id === openExperimentId))
+      if (!target) return
+      setActiveTab("improvement")
+      setSelectedTargetId(target.id)
+      setSelectedExperimentId(`${target.id}:${openExperimentId}`)
+      openedExperimentRef.current = openExperimentId
+    }, [openExperimentId, targets, setActiveTab])
     const selectedExperiment = React.useMemo(() => {
       for (const t of targets) {
         const e = t.experiments.find((x) => `${t.id}:${x.id}` === selectedExperimentId)
@@ -515,7 +528,7 @@ export const EvalDashboardFeature = React.memo<EvalDashboardFeatureProps>(
           items.push({
             id: `offline-label-${q.id}`,
             group: q.name,
-            message: `${q.pending} item${q.pending > 1 ? "s" : ""} to label: give each a pass or fail and its reference output, then add it to a dataset.`,
+            message: `${q.pending} item${q.pending > 1 ? "s" : ""} to label: give each a pass or fail and its expected output, then add it to a dataset.`,
             actions: [{ label: "Open queue", onClick: () => actionHandlers?.onOpenQueue?.(q.id) }],
           })
         return { items, progress, complete: null }
@@ -527,7 +540,7 @@ export const EvalDashboardFeature = React.memo<EvalDashboardFeatureProps>(
           items.push({
             id: `offline-dataset-${q.id}`,
             group: q.name,
-            message: `${q.notInDataset || "The"} labeled item${q.notInDataset === 1 ? " isn't" : "s aren't"} in a dataset yet: add them with their reference output.`,
+            message: `${q.notInDataset || "The"} labeled item${q.notInDataset === 1 ? " isn't" : "s aren't"} in a dataset yet: add them with their expected output.`,
             actions: [{ label: "Open queue", onClick: () => actionHandlers?.onOpenQueue?.(q.id) }],
           })
         return { items, progress, complete: null }
@@ -869,6 +882,10 @@ export const EvalDashboardFeature = React.memo<EvalDashboardFeatureProps>(
                             selectedItemId={inbox.selectedItemId}
                             onSelectItem={inbox.onSelectItem}
                             searchPlaceholder="Search sessions..."
+                            searchQuery={inbox.searchQuery}
+                            onSearchQueryChange={inbox.onSearchQueryChange}
+                            onEndReached={inbox.onLoadMore}
+                            isLoadingMore={inbox.isLoadingMore}
                             isLoading={inbox.isLoading}
                             emptyMessage={inbox.error || "No sessions found"}
                             className="h-full bg-muted/5 border-r"

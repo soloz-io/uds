@@ -1,6 +1,7 @@
 import * as React from "react";
 import { Button } from "@/components/primitives/Button";
 import { Icon } from "@/components/primitives/Icon";
+import { cn } from "@/lib/utils";
 import { 
   DropdownMenu, 
   DropdownMenuTrigger, 
@@ -54,6 +55,14 @@ export interface SessionHeaderProps extends React.HTMLAttributes<HTMLDivElement>
    */
   showShare?: boolean;
   /**
+   * Handler to open the session's goal; the goal button shows only when it is given
+   */
+  onGoal?: () => void;
+  /**
+   * Whether a goal is set: the goal button is emphasized when it is
+   */
+  hasGoal?: boolean;
+  /**
    * Handler to switch to editor/overview in mobile view
    */
   onOverview?: () => void;
@@ -71,7 +80,7 @@ export interface SessionHeaderProps extends React.HTMLAttributes<HTMLDivElement>
  * and a dropdown history of past sessions.
  */
 export const SessionHeader = React.forwardRef<HTMLDivElement, SessionHeaderProps>(
-  ({ title, titleFormat = 'title', timeZone, sessions, activeSessionId, onNewSession, onCloseSession, onSelectSession, onDownloadSession, onShare, showActions = true, showNewSession = true, showDownloadSession = true, showShare = true, onOverview, showOverview = true, className, ...props }, ref) => {
+  ({ title, titleFormat = 'title', timeZone, sessions, activeSessionId, onNewSession, onCloseSession, onSelectSession, onDownloadSession, onShare, onGoal, hasGoal = false, showActions = true, showNewSession = true, showDownloadSession = true, showShare = true, onOverview, showOverview = true, className, ...props }, ref) => {
     const activeSession = sessions?.find(s => s.id === activeSessionId);
     const downloadRef = React.useRef<HTMLAnchorElement>(null);
 
@@ -130,6 +139,19 @@ export const SessionHeader = React.forwardRef<HTMLDivElement, SessionHeaderProps
           )}
           {showActions && (
             <div className="flex items-center space-x-1">
+              {onGoal && (
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  onClick={onGoal}
+                  className={cn("h-8 w-8", hasGoal ? "text-primary" : "text-muted-foreground")}
+                  title={hasGoal ? "Goal" : "No goal agreed yet"}
+                  aria-label="Goal"
+                  data-testid="session-goal-btn"
+                >
+                  <Icon name="target" className="h-4 w-4" />
+                </Button>
+              )}
               {Boolean(onOverview && showOverview !== false) && (
                 <Button
                   variant="ghost"

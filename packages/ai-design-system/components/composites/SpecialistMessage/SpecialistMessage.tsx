@@ -109,7 +109,7 @@ export const SpecialistMessage = React.memo<SpecialistMessageProps>(
         />
 
         <ToolContent>
-          <div className="p-4 pt-0 flex flex-col gap-4">
+          <div className="p-4 pt-0 flex flex-col gap-4 min-w-0 wrap-anywhere [&_pre]:[overflow-wrap:normal]">
             {message.input && (
               <ToolInput 
                 input={typeof message.input === 'string' ? { task: message.input } : message.input} 

@@ -158,6 +158,12 @@ export interface EvalDashboardFeatureInboxState {
   onSelectItem: (id: string | null) => void;
   isLoading?: boolean;
   error?: string;
+  /** The search box's text; the host searches the sessions (by id and title) on the server. */
+  searchQuery?: string;
+  onSearchQueryChange?: (value: string) => void;
+  /** Present while more sessions exist: called when the list's end scrolls into view. */
+  onLoadMore?: () => void;
+  isLoadingMore?: boolean;
 }
 
 export interface EvalRecommendation {

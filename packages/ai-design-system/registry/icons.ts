@@ -295,6 +295,15 @@ export const defaultIcons: Record<string, IconDefinition> = {
       { type: 'line', attrs: { x1: '7', y1: '16', x2: '12', y2: '16' } },
     ],
   },
+  'target': {
+    name: 'target',
+    viewBox: '0 0 24 24',
+    elements: [
+      { type: 'circle', attrs: { cx: '12', cy: '12', r: '10' } },
+      { type: 'circle', attrs: { cx: '12', cy: '12', r: '6' } },
+      { type: 'circle', attrs: { cx: '12', cy: '12', r: '2' } },
+    ],
+  },
   'message-square': {
     name: 'message-square',
     viewBox: '0 0 24 24',

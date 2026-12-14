@@ -20,7 +20,7 @@ export function useDatasetsFeatureMock(overrides?: Partial<UseDatasetsFeatureRet
     const startedAt = new Date().toISOString()
     const passes = dataset.examples.map((_, i) => (kind === "improved" ? [1, 1, i % 4 === 3 ? 0 : 1] : [i % 2, i % 2, 1]))
     const done = mockDatasetExperiment(id, `${kind}-${n}`, kind, passes, startedAt)
-    const running = { ...done, status: "running" as const, done: 0, rows: done.rows.map((r) => ({ ...r, outputs: [], scores: { writes_only_business: [null, null, null] } })) }
+    const running = { ...done, status: "running" as const, done: 0, rows: done.rows.map((r) => ({ ...r, outputs: [], scores: { "business-model:1": [null, null, null], "orchestrator:2": [null, null, null] } })) }
     setDatasets((ds) => ds.map((d) => (d.id === datasetId ? { ...d, experiments: [...d.experiments, running] } : d)))
     window.setTimeout(() => setDatasets((ds) => ds.map((d) => (d.id === datasetId ? { ...d, experiments: d.experiments.map((e) => (e.id === id ? done : e)) } : d))), RUN_MS)
   }

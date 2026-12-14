@@ -25,7 +25,7 @@ const QUEUES_TABLE = dynamicTableSchema.parse({
 
 /**
  * The app's annotation queues (LangSmith): the list, and one queue's items to
- * label by its rubric, each saved to a dataset with its reference output.
+ * label by its rubric, each saved to a dataset with its expected output.
  */
 export const AnnotationQueuesFeature = React.memo<AnnotationQueuesFeatureProps>(
   ({
@@ -125,7 +125,7 @@ export const AnnotationQueuesFeature = React.memo<AnnotationQueuesFeatureProps>(
               sections={[
                 {
                   id: "inputs",
-                  label: "Inputs",
+                  label: "Prompt",
                   defaultSize: 60,
                   minSize: 35,
                   variant: "ghost",

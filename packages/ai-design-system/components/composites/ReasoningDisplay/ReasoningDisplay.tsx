@@ -35,11 +35,11 @@ export const ReasoningDisplay = ({
         className="mt-4 flex flex-col gap-2 data-[state=closed]:fade-out-0 data-[state=closed]:slide-out-to-top-2 data-[state=open]:slide-in-from-top-2 text-muted-foreground outline-none data-[state=closed]:animate-out data-[state=open]:animate-in"
       >
         {content && content.trim() && (
-          <div className="mb-4">
+          <div className="mb-4 min-w-0 wrap-anywhere [&_pre]:[overflow-wrap:normal]">
             <Response className="grid gap-2">{content}</Response>
           </div>
         )}
-        <div className="flex flex-col gap-2">
+        <div className="flex flex-col gap-2 min-w-0">
           {items.map((item) => (
             <ToolCallDisplay key={item.id} toolCall={item} onToolAction={onToolAction} />
           ))}

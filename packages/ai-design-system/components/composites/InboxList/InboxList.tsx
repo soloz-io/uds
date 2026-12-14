@@ -18,6 +18,29 @@ export interface InboxListProps {
   isLoading?: boolean
   emptyMessage?: string
   className?: string
+  /** Called when the end of the list scrolls into view: the next page is loaded. */
+  onEndReached?: () => void
+  /** A next page is being loaded: shown under the last item. */
+  isLoadingMore?: boolean
+}
+
+/** Calls `onEndReached` each time it scrolls into view inside the list. */
+function EndSentinel({ onEndReached }: { onEndReached: () => void }) {
+  const ref = React.useRef<HTMLDivElement>(null)
+  const latest = React.useRef(onEndReached)
+  React.useEffect(() => {
+    latest.current = onEndReached
+  }, [onEndReached])
+  React.useEffect(() => {
+    const el = ref.current
+    if (!el) return
+    const observer = new IntersectionObserver((entries) => {
+      if (entries.some((e) => e.isIntersecting)) latest.current()
+    })
+    observer.observe(el)
+    return () => observer.disconnect()
+  }, [])
+  return <div ref={ref} aria-hidden className="h-px" />
 }
 
 function LoadingRows() {
@@ -42,6 +65,8 @@ export const InboxList = React.memo<InboxListProps>(
     isLoading = false,
     emptyMessage = "No items found.",
     className,
+    onEndReached,
+    isLoadingMore = false,
   }) => {
     if (isLoading) {
       return (
@@ -90,6 +115,11 @@ export const InboxList = React.memo<InboxListProps>(
               </button>
             )
           })}
+          {isLoadingMore ? (
+            <div className="p-2 text-center text-muted-foreground text-xs">Loading more…</div>
+          ) : onEndReached ? (
+            <EndSentinel onEndReached={onEndReached} />
+          ) : null}
         </div>
       </div>
     )

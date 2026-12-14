@@ -1,6 +1,6 @@
 # AnnotationQueuesFeature
 
-The app's annotation queues: the list (name, pack, open items, completed), and one queue's items to label by its rubric (pass/fail, a private note), each saved to a dataset with its reference output, then marked completed.
+The app's annotation queues: the list (name, pack, open items, completed), and one queue's items to label by its rubric (pass/fail, a private note), each saved to a dataset with its expected output, then marked completed.
 
 ## Props
 

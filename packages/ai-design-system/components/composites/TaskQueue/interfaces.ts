@@ -96,6 +96,12 @@ export interface TaskQueueProps {
    */
   onTaskClick?: (task: TaskItem) => void;
   /**
+   * Callback fired when the task queue itself is clicked (e.g. for in-app navigation to a runs/evals page).
+   * Clicking the header title invokes this callback while the chevron continues to toggle collapse/expand;
+   * clicking a task row also invokes this callback when `onTaskClick` is not provided.
+   */
+  onQueueClick?: () => void;
+  /**
    * Display mode:
    * - 'standalone': self-contained card with full rounded corners
    * - 'docked': attaches flush directly above PromptInput (matches 2.1-jobs.png)

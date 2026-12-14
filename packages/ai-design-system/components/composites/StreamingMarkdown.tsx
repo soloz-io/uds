@@ -102,7 +102,7 @@ export const StreamingMarkdown = memo(
     const hasHeader = title || description || type || status;
 
     return (
-      <div className="flex w-full flex-col">
+      <div className="flex w-full min-w-0 flex-col wrap-anywhere [&_pre]:[overflow-wrap:normal]">
         {hasHeader && (
           // On a phone-width window, as it always was. On a wider window it is
           // laid out by its own width: in a narrow space (a side sheet, a split

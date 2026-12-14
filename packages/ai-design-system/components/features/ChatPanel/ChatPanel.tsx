@@ -20,6 +20,7 @@ import type { FormEvent } from "react";
 import type { UserMessageAttachment, UserMessageSelection } from "@/components/composites/UserMessage";
 import type { OrchestratorQuestionData } from "@/components/composites/OrchestratorMessage";
 import { SessionHeader } from "@/components/composites/SessionHeader";
+import { SideSheet } from "@/components/composites/SideSheet";
 import type { ChatSessionInfo } from "@/components/composites/SessionHeader";
 import { exportMessagesToMarkdownFile, type ExportableMessage } from "@/utils/markdown-formatter";
 import type { FileDownloadResult } from "@/components/composites/FileTreeExplorer";
@@ -59,6 +60,12 @@ export interface RefinementMessage {
 /**
  * ChatPanel component props
  */
+/** A session's goal, as the chat panel's goal sheet shows it: a title and labelled details. */
+export interface ChatPanelGoal {
+  title: string;
+  details: Array<{ label: string; value: string }>;
+}
+
 export interface ChatPanelProps {
   /**
    * Conversation messages to display
@@ -218,6 +225,10 @@ export interface ChatPanelProps {
    */
   onTaskClick?: (task: TaskItem) => void;
   /**
+   * Handler when the task queue itself is clicked (e.g. for in-app navigation to another page)
+   */
+  onTaskQueueClick?: () => void;
+  /**
    * Whether to enable the attachment button in prompt
    * @default true
    */
@@ -290,6 +301,11 @@ export interface ChatPanelProps {
    * @default true
    */
   showOverview?: boolean;
+  /**
+   * The session's goal, shown from the header's goal button in a sheet inside the panel.
+   * Omitted: no goal button. `null`: the button shows, and the sheet says no goal is set yet.
+   */
+  goal?: ChatPanelGoal | null;
   /**
    * Presentation variant for ChatPanel:
    * - "default": standard full flex-1 panel (default)
@@ -369,6 +385,7 @@ export const ChatPanel = React.memo<ChatPanelProps>(
     onTaskRetry,
     onTaskStopAll,
     onTaskClick,
+    onTaskQueueClick,
     enableAttachments = true,
     attachmentActions,
     enableSpeech = true,
@@ -383,6 +400,7 @@ export const ChatPanel = React.memo<ChatPanelProps>(
     showShare = true,
     storeCapture,
     onOverview,
+    goal,
     showOverview = true,
     variant = "default",
     onClose,
@@ -403,6 +421,8 @@ export const ChatPanel = React.memo<ChatPanelProps>(
     >({});
 
     // HITL approval card state
+    // The goal sheet, opened from the header's goal button, inside the panel.
+    const [goalOpen, setGoalOpen] = React.useState(false);
     const [approvalCardState, setApprovalCardState] = React.useState<ToolUIState>("approval-requested");
     const [approvalCardApproval, setApprovalCardApproval] = React.useState<ToolApproval>({});
 
@@ -566,6 +586,8 @@ export const ChatPanel = React.memo<ChatPanelProps>(
             showShare={showShare}
             onOverview={onOverview}
             showOverview={showOverview}
+            onGoal={goal !== undefined ? () => setGoalOpen((open) => !open) : undefined}
+            hasGoal={Boolean(goal)}
             sessions={sessions}
             activeSessionId={activeSessionId}
             onNewSession={onNewSession}
@@ -576,6 +598,30 @@ export const ChatPanel = React.memo<ChatPanelProps>(
         )}
 
         {topSlot}
+
+        {goal !== undefined && (
+          <SideSheet
+            inline
+            side="bottom"
+            open={goalOpen}
+            onOpenChange={setGoalOpen}
+            icon="target"
+            title={goal ? goal.title : "No goal yet"}
+            description={goal ? undefined : "No goal has been agreed for this session yet."}
+            showCloseButton
+          >
+            {goal && (
+              <dl className="grid gap-3 text-sm" data-testid="chat-goal-details">
+                {goal.details.map((d) => (
+                  <div key={d.label} className="grid gap-0.5">
+                    <dt className="text-xs font-medium text-muted-foreground">{d.label}</dt>
+                    <dd className="whitespace-pre-wrap">{d.value}</dd>
+                  </div>
+                ))}
+              </dl>
+            )}
+          </SideSheet>
+        )}
 
         <AIConversation
           key={activeSessionId}
@@ -617,6 +663,7 @@ export const ChatPanel = React.memo<ChatPanelProps>(
               onTaskRetry={onTaskRetry}
               onTaskStopAll={onTaskStopAll}
               onTaskClick={onTaskClick}
+              onTaskQueueClick={onTaskQueueClick}
             />
           ) : null}
         </div>

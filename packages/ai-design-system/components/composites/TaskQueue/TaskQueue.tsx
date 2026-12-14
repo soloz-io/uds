@@ -14,6 +14,7 @@ import {
   QueueItemAction,
 } from "@/components/ai-elements/queue";
 import { Button } from "@/components/primitives/Button";
+import { CollapsibleTrigger } from "@/components/primitives/Collapsible";
 import { Icon } from "@/components/primitives/Icon";
 import { cn } from "@/lib/utils";
 import type { TaskQueueProps, TaskStatus } from "./interfaces";
@@ -90,6 +91,7 @@ export const TaskQueue = React.memo<TaskQueueProps>(
     onRetry,
     onStopAll,
     onTaskClick,
+    onQueueClick,
     variant = "standalone",
     className,
     showEmpty = false,
@@ -150,17 +152,49 @@ export const TaskQueue = React.memo<TaskQueueProps>(
           className="w-full"
         >
           <div className="flex items-center justify-between w-full">
-            <QueueSectionTrigger
-              className={cn(
-                "flex-1 min-w-0 px-3 py-2 bg-transparent hover:bg-muted/40 text-foreground transition-colors",
-                isDocked ? "rounded-t-xl" : "rounded-lg"
-              )}
-            >
-              <QueueSectionLabel
-                label={displayTitle}
-                className="w-full justify-between flex-row-reverse font-sans text-sm font-medium text-muted-foreground group-hover:text-foreground transition-colors"
-              />
-            </QueueSectionTrigger>
+            {onQueueClick ? (
+              <div className={cn("flex flex-1 min-w-0 items-center", isDocked ? "rounded-t-xl" : "rounded-lg")}>
+                <button
+                  type="button"
+                  onClick={onQueueClick}
+                  className={cn(
+                    "flex-1 min-w-0 px-3 py-2 text-left bg-transparent hover:bg-muted/40 font-sans text-sm font-medium text-muted-foreground hover:text-foreground transition-colors cursor-pointer truncate focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                    isDocked ? "rounded-tl-xl" : "rounded-l-lg"
+                  )}
+                >
+                  {displayTitle}
+                </button>
+                <CollapsibleTrigger asChild>
+                  <button
+                    type="button"
+                    aria-label="Toggle task queue"
+                    className={cn(
+                      "group flex items-center justify-center px-2 py-2 bg-transparent hover:bg-muted/40 text-muted-foreground hover:text-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                      isDocked ? "rounded-tr-xl" : "rounded-r-lg"
+                    )}
+                  >
+                    <Icon
+                      name="chevron-down"
+                      size="sm"
+                      className="group-data-[state=closed]:-rotate-90 transition-transform"
+                      aria-hidden="true"
+                    />
+                  </button>
+                </CollapsibleTrigger>
+              </div>
+            ) : (
+              <QueueSectionTrigger
+                className={cn(
+                  "flex-1 min-w-0 px-3 py-2 bg-transparent hover:bg-muted/40 text-foreground transition-colors",
+                  isDocked ? "rounded-t-xl" : "rounded-lg"
+                )}
+              >
+                <QueueSectionLabel
+                  label={displayTitle}
+                  className="w-full justify-between flex-row-reverse font-sans text-sm font-medium text-muted-foreground group-hover:text-foreground transition-colors"
+                />
+              </QueueSectionTrigger>
+            )}
 
             {(action || (runningTasks.length > 1 && onStopAll && showStop)) && (
               <div className="flex items-center gap-2 flex-shrink-0 mr-2 z-10">
@@ -195,7 +229,8 @@ export const TaskQueue = React.memo<TaskQueueProps>(
                 </div>
               ) : (
                 tasks.map((task) => {
-                  const isClickable = Boolean(onTaskClick);
+                  const handleRowClick = onTaskClick ? () => onTaskClick(task) : onQueueClick;
+                  const isClickable = Boolean(handleRowClick);
 
                   return (
                     <QueueItem
@@ -203,9 +238,19 @@ export const TaskQueue = React.memo<TaskQueueProps>(
                       className={cn(
                         "flex flex-row items-center justify-between gap-3 px-3 py-1.5 rounded-lg text-sm transition-colors",
                         "hover:bg-muted/40 group/item",
-                        isClickable && "cursor-pointer"
+                        isClickable && "cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                       )}
-                      onClick={isClickable ? () => onTaskClick?.(task) : undefined}
+                      onClick={isClickable ? () => handleRowClick?.() : undefined}
+                      onKeyDown={
+                        isClickable
+                          ? (e) => {
+                              if (e.key === "Enter" || e.key === " ") {
+                                e.preventDefault();
+                                handleRowClick?.();
+                              }
+                            }
+                          : undefined
+                      }
                       role={isClickable ? "button" : undefined}
                       tabIndex={isClickable ? 0 : undefined}
                     >
@@ -213,7 +258,7 @@ export const TaskQueue = React.memo<TaskQueueProps>(
                         {getStatusIcon(task.status)}
 
                         <QueueItemContent
-                          className="font-mono text-sm text-foreground select-all"
+                          className={cn("font-mono text-sm text-foreground", !isClickable && "select-all")}
                           title={task.runId ? `Run ID: ${task.runId}` : undefined}
                         >
                           {task.title || task.command}

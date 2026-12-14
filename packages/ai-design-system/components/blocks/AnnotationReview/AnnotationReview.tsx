@@ -174,7 +174,7 @@ function FeedbackField({
  *
  * - **AnnotationReviewNav**: "Item N of M" with previous and next, for a section's header
  * - **AnnotationReviewInputs**: the turn as the chat shows it: the user's message, its tool calls, the reply
- * - **AnnotationReviewFeedback**: the rubric and a field per key, the private note, the reference output,
+ * - **AnnotationReviewFeedback**: the rubric and a field per key, the private note, the expected output,
  *   "Add to dataset" and "Next (mark as completed)"
  */
 export function AnnotationReviewNav({ position, total, completed, datasetName, onPrevious, onNext, className }: AnnotationReviewNavProps) {
@@ -279,7 +279,7 @@ export function AnnotationReviewFeedback({
         </div>
 
         <div className="grid gap-1.5">
-          <Label htmlFor={`reference-${item.id}`}>Reference output</Label>
+          <Label htmlFor={`reference-${item.id}`}>Expected output</Label>
           <p className="text-xs text-muted-foreground">The reply as it should be. It is saved with the input.</p>
           <Textarea id={`reference-${item.id}`} rows={5} value={reference} onChange={(e) => setReference(e.target.value)} />
           <Label htmlFor={`target-${item.id}`} className="mt-1">

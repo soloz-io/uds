@@ -7,7 +7,7 @@ import { AnnotationReviewFeedback, AnnotationReviewInputs, AnnotationReviewNav }
  *
  * One item of an annotation queue: the turn's input, its tool calls collapsed
  * by name, and its reply; beside them the rubric, a pass/fail feedback key, a
- * private note, and the reference output the person writes before adding the
+ * private note, and the expected output the person writes before adding the
  * item to a dataset.
  *
  * ## Accessibility

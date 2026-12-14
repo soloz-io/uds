@@ -122,9 +122,9 @@ export const SideSheet = React.memo<SideSheetProps>(
           aria-label={typeof title === "string" ? title : "Inspector"}
           data-testid="sidesheet-inline"
           className={cn(
-            "absolute top-3 bottom-3 z-30 flex flex-col overflow-hidden rounded-xl border border-border bg-card text-card-foreground shadow-2xl",
-            side === "left" ? "left-3" : "right-3",
-            inlineSizeClass,
+            "absolute z-30 flex flex-col overflow-hidden rounded-xl border border-border bg-card text-card-foreground shadow-2xl",
+            // Bottom: a sheet across the parent's width, rising from its bottom edge, at most most of its height.
+            side === "bottom" ? "left-3 right-3 bottom-3 max-h-[70%]" : cn("top-3 bottom-3", side === "left" ? "left-3" : "right-3", inlineSizeClass),
             className
           )}
         >

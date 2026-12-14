@@ -15,6 +15,9 @@ export interface InboxPanelProps {
   className?: string
   title?: string
   headerAction?: React.ReactNode
+  /** Called when the end of the list scrolls into view: the next page is loaded. */
+  onEndReached?: () => void
+  isLoadingMore?: boolean
 }
 
 export const InboxPanel = React.memo<InboxPanelProps>(
@@ -30,6 +33,8 @@ export const InboxPanel = React.memo<InboxPanelProps>(
     className,
     title,
     headerAction,
+    onEndReached,
+    isLoadingMore,
   }) => {
     return (
       <section className={`flex min-h-0 flex-1 flex-col overflow-hidden ${className ?? ""}`}>
@@ -55,6 +60,8 @@ export const InboxPanel = React.memo<InboxPanelProps>(
           emptyMessage={emptyMessage}
           isLoading={isLoading}
           items={items}
+          onEndReached={onEndReached}
+          isLoadingMore={isLoadingMore}
           onSelectItem={onSelectItem}
           selectedItemId={selectedItemId}
         />

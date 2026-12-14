@@ -11,7 +11,7 @@ export type { PageLayoutProps, PageLayoutAgentPanel } from "./PageLayout";
 
 // ChatPanel Feature
 export { ChatPanel, ChatPanel as RefinementPanel } from "./ChatPanel";
-export type { ChatPanelProps, ChatPanelProps as RefinementPanelProps, RefinementMessage } from "./ChatPanel";
+export type { ChatPanelGoal, ChatPanelProps, ChatPanelProps as RefinementPanelProps, RefinementMessage } from "./ChatPanel";
 
 // SpecNavigator Feature
 export { SpecNavigator } from "./SpecNavigator";
