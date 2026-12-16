@@ -1,0 +1,144 @@
+name: design-schema
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - packages/design-schema/**
+      - packages/ui-schema-contracts/**
+      - packages/ai-design-system/**
+      - .github/workflows/design-schema.yml
+      - pnpm-lock.yaml
+      - pnpm-workspace.yaml
+  pull_request:
+    branches: [main, develop]
+    paths:
+      - packages/design-schema/**
+      - packages/ui-schema-contracts/**
+      - packages/ai-design-system/**
+      - .github/workflows/design-schema.yml
+      - pnpm-lock.yaml
+      - pnpm-workspace.yaml
+  workflow_dispatch:
+
+jobs:
+  build:
+    name: Typecheck, lint and build design-schema
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 11.1.3
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.13.0'
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build workspace dependencies
+        run: |
+          pnpm --filter ui-schema-contracts build
+          pnpm --filter ai-design-system build:lib
+
+      - name: Typecheck
+        run: pnpm --filter design-schema typecheck
+
+      - name: Lint
+        run: pnpm --filter design-schema lint
+
+      - name: Build
+        run: pnpm --filter design-schema build
+
+      # `exports["./*"]` maps every sub-path directly into dist/. Without all
+      # three files (.js, .cjs, .d.ts), consumers fail at build or runtime.
+      - name: Verify the publishable entry points exist
+        working-directory: packages/design-schema
+        run: |
+          for entry in \
+            index \
+            schemas/core schemas/data schemas/form schemas/workflow schemas/ai schemas/analytics \
+            registries/react/core registries/react/data registries/react/workflow registries/react/ai registries/react/analytics \
+            presets/dashboard presets/form presets/workflow presets/full presets/analytics \
+            renderer prompts store \
+            adapters/jotai adapters/drizzle; do
+            test -f "dist/$entry.js"   || { echo "dist/$entry.js missing"; exit 1; }
+            test -f "dist/$entry.cjs"  || { echo "dist/$entry.cjs missing"; exit 1; }
+            test -f "dist/$entry.d.ts" || { echo "dist/$entry.d.ts missing"; exit 1; }
+          done
+          echo "OK: every entry point is present"
+
+      - name: Verify the tarball contents
+        working-directory: packages/design-schema
+        run: |
+          pnpm pack --pack-destination /tmp >/dev/null
+          TARBALL=$(ls /tmp/design-schema-*.tgz | head -1)
+          tar -tzf "$TARBALL" | sort > /tmp/contents.txt
+          cat /tmp/contents.txt
+          grep -q 'package/dist/index.js' /tmp/contents.txt || { echo "tarball has no dist/index.js"; exit 1; }
+          grep -q 'package/dist/presets/analytics.js' /tmp/contents.txt || { echo "tarball has no dist/presets/analytics.js"; exit 1; }
+          grep -q 'package/dist/presets/analytics.d.ts' /tmp/contents.txt || { echo "tarball has no dist/presets/analytics.d.ts"; exit 1; }
+          if grep -qE '^package/src/' /tmp/contents.txt; then
+            echo "tarball ships top-level src/ — check package.json files"
+            exit 1
+          fi
+          if tar -xzOf "$TARBALL" package/package.json | grep -q 'workspace:'; then
+            echo "the published package.json still names a workspace: dependency"
+            exit 1
+          fi
+          echo "OK: tarball ships dist only, with published dependency versions"
+
+  publish:
+    name: Publish design-schema to npm
+    needs: build
+    runs-on: ubuntu-latest
+    if: (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main'
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 11.1.3
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.13.0'
+          registry-url: 'https://registry.npmjs.org'
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build package
+        run: |
+          pnpm --filter ui-schema-contracts build
+          pnpm --filter ai-design-system build:lib
+          pnpm --filter design-schema build
+
+      # A version already on the registry is immutable. Bumping the version in
+      # package.json is what releases; merging to main is not.
+      - name: Check if version changed
+        id: version-check
+        working-directory: packages/design-schema
+        shell: bash
+        run: |
+          CURRENT_VERSION=$(node -p "require('./package.json').version")
+          PUBLISHED_VERSION=$(npm view "design-schema@${CURRENT_VERSION}" version 2>/dev/null || true)
+          echo "Current version: $CURRENT_VERSION"
+          echo "Published version: $PUBLISHED_VERSION"
+          if [ -z "$PUBLISHED_VERSION" ]; then
+            echo "should_publish=true" >> $GITHUB_OUTPUT
+            echo "New version detected, will publish"
+          else
+            echo "should_publish=false" >> $GITHUB_OUTPUT
+            echo "Version already published, skipping"
+          fi
+
+      - name: Publish to npm
+        if: steps.version-check.outputs.should_publish == 'true'
+        run: pnpm --filter design-schema publish --access public --no-git-checks --provenance

@@ -50,15 +50,6 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - package: design-schema
-            typecheck: pnpm --filter design-schema typecheck
-            lint: pnpm --filter design-schema lint
-            build: pnpm --filter design-schema build
-            validations: ""
-            generate_dts: ""
-            verify_dts_path: ""
-            install_playwright: "false"
-            test: ""
           - package: ai-design-system
             # ai-design-system had no tsc --noEmit in its original CI; skipped here
             # to avoid surfacing pre-existing type errors unrelated to our changes.
@@ -145,10 +136,6 @@ jobs:
             dir: packages/ui-schema-contracts
             npm_name: ui-schema-contracts
             build: pnpm --filter ui-schema-contracts build
-          - package: design-schema
-            dir: packages/design-schema
-            npm_name: design-schema
-            build: pnpm --filter design-schema build
           - package: ai-design-system
             dir: packages/ai-design-system
             npm_name: ai-design-system
