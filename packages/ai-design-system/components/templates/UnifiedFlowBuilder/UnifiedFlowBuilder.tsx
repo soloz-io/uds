@@ -333,11 +333,13 @@ export function UnifiedFlowBuilder({
     return 0;
   }, [trail]);
 
-  const [inspectorOpen, setInspectorOpen] = React.useState(true);
+  const currentPlaceKey = `${level.kind === "ontology" ? "ontology" : `${level.kind}:${level.id}`}|${current.nodeId ?? ""}|${current.rowId ?? ""}`;
+  const [dismissedPlace, setDismissedPlace] = React.useState<string | null>(null);
+  const inspectorOpen = Boolean(current.nodeId) && dismissedPlace !== currentPlaceKey;
 
   const select = React.useCallback(
     (nodeId: string, rowId?: string) => {
-      setInspectorOpen(true);
+      setDismissedPlace(null);
       const last = trail[trail.length - 1]!;
       // A row of the selected card goes after it: object type, then its action.
       const card = rowId ? itemOf(graph.nodes.find((n) => n.id === nodeId), rowId)?.card : undefined;
@@ -351,7 +353,7 @@ export function UnifiedFlowBuilder({
 
   const open = React.useCallback(
     (target: TwinPlace) => {
-      setInspectorOpen(true);
+      setDismissedPlace(null);
       // Following a reference on the ontology reveals the chain into its target, which becomes the focus.
       const card = target.level.kind === "ontology" ? cardKeyOf(target) : undefined;
       if (card) {
@@ -370,9 +372,9 @@ export function UnifiedFlowBuilder({
 
   const clear = React.useCallback(() => go(trail.slice(0, levelStart + 1)), [trail, levelStart, go]);
   const closeInspector = React.useCallback(() => {
-    setInspectorOpen(false);
+    setDismissedPlace(currentPlaceKey);
     clear();
-  }, [clear]);
+  }, [currentPlaceKey, clear]);
 
   const breadcrumbs = React.useMemo(
     () =>
@@ -394,21 +396,6 @@ export function UnifiedFlowBuilder({
   const levelKey = level.kind === "ontology" ? "ontology" : `${level.kind}:${level.id}`;
   const fitSignal = `${levelKey}${fitViewKey ? `-${fitViewKey}` : ""}`;
   const canClickInspectorItem = Boolean(Object.keys(inspection.targets ?? {}).length || onInspectItemSelect);
-  const mergedExtraActions = React.useMemo(() => {
-    if (hideInspector) return extraActions;
-    return [
-      ...(extraActions ?? []),
-      [
-        {
-          id: "inspector",
-          icon: "info" as const,
-          title: inspectorOpen ? "Hide inspector" : "Show inspector",
-          active: inspectorOpen,
-          onClick: () => setInspectorOpen((wasOpen) => !wasOpen),
-        },
-      ],
-    ];
-  }, [hideInspector, extraActions, inspectorOpen]);
 
   return (
     <NodeEditor
@@ -423,7 +410,7 @@ export function UnifiedFlowBuilder({
       emptyState={emptyState}
       nodeStatuses={nodeStatuses}
       nodeActions={level.kind !== "ontology" ? nodeActions : undefined}
-      extraActions={mergedExtraActions}
+      extraActions={extraActions}
       versions={versions}
       currentVersionId={currentVersionId}
       onVersionSelect={onVersionSelect}

@@ -188,6 +188,21 @@ export const BehaviorRevealOneStep: Story = {
   },
 };
 
+/** The inspector is closed until a node is selected, and there is no canvas info toggle button. */
+export const BehaviorInspectorOpensOnSelect: Story = {
+  name: "Behavior: Inspector Opens On Select",
+  args: { ...base, onPlaceChange: fn() },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await canvas.findByTestId("group-card-com.northbean.business");
+    await expect(canvas.queryByTitle("Show inspector")).toBeNull();
+    await expect(canvas.queryByTitle("Hide inspector")).toBeNull();
+    await expect(canvas.queryByText("Gaps")).toBeNull();
+    await userEvent.click(await canvas.findByTestId("group-card-com.northbean.business"));
+    await expect(await canvas.findByText("Gaps")).toBeInTheDocument();
+  },
+};
+
 /** Following a reference in the inspector reveals the chain to its target and focuses it. */
 export const BehaviorReferenceRevealsPath: Story = {
   name: "Behavior: Reference Reveals Path",
@@ -195,6 +210,7 @@ export const BehaviorReferenceRevealsPath: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await expect(canvas.queryByTestId("group-card-com.northbean.coffee")).toBeNull();
+    await userEvent.click(await canvas.findByTestId("group-card-com.northbean.business"));
     await userEvent.click(await canvas.findByText("Coffee"));
     for (const t of ["productLine", "coffee"]) await expect(await canvas.findByTestId(`group-card-com.northbean.${t}`)).toBeInTheDocument();
     await expect(within(await canvas.findByTestId("group-card-com.northbean.coffee")).queryAllByTestId(/^group-row-/).length).toBeGreaterThan(0);
