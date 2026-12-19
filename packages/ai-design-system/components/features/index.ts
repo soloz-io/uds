@@ -101,3 +101,15 @@ export type { DatasetsFeatureProps, DatasetSummary } from './DatasetsFeature'
 // AnalyticsDashboardFeature Feature
 export { AnalyticsDashboardFeature } from "./AnalyticsDashboardFeature";
 export type { AnalyticsDashboardFeatureProps, AnalyticsDashboardSummary, UseAnalyticsDashboardFeatureReturn } from "./AnalyticsDashboardFeature";
+
+// BackupRecoveryFeature Feature
+export { BackupRecoveryFeature, useBackupRecoveryFeatureMock } from "./BackupRecoveryFeature";
+export type {
+  BackupRecoveryFeatureProps,
+  BackupSchedule,
+  BackupRunOutcome,
+  BackupRunRecord,
+  BackupSnapshotItem,
+  BackupDriveConnectInput,
+  UseBackupRecoveryFeatureReturn,
+} from "./BackupRecoveryFeature";
