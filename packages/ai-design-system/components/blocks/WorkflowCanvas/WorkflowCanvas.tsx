@@ -7,9 +7,10 @@ import {
   type Edge as XYFlowEdge,
   type IsValidConnection,
   type Node,
-  useReactFlow,
 } from "@xyflow/react";
-import { useCallback, useEffect, useRef } from "react";
+import { useCallback, useRef } from "react";
+import { DEFAULT_FIT_VIEW_OPTIONS } from "@/lib/workflow/viewport-controller";
+import { useViewportController } from "./ViewportController";
 import { Canvas } from "@/components/ai-elements/canvas";
 import { Connection as ConnectionLine } from "@/components/ai-elements/connection";
 import { Controls } from "@/components/ai-elements/controls";
@@ -69,70 +70,15 @@ function WorkflowCanvasInner({
   topRight,
   topCenter,
   fitViewSignal,
+  anchorNodeId,
   className,
 }: WorkflowCanvasProps) {
-  const { fitView } = useReactFlow();
   const containerRef = useRef<HTMLDivElement>(null);
-  const wasZeroSizeRef = useRef<boolean>(true);
-
-  // Automatically fit view when the canvas container transitions from hidden (0x0)
-  // to visible (e.g. mobile Overview icon clicked or tab activated)
-  useEffect(() => {
-    const el = containerRef.current;
-    if (!el || typeof ResizeObserver === "undefined") return;
-
-    const observer = new ResizeObserver((entries) => {
-      for (const entry of entries) {
-        const { width, height } = entry.contentRect;
-        if (width > 0 && height > 0) {
-          if (wasZeroSizeRef.current) {
-            wasZeroSizeRef.current = false;
-            // Delay slightly so xyflow's internal node measurements can settle
-            const timer = setTimeout(() => {
-              fitView({ padding: 0.2, duration: 300 });
-            }, 60);
-            return () => clearTimeout(timer);
-          }
-        } else {
-          wasZeroSizeRef.current = true;
-        }
-      }
-    });
-
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, [fitView]);
-
-  // Opt-in re-fit, e.g. after the device-preview toolbar's Route select
-  // switches to "All" and the node count/extent changes underneath the
-  // user. Deliberately keyed on `fitViewSignal` alone, not `nodes`/`edges`
-  // — those are new array references on nearly every render (activeEdgeIds
-  // toggling an edge's type, status polling, ...), so fitting view on
-  // every such change would override the user's own pan/zoom constantly.
-  useEffect(() => {
-    if (fitViewSignal === undefined) return;
-    const timer1 = setTimeout(() => {
-      fitView({ padding: 0.2, duration: 300 });
-    }, 50);
-    const timer2 = setTimeout(() => {
-      fitView({ padding: 0.2, duration: 300 });
-    }, 200);
-    return () => {
-      clearTimeout(timer1);
-      clearTimeout(timer2);
-    };
-  }, [fitViewSignal, fitView]);
-
-  useEffect(() => {
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if ((event.metaKey || event.ctrlKey) && event.key === "/") {
-        event.preventDefault();
-        fitView({ padding: 0.2, duration: 300 });
-      }
-    };
-    window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [fitView]);
+  const { mode, handleMoveStart, handleUserZoom, handleFitView } = useViewportController({
+    containerRef,
+    resetKey: fitViewSignal,
+    anchorNodeId,
+  });
 
   const isValidConnection = useCallback(
     (connection: Connection | WorkflowEdge) => {
@@ -148,12 +94,15 @@ function WorkflowCanvasInner({
       ref={containerRef}
       className={className}
       data-testid="workflow-canvas"
+      data-viewport-mode={mode}
       style={{
         width: "100%",
         height: "100%",
       }}
     >
       <Canvas
+        showControls={false}
+        onMoveStart={handleMoveStart}
         panOnDrag={panOnDrag}
         selectionOnDrag={selectionOnDrag}
         className="bg-background [&_.react-flow\_\_handle]:opacity-0 [&_.react-flow\_\_handle]:pointer-events-none [&_.react-flow\_\_node:hover_.react-flow\_\_handle]:opacity-100 [&_.react-flow\_\_node:hover_.react-flow\_\_handle]:pointer-events-auto [&_.react-flow\_\_node.selected_.react-flow\_\_handle]:opacity-100 [&_.react-flow\_\_node.selected_.react-flow\_\_handle]:pointer-events-auto [&_.react-flow\_\_handle]:transition-opacity [&_.react-flow\_\_handle]:duration-150"
@@ -190,12 +139,13 @@ function WorkflowCanvasInner({
             {topRight && <div className="pointer-events-auto ml-auto">{topRight}</div>}
           </Panel>
         )}
-        <Panel
-          className="workflow-controls-panel border-none bg-transparent p-0"
-          position="bottom-left"
-        >
-          <Controls />
-        </Panel>
+        <Controls
+          className="workflow-controls-panel"
+          fitViewOptions={DEFAULT_FIT_VIEW_OPTIONS}
+          onZoomIn={handleUserZoom}
+          onZoomOut={handleUserZoom}
+          onFitView={handleFitView}
+        />
       </Canvas>
     </div>
   );

@@ -152,7 +152,84 @@ type GroupData = {
   onHideDownstream?: (id: string) => void;
 };
 
-type GroupCard = { id: string; sections?: Array<{ rows: Array<{ id: string }> }> };
+type GroupCard = {
+  id: string;
+  definition?: string;
+  owner?: string;
+  marks?: unknown[];
+  sections?: Array<{ rows: Array<{ id: string }> }>;
+};
+
+const GROUP_WIDTH = 288;
+const COMPACT_COLUMN_STEP = GROUP_WIDTH + 96;
+const COMPACT_ROW_GAP = 32;
+
+const estimateCardHeight = (card: GroupCard, { collapsed, expanded }: { collapsed: boolean; expanded: boolean }) => {
+  let height = 56 + (card.definition ? 20 : 0) + (card.owner ? 18 : 0) + (card.marks?.length ? 26 : 0);
+  if (!collapsed && expanded && card.sections?.length) {
+    height += card.sections.reduce((acc, s) => acc + 28 + s.rows.length * 24, 0) + 8;
+  }
+  return height;
+};
+
+/** Estimate the rendered height of a card group so compacted columns stack cleanly. */
+const estimateGroupHeight = (
+  cards: GroupCard[],
+  { collapsed, collapsedCardIds, focusedCardId }: { collapsed: boolean; collapsedCardIds: string[]; focusedCardId?: string },
+) => {
+  if (collapsed) return 48;
+  const cardsHeight = cards.reduce(
+    (acc, card, idx) =>
+      acc +
+      (idx > 0 ? 8 : 0) +
+      estimateCardHeight(card, {
+        collapsed: collapsedCardIds.includes(card.id),
+        expanded: focusedCardId === undefined || focusedCardId === card.id,
+      }),
+    0,
+  );
+  return 48 + cardsHeight;
+};
+
+/** Compact columns horizontally and stack revealed card groups from the column top so hidden groups leave no gaps. */
+export const compactGroupLayout = (
+  groupNodes: WorkflowNode[],
+  viewNodes: WorkflowNode[],
+  shown: Set<string>,
+) => {
+  if (!groupNodes.length) return;
+  const groupXs = [...new Set(groupNodes.map((n) => n.position.x))].sort((a, b) => a - b);
+  const columnStep = groupXs.length > 1 ? Math.min(...groupXs.slice(1).map((x, i) => x - groupXs[i]!)) : 0;
+  const compactStep = columnStep ? Math.min(columnStep, COMPACT_COLUMN_STEP) : 0;
+  const shownXs = [...new Set(viewNodes.filter((n) => n.type === "cardGroup").map((n) => n.position.x))].sort((a, b) => a - b);
+  const baseX = groupXs[0] ?? 0;
+  const baseY = Math.min(...groupNodes.map((n) => n.position.y));
+  const columns = new Map<number, WorkflowNode[]>();
+
+  for (const n of viewNodes) {
+    if (n.type !== "cardGroup") continue;
+    const x = compactStep ? baseX + shownXs.indexOf(n.position.x) * compactStep : n.position.x;
+    n.position = { ...n.position, x };
+    const col = columns.get(x) ?? [];
+    col.push(n);
+    columns.set(x, col);
+  }
+  if (!shown.size) return;
+  for (const col of columns.values()) {
+    col.sort((a, b) => a.position.y - b.position.y);
+    let y = baseY;
+    for (const n of col) {
+      const data = n.data as GroupData;
+      n.position = { ...n.position, y };
+      y +=
+        estimateGroupHeight(data.cards as GroupCard[], {
+          collapsed: Boolean(data.collapsed),
+          collapsedCardIds: data.collapsedCardIds ?? [],
+          focusedCardId: data.focusedCardId,
+        }) + COMPACT_ROW_GAP;
+    }
+  }
+};
 
 /** The item a group handle belongs to (`<id>:in` / `<id>:out`). */
 const itemOf = (handle: string | null | undefined) => (handle ? handle.replace(/:(in|out)$/, "") : undefined);
@@ -317,13 +394,7 @@ export function NodeEditor({
           return card ? [`${e.target}|${card}`] : [];
         });
     };
-    // Columns no shown group occupies are closed up, keeping the column order and spacing.
-    const groupXs = [...new Set(highlightedNodes.filter((n: WorkflowNode) => n.type === "cardGroup").map((n: WorkflowNode) => n.position.x))].sort((a, b) => a - b);
-    const columnStep = groupXs.length > 1 ? Math.min(...groupXs.slice(1).map((x, i) => x - groupXs[i]!)) : 0;
-    const shownXs = shown
-      ? [...new Set(highlightedNodes.filter((n: WorkflowNode) => n.type === "cardGroup" && ((n.data as GroupData).cards as GroupCard[]).some((c) => shown.has(`${n.id}|${c.id}`))).map((n: WorkflowNode) => n.position.x))].sort((a, b) => a - b)
-      : [];
-    const compactX = (x: number) => (shown && columnStep ? (groupXs[0] ?? 0) + shownXs.indexOf(x) * columnStep : x);
+    const groupNodes = highlightedNodes.filter((n: WorkflowNode) => n.type === "cardGroup");
 
     const viewNodes = highlightedNodes.flatMap((n: WorkflowNode) => {
       if (n.type !== "cardGroup") {
@@ -342,7 +413,7 @@ export function NodeEditor({
       return [
         {
           ...n,
-          position: { ...n.position, x: compactX(n.position.x) },
+          position: { ...n.position },
           data: {
             ...data,
             cards,
@@ -368,6 +439,7 @@ export function NodeEditor({
         } as WorkflowNode,
       ];
     });
+    if (shown) compactGroupLayout(groupNodes, viewNodes, shown);
     // Curved edges show the path themselves; other edges are animated along it.
     // An edge marked `onSelection` is drawn only while the selection touches it.
     const viewEdges = edges
@@ -411,6 +483,7 @@ export function NodeEditor({
         nodes={view.nodes}
         showMinimap={showMinimap}
         fitViewSignal={fitViewSignal}
+        anchorNodeId={selection?.nodeId ?? focus?.nodeId}
         topLeft={
           showTopLeftToolbar || hasBreadcrumbs ? (
             <div className="flex flex-col items-start gap-2">

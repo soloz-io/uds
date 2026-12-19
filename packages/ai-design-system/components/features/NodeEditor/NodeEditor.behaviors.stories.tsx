@@ -248,6 +248,28 @@ export const RevealedCardsAndReveal: Story = {
   },
 };
 
+/** Progressive disclosure closes empty columns and stacks revealed groups tightly */
+export const CompactsHiddenColumnsAndRows: Story = {
+  args: {
+    nodes: [
+      { ...mockGroupNodes[0]!, id: "col0-hidden", position: { x: 0, y: 0 }, data: { ...mockGroupNodes[0]!.data, cards: [{ id: "hidden-top", title: "Hidden top" }] } },
+      { ...mockGroupNodes[0]!, id: "col0-bottom", position: { x: 0, y: 560 } },
+      { ...mockGroupNodes[1]!, id: "col2-right", position: { x: 896, y: 0 } },
+    ],
+    edges: [],
+    hideDefaultActions: true,
+    revealed: ["col0-bottom|customer", "col2-right|item"],
+    focus: { nodeId: "col0-bottom", rowId: "customer" },
+  },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const leftGroup = (await canvas.findByTestId("group-card-customer")).closest("[data-id='col0-bottom']");
+    const rightGroup = (await canvas.findByTestId("group-card-item")).closest("[data-id='col2-right']");
+    await expect(leftGroup).toHaveStyle({ transform: "translate(0px, 0px)" });
+    await expect(rightGroup).toHaveStyle({ transform: "translate(384px, 0px)" });
+  },
+};
+
 /** A docked side panel beside the canvas, and the agent panel opened beside both */
 export const SidePanelAndAgentPanel: Story = {
   args: {
