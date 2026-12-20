@@ -107,7 +107,7 @@ export interface NodeEditorProps {
    * Progressive disclosure on group canvases: the cards shown, as
    * `<groupNodeId>|<cardId>`. Absent shows every card. When given, only the
    * selection's card shows its rows; the others show their title, and edges are
-   * drawn only between shown cards of expanded groups.
+   * drawn between shown cards (staying attached to the header when a group is collapsed).
    */
   revealed?: string[];
   /** The focused card (it shows its rows and ‹ ›); defaults to the selection's card */
@@ -358,15 +358,11 @@ export function NodeEditor({
     const focusNode = focus?.nodeId ?? (selectedCard ? nodeId : undefined);
     const focusCard = focus?.nodeId && focus.rowId ? cardOf.get(`${focus.nodeId}|${focus.rowId}`) : selectedCard;
     const shown = revealed ? new Set(revealed) : undefined;
-    const isCollapsed = (n: string) => {
-      const node = highlightedNodes.find((x: WorkflowNode) => x.id === n);
-      return node?.type === "cardGroup" && Boolean(collapsed[n] ?? (node.data as GroupData).collapsed);
-    };
-    // An edge end is visible when its node is not a group, or its card is shown in an expanded group.
+    // An edge end is visible when its node is not a group, or its card is shown (collapsed groups keep handles on their header).
     const visibleEnd = (n: string, handle: string | null | undefined) => {
       const card = cardOf.get(`${n}|${itemOf(handle) ?? ""}`);
       if (card === undefined) return true;
-      return !isCollapsed(n) && (!shown || shown.has(`${n}|${card}`));
+      return !shown || shown.has(`${n}|${card}`);
     };
     // The selection's edges: for a group item, every edge of its card.
     const touchesEnd = (n: string, handle: string | null | undefined) =>

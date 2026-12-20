@@ -270,6 +270,23 @@ export const CompactsHiddenColumnsAndRows: Story = {
   },
 };
 
+/** Edges stay attached to a collapsed group's header instead of disappearing */
+export const EdgesStayVisibleWhenGroupCollapsed: Story = {
+  args: {
+    nodes: [
+      mockGroupNodes[0]!,
+      { ...mockGroupNodes[1]!, data: { ...mockGroupNodes[1]!.data, collapsed: true } },
+    ],
+    edges: mockGroupEdges,
+    hideDefaultActions: true,
+    revealed: ["people|customer", "objects|order"],
+    focus: { nodeId: "people", rowId: "customer" },
+  },
+  play: async ({ canvasElement }) => {
+    await waitFor(() => expect(canvasElement.querySelector("[data-id='places']")).not.toBeNull());
+  },
+};
+
 /** A docked side panel beside the canvas, and the agent panel opened beside both */
 export const SidePanelAndAgentPanel: Story = {
   args: {
