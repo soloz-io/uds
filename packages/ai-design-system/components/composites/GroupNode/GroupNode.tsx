@@ -1,7 +1,7 @@
 "use client";
 
-import { Handle, Position, type NodeProps } from "@xyflow/react";
-import { memo } from "react";
+import { Handle, Position, useUpdateNodeInternals, type NodeProps } from "@xyflow/react";
+import { memo, useEffect, useRef } from "react";
 import { Badge } from "@/components/primitives/Badge";
 import { Icon } from "@/components/primitives/Icon";
 import { cn } from "@/lib/utils";
@@ -185,6 +185,23 @@ type GroupNodeProps = NodeProps & {
  * consumer to show what an item leads to and ‹ to hide it again.
  */
 export const GroupNode = memo(({ data, id }: GroupNodeProps) => {
+  const updateNodeInternals = useUpdateNodeInternals();
+  const handleKey = data
+    ? `${Boolean(data.collapsed)}|${data.focusedCardId ?? ""}|${(data.collapsedCardIds ?? []).join(",")}|${data.cards
+        .map((c) => `${c.id}:${(c.sections ?? []).flatMap((s) => s.rows.map((r) => r.id)).join(",")}`)
+        .join(";")}`
+    : "";
+  const didMount = useRef(false);
+  useEffect(() => {
+    if (!didMount.current) {
+      didMount.current = true;
+      return;
+    }
+    // Handles move between row <li>s, card headers, and the group header on collapse/focus changes;
+    // tell React Flow to re-measure so connected edges stay attached.
+    updateNodeInternals(id);
+  }, [id, handleKey, updateNodeInternals]);
+
   if (!data) return null;
   const tone = data.tone ?? "muted";
   const collapsedCards = new Set(data.collapsedCardIds ?? []);
