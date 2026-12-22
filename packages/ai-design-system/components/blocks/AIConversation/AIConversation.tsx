@@ -140,6 +140,14 @@ export interface AIConversationProps
 /**
  * AIConversation component - displays AI agent conversations with tool calls and sub-agents
  */
+
+/** A message timestamp as ms since epoch; undefined when it has none or it does not parse. */
+const timeOf = (timestamp: string | undefined): number | undefined => {
+  if (!timestamp) return undefined;
+  const ms = Date.parse(timestamp);
+  return Number.isNaN(ms) ? undefined : ms;
+};
+
 export const AIConversation = React.memo<AIConversationProps>(
   ({
     messages,
@@ -444,6 +452,8 @@ export const AIConversation = React.memo<AIConversationProps>(
                       isStreaming={isStreaming} 
                       onToolAction={onToolAction}
                       defaultOpen={isStreaming || index === groupedMessages.length - 1}
+                      startedAt={timeOf(message.timestamp)}
+                      endedAt={isStreaming ? undefined : timeOf(groupedMessages[index + 1]?.timestamp)}
                     >
                       {message.blocks && message.blocks.length > 0 ? (
                         message.blocks.map((block, i) => {

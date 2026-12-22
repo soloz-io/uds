@@ -17,6 +17,8 @@ type ReasoningContextValue = {
   isOpen: boolean;
   setIsOpen: (open: boolean) => void;
   duration: number;
+  /** Seconds since the group started, while it runs; null when its start is unknown. */
+  elapsed: number | null;
 };
 
 const ReasoningContext = createContext<ReasoningContextValue | null>(null);
@@ -35,6 +37,10 @@ export type ReasoningProps = ComponentProps<typeof Collapsible> & {
   defaultOpen?: boolean;
   onOpenChange?: (open: boolean) => void;
   duration?: number;
+  /** When the group's work started (ms since epoch), e.g. its first message's timestamp. */
+  startedAt?: number;
+  /** When it ended (ms since epoch); with startedAt, the duration shown once it is done. */
+  endedAt?: number;
 };
 
 const AUTO_CLOSE_DELAY = 1000;
@@ -48,6 +54,8 @@ export const Reasoning = memo(
     defaultOpen = true,
     onOpenChange,
     duration: durationProp,
+    startedAt,
+    endedAt,
     children,
     ...props
   }: ReasoningProps) => {
@@ -100,13 +108,27 @@ export const Reasoning = memo(
       return undefined;
     }, [isStreaming, isOpen, defaultOpen, setIsOpen, hasAutoClosed]);
 
+    // While it runs, the time since it started, ticking every second.
+    const [now, setNow] = useState(() => Date.now());
+    useEffect(() => {
+      if (!isStreaming) return undefined;
+      const timer = setInterval(() => setNow(Date.now()), MS_IN_S);
+      return () => clearInterval(timer);
+    }, [isStreaming]);
+    const runningSince = startedAt ?? startTime;
+    const elapsed = isStreaming && runningSince !== null ? Math.max(0, Math.floor((now - runningSince) / MS_IN_S)) : null;
+    const shownDuration =
+      startedAt !== undefined && endedAt !== undefined && endedAt >= startedAt
+        ? Math.max(1, Math.round((endedAt - startedAt) / MS_IN_S))
+        : duration;
+
     const handleOpenChange = (newOpen: boolean) => {
       setIsOpen(newOpen);
     };
 
     return (
       <ReasoningContext.Provider
-        value={{ isStreaming, isOpen, setIsOpen, duration }}
+        value={{ isStreaming, isOpen, setIsOpen, duration: shownDuration, elapsed }}
       >
         <Collapsible
           className={cn("not-prose mb-4", className)}
@@ -123,19 +145,34 @@ export const Reasoning = memo(
 
 export type ReasoningTriggerProps = ComponentProps<typeof CollapsibleTrigger>;
 
-export const getThinkingMessage = (isStreaming: boolean, duration?: number) => {
+/** "12 seconds", "4 minutes 12 seconds", "10 minutes". */
+export const formatSeconds = (total: number) => {
+  const minutes = Math.floor(total / 60);
+  const seconds = total % 60;
+  const s = `${seconds} ${seconds === 1 ? "second" : "seconds"}`;
+  if (minutes === 0) return s;
+  const m = `${minutes} ${minutes === 1 ? "minute" : "minutes"}`;
+  return seconds === 0 ? m : `${m} ${s}`;
+};
+
+export const getThinkingMessage = (isStreaming: boolean, duration?: number, elapsed?: number | null) => {
   if (isStreaming) {
-    return <Shimmer duration={1}>Thinking...</Shimmer>;
+    return (
+      <span>
+        <Shimmer duration={1}>Working…</Shimmer>
+        {elapsed !== undefined && elapsed !== null ? ` ${formatSeconds(elapsed)}` : null}
+      </span>
+    );
   }
   if (duration === undefined || duration === 0) {
     return <span>Thought for a few seconds</span>;
   }
-  return <span>Thought for {duration} seconds</span>;
+  return <span>Thought for {formatSeconds(duration)}</span>;
 };
 
 export const ReasoningTrigger = memo(
   ({ className, children, ...props }: ReasoningTriggerProps) => {
-    const { isStreaming, isOpen, duration } = useReasoning();
+    const { isStreaming, isOpen, duration, elapsed } = useReasoning();
 
     return (
       <CollapsibleTrigger
@@ -148,7 +185,7 @@ export const ReasoningTrigger = memo(
         {children ?? (
           <>
             <BrainIcon className="size-4" />
-            {getThinkingMessage(isStreaming, duration)}
+            {getThinkingMessage(isStreaming, duration, elapsed)}
             <ChevronDownIcon
               className={cn(
                 "size-4 transition-transform",

@@ -15,6 +15,9 @@ export interface ReasoningDisplayProps {
   content?: string;
   onToolAction?: (toolCall: ToolCall, action: string) => void;
   defaultOpen?: boolean;
+  /** When the group's work started and ended (ms since epoch): the label's elapsed time and duration. */
+  startedAt?: number;
+  endedAt?: number;
   children?: React.ReactNode;
 }
 
@@ -24,12 +27,14 @@ export const ReasoningDisplay = ({
   content,
   onToolAction,
   defaultOpen = false,
+  startedAt,
+  endedAt,
   children,
 }: ReasoningDisplayProps) => {
   if (items.length === 0 && !content && !children) return null;
 
   return (
-    <Reasoning isStreaming={isStreaming} defaultOpen={defaultOpen}>
+    <Reasoning isStreaming={isStreaming} defaultOpen={defaultOpen} startedAt={startedAt} endedAt={endedAt}>
       <ReasoningTrigger />
       <CollapsibleContent
         className="mt-4 flex flex-col gap-2 data-[state=closed]:fade-out-0 data-[state=closed]:slide-out-to-top-2 data-[state=open]:slide-in-from-top-2 text-muted-foreground outline-none data-[state=closed]:animate-out data-[state=open]:animate-in"
