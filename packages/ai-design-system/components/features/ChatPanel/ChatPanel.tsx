@@ -8,7 +8,7 @@ import type {
   PromptInputContextProps,
   AttachmentAction,
 } from "@/components/composites/PromptInput";
-import type { TaskItem } from "@/components/composites/TaskQueue";
+import { TaskQueue, type TaskItem } from "@/components/composites/TaskQueue";
 import { ApprovalCard } from "@/components/composites/ApprovalCard";
 import { cn } from "@/lib/utils";
 import type { ToolCall } from "@/components/composites/ToolCallDisplay";
@@ -186,6 +186,18 @@ export interface ChatPanelProps {
   loadingOlderMessages?: boolean;
   /** Load the page before the first message shown; called when the top scrolls into view. */
   onLoadOlderMessages?: () => void;
+  /** Whether the active session's history has finished loading. */
+  historyLoaded?: boolean;
+  /** Stable id of the first unread message to anchor on when opening a session. */
+  firstUnreadMessageId?: string | null;
+  /** Number of unread messages below the viewport for the scroll-to-bottom control. */
+  unreadCount?: number;
+  /** Explicit error when unread anchor or read-cursor state cannot be resolved. */
+  unreadAnchorError?: string | null;
+  /** Called with the last message id actually visible in the viewport as the user reads. */
+  onReadProgress?: (lastVisibleMessageId: string) => void;
+  /** Called when an expected unread anchor element cannot be resolved in the DOM. */
+  onUnreadAnchorError?: (error: Error) => void;
   /**
    * Callback fired when user restores a conversation checkpoint
    */
@@ -329,6 +341,17 @@ export interface ChatPanelProps {
    */
   showPromptInput?: boolean;
   /**
+   * Whether to display pending approval / question cards (and file-change review dialogs)
+   * at the bottom of the panel. Defaults to `showPromptInput`.
+   */
+  showApprovalCard?: boolean;
+  /**
+   * Whether to display the task queue at the bottom of the panel when tasks are present.
+   * Independent of `showPromptInput`.
+   * @default true
+   */
+  showTaskQueue?: boolean;
+  /**
    * Optional custom top slot (e.g. conversations/stories bar) rendered below the session header and above messages
    */
   topSlot?: React.ReactNode;
@@ -373,6 +396,12 @@ export const ChatPanel = React.memo<ChatPanelProps>(
     hasOlderMessages,
     loadingOlderMessages,
     onLoadOlderMessages,
+    historyLoaded,
+    firstUnreadMessageId,
+    unreadCount,
+    unreadAnchorError,
+    onReadProgress,
+    onUnreadAnchorError,
     onRestoreCheckpoint,
     onMessageFeedback,
     onSaveWorkspace,
@@ -406,6 +435,8 @@ export const ChatPanel = React.memo<ChatPanelProps>(
     onClose,
     readOnly = false,
     showPromptInput = true,
+    showApprovalCard,
+    showTaskQueue = true,
     topSlot,
     bottomSlot,
   }) => {
@@ -571,6 +602,10 @@ export const ChatPanel = React.memo<ChatPanelProps>(
       );
     }, [loading, messages]);
 
+    const effectiveShowApprovalCard = showApprovalCard ?? showPromptInput;
+    const activeDialog = effectiveShowApprovalCard ? dialog : null;
+    const visibleTasks = showTaskQueue && !activeDialog ? tasks : [];
+
     const chatContent = (
       <div className={cn("relative flex h-full flex-col", variant !== "sheet" && className)}>
         {/* Chat Session Header */}
@@ -625,6 +660,7 @@ export const ChatPanel = React.memo<ChatPanelProps>(
 
         <AIConversation
           key={activeSessionId}
+          sessionId={activeSessionId}
           messages={messages}
           showAvatars={true}
           onToolAction={onToolAction}
@@ -633,6 +669,12 @@ export const ChatPanel = React.memo<ChatPanelProps>(
           hasOlder={hasOlderMessages}
           loadingOlder={loadingOlderMessages}
           onLoadOlder={onLoadOlderMessages}
+          historyLoaded={historyLoaded}
+          firstUnreadMessageId={firstUnreadMessageId}
+          unreadCount={unreadCount}
+          unreadAnchorError={unreadAnchorError}
+          onReadProgress={onReadProgress}
+          onUnreadAnchorError={onUnreadAnchorError}
           onRestoreCheckpoint={onRestoreCheckpoint}
           onMessageFeedback={onMessageFeedback}
           onSaveWorkspace={onSaveWorkspace}
@@ -640,33 +682,51 @@ export const ChatPanel = React.memo<ChatPanelProps>(
           isSavingWorkspace={isSavingWorkspace}
           className="flex-1 min-h-0"
         />
-        <div className="sticky bottom-0 z-10 p-4 bg-gradient-to-t from-background via-background to-transparent pt-6 flex flex-col">
-          {bottomSlot ? (
-            bottomSlot
-          ) : showPromptInput ? (
-            <PromptTaskQueue
-              dialog={dialog}
-              placeholder={effectivePlaceholder}
-              value={promptValue}
-              onChange={onPromptValueChange}
-              onSubmit={onSubmit || (() => {})}
-              loading={isAgentRunning}
-              disabled={readOnly}
-              onStop={onStop}
-              context={context}
-              enableSpeech={readOnly ? false : enableSpeech}
-              enableAttachments={readOnly ? false : enableAttachments}
-              attachmentActions={readOnly ? undefined : attachmentActions}
-              tasks={dialog ? undefined : tasks}
-              onTaskStop={onTaskStop}
-              onTaskCancel={onTaskCancel}
-              onTaskRetry={onTaskRetry}
-              onTaskStopAll={onTaskStopAll}
-              onTaskClick={onTaskClick}
-              onTaskQueueClick={onTaskQueueClick}
-            />
-          ) : null}
-        </div>
+        {(bottomSlot || showPromptInput || activeDialog || visibleTasks.length > 0) && (
+          <div className="sticky bottom-0 z-10 p-4 bg-gradient-to-t from-background via-background to-transparent pt-6 flex flex-col">
+            {bottomSlot ? (
+              bottomSlot
+            ) : showPromptInput ? (
+              <PromptTaskQueue
+                dialog={activeDialog}
+                placeholder={effectivePlaceholder}
+                value={promptValue}
+                onChange={onPromptValueChange}
+                onSubmit={onSubmit || (() => {})}
+                loading={isAgentRunning}
+                disabled={readOnly}
+                onStop={onStop}
+                context={context}
+                enableSpeech={readOnly ? false : enableSpeech}
+                enableAttachments={readOnly ? false : enableAttachments}
+                attachmentActions={readOnly ? undefined : attachmentActions}
+                tasks={visibleTasks}
+                onTaskStop={onTaskStop}
+                onTaskCancel={onTaskCancel}
+                onTaskRetry={onTaskRetry}
+                onTaskStopAll={onTaskStopAll}
+                onTaskClick={onTaskClick}
+                onTaskQueueClick={onTaskQueueClick}
+              />
+            ) : (
+              <>
+                {activeDialog}
+                {visibleTasks.length > 0 && (
+                  <TaskQueue
+                    tasks={visibleTasks}
+                    onStop={onTaskStop}
+                    onCancel={onTaskCancel}
+                    onRetry={onTaskRetry}
+                    onStopAll={onTaskStopAll}
+                    onTaskClick={onTaskClick}
+                    onQueueClick={onTaskQueueClick}
+                    variant="docked"
+                  />
+                )}
+              </>
+            )}
+          </div>
+        )}
       </div>
     );
 

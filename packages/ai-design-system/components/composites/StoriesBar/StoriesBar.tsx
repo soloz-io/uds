@@ -29,11 +29,18 @@ export interface StoryItem {
    */
   status?: "failed" | "ready" | "stopped" | "working" | "generating" | "draft";
   /**
-   * Whether the story holds a notification the user has not seen (the session expects
-   * a response from the user: an unseen question/approval or new message).
-   * Shown as a badge dot on the story avatar, only when true.
+   * Whether the story holds a notification the user has not seen.
+   * Used as the default for the badge dot when `showBadge` is omitted.
    */
   unread?: boolean;
+  /**
+   * Explicit control over the badge dot (e.g. unread, running background jobs,
+   * or waiting for user input on an interactive session). Independent of `status`
+   * (icon colour) and `unread`. When omitted, falls back to `unread`.
+   */
+  showBadge?: boolean;
+  /** Accessible label for the badge dot. Defaults to "Unread notification". */
+  badgeLabel?: string;
   thumbnailUrl?: string;
   avatarColor?: string;
   avatarInitials?: string;
@@ -96,7 +103,7 @@ function getStoryStatusStyle(status?: StoryItem["status"]) {
  *
  * Displays circular story avatar bubbles. Every bubble is a story in the list.
  * Status is communicated through the icon color (working=amber, ready=emerald, failed=red, stopped=muted).
- * A badge dot appears ONLY when `unread` is true (the session expects user response/has unseen notification).
+ * A badge dot appears when `showBadge` is true (or `unread` when `showBadge` is omitted).
  */
 export const StoriesBar = React.forwardRef<HTMLDivElement, StoriesBarProps>(
   (
@@ -236,6 +243,8 @@ export const StoriesBar = React.forwardRef<HTMLDivElement, StoriesBarProps>(
                 const isActive = story.id === activeStoryId;
                 const statusStyle = getStoryStatusStyle(story.status);
                 const iconName = story.icon || defaultIcon;
+                const showBadgeDot = Boolean(story.showBadge ?? story.unread);
+                const badgeLabel = story.badgeLabel ?? (story.unread ? "Unread notification" : "Needs attention");
 
                 return (
                   <Tooltip key={story.id}>
@@ -273,12 +282,12 @@ export const StoriesBar = React.forwardRef<HTMLDivElement, StoriesBarProps>(
                             )}
                           </div>
 
-                          {/* Badge dot appears ONLY when story.unread is true */}
-                          {story.unread && (
+                          {/* Badge dot appears when showBadge (or legacy unread) is true */}
+                          {showBadgeDot && (
                             <span
                               className="absolute bottom-0 right-0 inline-flex rounded-full h-2.5 w-2.5 bg-primary ring-1.5 ring-background"
                               data-testid={`story-badge-${story.id}`}
-                              aria-label="Unread notification"
+                              aria-label={badgeLabel}
                             />
                           )}
                         </div>

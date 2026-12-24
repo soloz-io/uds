@@ -4,7 +4,9 @@ import {
   ConversationContent,
   ConversationEmptyState,
   ConversationOlderMessages,
+  ConversationScrollAnchor,
   ConversationScrollButton,
+  ConversationUnreadSeparator,
   type ConversationProps,
 } from "@/components/ai-elements/conversation"
 import type { ToolCall, SubAgent } from "@/components/composites"
@@ -135,6 +137,20 @@ export interface AIConversationProps
   isCurrentVersionSaved?: boolean
   /** A save is in flight — the control says so and refuses a second one. */
   isSavingWorkspace?: boolean
+  /** Active session identity for session-scoped scroll and unread cursor tracking. */
+  sessionId?: string | null
+  /** Whether the active session's history has finished loading (default: true when unread tracking is unused). */
+  historyLoaded?: boolean
+  /** Stable id of the first unread message to anchor on when opening a session. */
+  firstUnreadMessageId?: string | null
+  /** Number of unread messages below the viewport for the scroll-to-bottom button. */
+  unreadCount?: number
+  /** Explicit error when unread anchor or read cursor state cannot be resolved. */
+  unreadAnchorError?: string | null
+  /** Called with the last message id actually visible in the viewport as the user reads. */
+  onReadProgress?: (lastVisibleMessageId: string) => void
+  /** Called when an expected unread anchor element cannot be found in the DOM. */
+  onUnreadAnchorError?: (error: Error) => void
 }
 
 /**
@@ -166,8 +182,35 @@ export const AIConversation = React.memo<AIConversationProps>(
     onSaveWorkspace,
     isCurrentVersionSaved,
     isSavingWorkspace,
+    sessionId,
+    historyLoaded = true,
+    firstUnreadMessageId,
+    unreadCount = 0,
+    unreadAnchorError,
+    onReadProgress,
+    onUnreadAnchorError,
     ...conversationProps
   }) => {
+    const requiresSessionIdentity =
+      historyLoaded &&
+      (firstUnreadMessageId !== undefined ||
+        unreadAnchorError !== undefined ||
+        onReadProgress !== undefined);
+    const missingSessionIdentityError =
+      requiresSessionIdentity && (!sessionId || sessionId.trim().length === 0)
+        ? "Session identity (activeSessionId) is required for unread anchor and read-cursor tracking."
+        : null;
+    const [anchorDomError, setAnchorDomError] = React.useState<string | null>(null);
+    const handleAnchorDomError = React.useCallback(
+      (err: Error) => {
+        setAnchorDomError(err.message);
+        onUnreadAnchorError?.(err);
+      },
+      [onUnreadAnchorError],
+    );
+    const effectiveUnreadError =
+      missingSessionIdentityError ?? unreadAnchorError ?? anchorDomError;
+
     const isEmpty = React.useMemo(
       () => messages.length === 0,
       [messages.length]
@@ -189,10 +232,13 @@ export const AIConversation = React.memo<AIConversationProps>(
       typeof content === 'string' ? content : ''
 
     const groupedMessages = React.useMemo(() => {
-      const result: AIMessage[] = [];
-      let currentGroup: AIMessage | null = null;
+      const result: Array<AIMessage & { memberIds: string[] }> = [];
+      let currentGroup: (AIMessage & { memberIds: string[] }) | null = null;
 
       for (const msg of messages) {
+        if (firstUnreadMessageId && msg.id === firstUnreadMessageId) {
+          currentGroup = null;
+        }
         if (msg.role === "orchestrator" && !msg.question) {
           const isFinalResponse =
             !msg.isLoading &&
@@ -209,6 +255,7 @@ export const AIConversation = React.memo<AIConversationProps>(
           }
 
           if (currentGroup) {
+            currentGroup.memberIds.push(msg.id);
             if (msg.content) {
               currentGroup.content = currentGroup.content
                 ? `${currentGroup.content}\n\n${msg.content}`
@@ -291,6 +338,7 @@ export const AIConversation = React.memo<AIConversationProps>(
           } else {
             currentGroup = {
               ...msg,
+              memberIds: [msg.id],
               toolCalls: msg.toolCalls ? [...msg.toolCalls] : undefined,
               subAgents: msg.subAgents ? [...msg.subAgents] : undefined,
               blocks: msg.blocks ? [...msg.blocks] : undefined,
@@ -305,11 +353,11 @@ export const AIConversation = React.memo<AIConversationProps>(
           }
         } else {
           currentGroup = null;
-          result.push(msg);
+          result.push({ ...msg, memberIds: [msg.id] });
         }
       }
       return result;
-    }, [messages]);
+    }, [messages, firstUnreadMessageId]);
 
   /**
    * The last orchestrator reply, and the ONLY one that may offer to save.
@@ -336,13 +384,26 @@ export const AIConversation = React.memo<AIConversationProps>(
       () =>
         groupedMessages.map((message, index) => {
           const contentStr = toMessageString(message.content)
+          const lastMemberId = message.memberIds[message.memberIds.length - 1] ?? message.id
+          const isUnreadStart = Boolean(firstUnreadMessageId && message.id === firstUnreadMessageId)
+
+          const wrap = (node: React.ReactNode) => {
+            if (node === null) return null
+            return (
+              <React.Fragment key={message.id}>
+                {isUnreadStart && <ConversationUnreadSeparator />}
+                <div data-message-id={message.id} data-last-message-id={lastMemberId}>
+                  {node}
+                </div>
+              </React.Fragment>
+            )
+          }
 
           // Render based on role field
           // Notices with nothing to show never reach here (conversation view).
           if (message.role === "system") {
-            return (
+            return wrap(
               <SystemMessage
-                key={message.id}
                 message={{
                   id: message.id,
                   content: contentStr,
@@ -358,9 +419,8 @@ export const AIConversation = React.memo<AIConversationProps>(
             // in the background-notice style, instead of a chat bubble.
             const notice = renderUserMessage ? renderUserMessage(contentStr) : undefined
             if (notice !== undefined && notice !== null) {
-              return (
+              return wrap(
                 <SystemMessage
-                  key={message.id}
                   message={{ id: message.id, content: contentStr, avatarName: message.avatarName }}
                   // What the request is about (its attachments) stays with it.
                   renderContent={() =>
@@ -377,9 +437,8 @@ export const AIConversation = React.memo<AIConversationProps>(
                 />
               )
             }
-            return (
+            return wrap(
               <UserMessage
-                key={message.id}
                 message={{
                   id: message.id,
                   content: contentStr,
@@ -420,8 +479,8 @@ export const AIConversation = React.memo<AIConversationProps>(
 
             const isStreaming = message.isLoading || reasoningCalls.some((tc) => tc.status === "pending") || subAgents.some(sa => sa.status === "active") || directToolCalls.some(tc => tc.status === "pending")
 
-            return (
-              <React.Fragment key={message.id}>
+            return wrap(
+              <>
                 <OrchestratorMessage
                   message={{
                     id: message.id,
@@ -518,50 +577,69 @@ export const AIConversation = React.memo<AIConversationProps>(
                 {onMessageFeedback && hasDisplayContent && !isStreaming && (
                   <MessageFeedbackBar messageId={message.id} onFeedback={onMessageFeedback} />
                 )}
-              </React.Fragment>
+              </>
             )
           }
 
           // Default to specialist message for any other AI messages
-          return (
-            <React.Fragment key={message.id}>
-              <SpecialistMessage
-                message={{
-                  id: message.id,
-                  name: message.avatarName || "Agent",
-                  content: contentStr,
-                  toolCalls: message.toolCalls?.filter((tc) => tc.name !== "task"),
-                  status: "completed",
-                }}
-                isNested={false}
-              />
-            </React.Fragment>
+          return wrap(
+            <SpecialistMessage
+              message={{
+                id: message.id,
+                name: message.avatarName || "Agent",
+                content: contentStr,
+                toolCalls: message.toolCalls?.filter((tc) => tc.name !== "task"),
+                status: "completed",
+              }}
+              isNested={false}
+            />
           )
         }),
-      [groupedMessages, showAvatars, onToolAction, onRestoreCheckpoint, onMessageFeedback, onSaveWorkspace, isCurrentVersionSaved, isSavingWorkspace, lastReplyIndex, renderSystemMessage, renderUserMessage]
+      [groupedMessages, showAvatars, onToolAction, onRestoreCheckpoint, onMessageFeedback, onSaveWorkspace, isCurrentVersionSaved, isSavingWorkspace, lastReplyIndex, renderSystemMessage, renderUserMessage, firstUnreadMessageId]
     )
 
-    // Keep resize instant until messages have loaded for this session, so the
-    // initial population of history lands at the bottom immediately without
-    // rolling down from the top. Subsequent new messages/streaming can scroll smoothly.
-    const [initialLoaded, setInitialLoaded] = React.useState(false);
-
-    React.useEffect(() => {
-      if (messages.length > 0 && !initialLoaded) {
-        const timer = setTimeout(() => setInitialLoaded(true), 150);
-        return () => clearTimeout(timer);
-      }
-    }, [messages.length, initialLoaded]);
-
-    const resizeBehavior = initialLoaded ? "smooth" : "instant";
+    // Switch resize from instant -> smooth only after deterministic initial
+    // positioning completes (no timing-based workaround). Unread sessions start
+    // with `initial={false}` so StickToBottom never jumps over unread messages.
+    const [initialPositioned, setInitialPositioned] = React.useState(false);
+    const handleInitialPositioned = React.useCallback(() => {
+      setInitialPositioned(true);
+    }, []);
+    const hasUnreadAnchor = Boolean(firstUnreadMessageId);
+    const initialBehavior =
+      hasUnreadAnchor || Boolean(effectiveUnreadError) || !historyLoaded
+        ? false
+        : "instant";
+    const resizeBehavior =
+      initialPositioned && !hasUnreadAnchor && !effectiveUnreadError
+        ? "smooth"
+        : "instant";
 
     return (
       <Conversation
-        initial="instant"
+        initial={conversationProps.initial ?? initialBehavior}
         resize={conversationProps.resize ?? resizeBehavior}
         {...conversationProps}
       >
+        <ConversationScrollAnchor
+          historyLoaded={historyLoaded}
+          firstUnreadMessageId={firstUnreadMessageId}
+          unreadAnchorError={effectiveUnreadError}
+          messageCount={messages.length}
+          onReadProgress={onReadProgress}
+          onUnreadAnchorError={handleAnchorDomError}
+          onInitialPositioned={handleInitialPositioned}
+        />
         <ConversationContent>
+          {effectiveUnreadError && (
+            <div
+              role="alert"
+              data-testid="unread-anchor-error"
+              className="mb-3 rounded-md border border-destructive/50 bg-destructive/10 px-3 py-2 text-xs text-destructive"
+            >
+              {effectiveUnreadError}
+            </div>
+          )}
           {onLoadOlder && (
             <ConversationOlderMessages
               hasOlder={hasOlder}
@@ -580,7 +658,7 @@ export const AIConversation = React.memo<AIConversationProps>(
             renderedMessages
           )}
         </ConversationContent>
-        <ConversationScrollButton />
+        <ConversationScrollButton unreadCount={unreadCount} />
       </Conversation>
     )
   }

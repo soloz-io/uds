@@ -53,6 +53,22 @@ describe('StoriesBar', () => {
     expect(activeHtml).toContain('data-testid="story-badge-video-ready"');
   });
 
+  it('respects explicit showBadge and badgeLabel independently of unread', () => {
+    const html = renderToStaticMarkup(
+      <StoriesBar
+        stories={[
+          { id: 'task-running', title: 'Task', status: 'working', unread: false, showBadge: true, badgeLabel: 'Background task running' },
+          { id: 'suppressed', title: 'Muted', status: 'stopped', unread: true, showBadge: false },
+        ]}
+        onStoryClick={() => {}}
+      />
+    );
+
+    expect(html).toContain('data-testid="story-badge-task-running"');
+    expect(html).toContain('aria-label="Background task running"');
+    expect(html).not.toContain('data-testid="story-badge-suppressed"');
+  });
+
   it('applies border-primary to the outer button container when active, not the inner icon', () => {
     const html = renderToStaticMarkup(
       <StoriesBar stories={stories} activeStoryId="channel" onStoryClick={() => {}} />
