@@ -13,7 +13,6 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
   args: {
-    mode: "settings",
     hasRecoverySecret: true,
     driveConnected: true,
     driveEmail: "user@example.com",

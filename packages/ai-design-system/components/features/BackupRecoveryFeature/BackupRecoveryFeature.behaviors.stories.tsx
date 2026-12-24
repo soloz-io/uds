@@ -42,13 +42,19 @@ export const OfflineSkippedStatus: Story = {
 export const RestoreFlow: Story = {
   args: {
     mode: "restore",
+    open: true,
+    onOpenChange: fn(),
     snapshots: mockSnapshots,
     selectedSnapshotId: mockSnapshots[1].id,
+    onConnectDrive: fn(),
     onLoadSnapshots: fn(),
     onRestoreSnapshot: fn(),
   },
-  play: async ({ canvasElement, args }) => {
-    const canvas = within(canvasElement);
+  play: async ({ args }) => {
+    // The dialog renders in a portal, outside the story's canvas.
+    const canvas = within(await within(document.body).findByRole("dialog"));
+    await userEvent.click(canvas.getByRole("button", { name: /Connect Google Drive/i }));
+    await waitFor(() => expect(args.onConnectDrive).toHaveBeenCalled());
     const input = canvas.getByLabelText(/Recovery Secret/i);
     await userEvent.type(input, "wpbk-test-secret");
     await userEvent.click(canvas.getByRole("button", { name: /List Restic Snapshots/i }));

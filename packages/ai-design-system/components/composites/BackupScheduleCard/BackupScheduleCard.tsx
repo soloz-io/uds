@@ -3,14 +3,7 @@
 import * as React from "react";
 import { Badge } from "@/components/primitives/Badge";
 import { Button } from "@/components/primitives/Button";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/primitives/Card";
-import { Icon } from "@/components/primitives/Icon";
+import { Card, CardContent } from "@/components/primitives/Card";
 import {
   Select,
   SelectContent,
@@ -35,6 +28,8 @@ export interface BackupScheduleCardProps {
   schedule?: BackupScheduleOption;
   lastRun?: BackupScheduleRunRecord | null;
   busy?: boolean;
+  /** A backup is running, as opposed to any other action. */
+  backingUp?: boolean;
   onScheduleChange?: (schedule: BackupScheduleOption) => void;
   onRunBackup?: () => void;
 }
@@ -51,52 +46,59 @@ export function BackupScheduleCard({
   schedule = "manual_only",
   lastRun = null,
   busy = false,
+  backingUp = false,
   onScheduleChange,
   onRunBackup,
 }: BackupScheduleCardProps) {
   return (
-    <Card>
-      <CardHeader className="flex flex-row items-center justify-between space-y-0">
-        <div className="min-w-0 flex-1 pr-4">
-          <CardTitle className="text-sm">Schedule &amp; Local Repository</CardTitle>
-          <CardDescription className="truncate text-xs">
-            {localRepoPath || "Host-managed local Restic repository"}
-          </CardDescription>
-        </div>
-        <Select
-          value={schedule}
-          onValueChange={(val) => onScheduleChange?.(val as BackupScheduleOption)}
-          disabled={busy}
-        >
-          <SelectTrigger className="w-48">
-            <SelectValue />
-          </SelectTrigger>
-          <SelectContent>
-            <SelectItem value="manual_only">Manual only</SelectItem>
-            <SelectItem value="daily">Daily (OS background)</SelectItem>
-            <SelectItem value="weekly">Weekly (OS background)</SelectItem>
-          </SelectContent>
-        </Select>
-      </CardHeader>
-      <CardContent className="flex items-center justify-between gap-4">
-        <div className="flex items-center gap-2 text-xs text-muted-foreground">
-          {lastRun ? (
-            <>
-              <Badge variant={lastRun.outcome === "failed" ? "destructive" : "secondary"}>
+    <Card className="border-border bg-card/50">
+      <CardContent className="flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex min-w-0 flex-col gap-1.5">
+          <div className="flex items-center gap-2.5">
+            <span className="text-sm font-semibold text-foreground">Schedule</span>
+            {lastRun && (
+              <Badge
+                variant={
+                  lastRun.outcome === "failed"
+                    ? "destructive"
+                    : lastRun.outcome === "succeeded"
+                      ? "success"
+                      : "warning"
+                }
+                className="text-xs"
+              >
                 {OUTCOME_LABEL[lastRun.outcome]}
               </Badge>
-              <span>
-                {lastRun.snapshotId ? `Snapshot ${lastRun.snapshotId}` : lastRun.timestamp}
-              </span>
-            </>
-          ) : (
-            <span>No backups run yet</span>
+            )}
+          </div>
+          <p className="text-sm text-muted-foreground">
+            {lastRun ? `Last backup: ${new Date(lastRun.timestamp).toLocaleString()}` : "No backups run yet"}
+          </p>
+          {localRepoPath && (
+            <p className="truncate font-mono text-xs text-muted-foreground" title={localRepoPath}>
+              {localRepoPath}
+            </p>
           )}
         </div>
-        <Button size="sm" onClick={onRunBackup} disabled={busy || !hasRecoverySecret}>
-          <Icon name="Download" size="sm" />
-          {busy ? "Backing Up…" : "Back Up Now"}
-        </Button>
+        <div className="flex shrink-0 items-center gap-2">
+          <Select
+            value={schedule}
+            onValueChange={(val) => onScheduleChange?.(val as BackupScheduleOption)}
+            disabled={busy}
+          >
+            <SelectTrigger className="w-48" aria-label="Backup schedule">
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="manual_only">Manual only</SelectItem>
+              <SelectItem value="daily">Daily (OS background)</SelectItem>
+              <SelectItem value="weekly">Weekly (OS background)</SelectItem>
+            </SelectContent>
+          </Select>
+          <Button size="sm" onClick={onRunBackup} disabled={busy || !hasRecoverySecret}>
+            {backingUp ? "Backing Up…" : "Back Up Now"}
+          </Button>
+        </div>
       </CardContent>
     </Card>
   );

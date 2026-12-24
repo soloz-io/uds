@@ -1,21 +1,17 @@
 "use client";
 
 import * as React from "react";
-import { BackupRestoreCard } from "@/components/composites/BackupRestoreCard";
 import { BackupScheduleCard } from "@/components/composites/BackupScheduleCard";
 import { CloudDriveCard } from "@/components/composites/CloudDriveCard";
 import { RecoverySecretCard } from "@/components/composites/RecoverySecretCard";
 import { Alert, AlertDescription, AlertTitle } from "@/components/primitives/Alert";
 import { cn } from "@/lib/utils";
 import type {
-  BackupDriveConnectInput,
   BackupRunRecord,
   BackupSchedule,
-  BackupSnapshotItem,
 } from "@/components/features/BackupRecoveryFeature/useBackupRecoveryFeature.d";
 
 export interface BackupRecoveryBlockProps {
-  mode?: "settings" | "restore";
   localRepoPath?: string;
   hasRecoverySecret?: boolean;
   oneTimeSecret?: string | null;
@@ -24,11 +20,11 @@ export interface BackupRecoveryBlockProps {
   driveConnected?: boolean;
   driveEmail?: string | null;
   driveFolderName?: string;
-  oauthClientId?: string | null;
+  driveNeedsReconnect?: boolean;
+  driveConnecting?: boolean;
   lastRun?: BackupRunRecord | null;
-  snapshots?: BackupSnapshotItem[] | null;
-  selectedSnapshotId?: string;
   busy?: boolean;
+  backingUp?: boolean;
   error?: string | null;
   info?: string | null;
   className?: string;
@@ -36,22 +32,19 @@ export interface BackupRecoveryBlockProps {
   onConfirmSecret?: () => void;
   onRotateSecret?: () => void;
   onScheduleChange?: (schedule: BackupSchedule) => void;
-  onConnectDrive?: (input: BackupDriveConnectInput) => void;
+  onConnectDrive?: () => void;
+  onCancelConnectDrive?: () => void;
   onDisconnectDrive?: () => void;
   onRunBackup?: () => void;
-  onLoadSnapshots?: (recoverySecret: string) => void;
-  onSelectSnapshot?: (snapshotId: string) => void;
-  onRestoreSnapshot?: (snapshotId: string, recoverySecret: string) => void;
 }
 
 /**
  * BackupRecoveryBlock
  *
- * Composes RecoverySecretCard, CloudDriveCard, BackupScheduleCard, and BackupRestoreCard
+ * Composes RecoverySecretCard, CloudDriveCard, and BackupScheduleCard
  * composites into a complete self-contained backup & recovery section.
  */
 export function BackupRecoveryBlock({
-  mode = "settings",
   localRepoPath,
   hasRecoverySecret = false,
   oneTimeSecret = null,
@@ -60,11 +53,11 @@ export function BackupRecoveryBlock({
   driveConnected = false,
   driveEmail = null,
   driveFolderName = "WaypointBackups",
-  oauthClientId = "",
+  driveNeedsReconnect = false,
+  driveConnecting = false,
   lastRun = null,
-  snapshots = null,
-  selectedSnapshotId = "",
   busy = false,
+  backingUp = false,
   error = null,
   info = null,
   className,
@@ -73,58 +66,29 @@ export function BackupRecoveryBlock({
   onRotateSecret,
   onScheduleChange,
   onConnectDrive,
+  onCancelConnectDrive,
   onDisconnectDrive,
   onRunBackup,
-  onLoadSnapshots,
-  onSelectSnapshot,
-  onRestoreSnapshot,
 }: BackupRecoveryBlockProps) {
-  if (mode === "restore") {
-    return (
-      <div className={cn("mx-auto flex w-full max-w-2xl flex-col gap-4", className)}>
-        {error && (
-          <Alert variant="destructive">
-            <AlertTitle>Restore Error</AlertTitle>
-            <AlertDescription className="break-all text-xs">{error}</AlertDescription>
-          </Alert>
-        )}
-        {info && (
-          <Alert>
-            <AlertTitle>Restore Status</AlertTitle>
-            <AlertDescription className="text-xs">{info}</AlertDescription>
-          </Alert>
-        )}
-        <BackupRestoreCard
-          snapshots={snapshots}
-          selectedSnapshotId={selectedSnapshotId}
-          busy={busy}
-          onLoadSnapshots={onLoadSnapshots}
-          onSelectSnapshot={onSelectSnapshot}
-          onRestoreSnapshot={onRestoreSnapshot}
-        />
-      </div>
-    );
-  }
-
   return (
-    <div className={cn("mx-auto flex w-full max-w-2xl flex-col gap-5", className)}>
+    <section className={cn("mx-auto flex w-full max-w-4xl flex-col gap-3", className)}>
       <div>
-        <h1 className="text-lg font-semibold">Backup &amp; Recovery</h1>
-        <p className="text-xs text-muted-foreground">
-          Coordinated Restic snapshots of PostgreSQL, VersityGW S3, and durable VM state.
+        <h2 className="text-base font-semibold tracking-tight text-foreground">Backup</h2>
+        <p className="text-sm text-muted-foreground">
+          Encrypted copies of everything Waypoint keeps on this computer, across all your projects.
         </p>
       </div>
 
       {error && (
         <Alert variant="destructive">
           <AlertTitle>Backup Error</AlertTitle>
-          <AlertDescription className="break-all text-xs">{error}</AlertDescription>
+          <AlertDescription className="break-words">{error}</AlertDescription>
         </Alert>
       )}
       {info && (
         <Alert>
           <AlertTitle>Status</AlertTitle>
-          <AlertDescription className="text-xs">{info}</AlertDescription>
+          <AlertDescription>{info}</AlertDescription>
         </Alert>
       )}
 
@@ -141,9 +105,11 @@ export function BackupRecoveryBlock({
         driveConnected={driveConnected}
         driveEmail={driveEmail}
         driveFolderName={driveFolderName}
-        oauthClientId={oauthClientId}
+        driveNeedsReconnect={driveNeedsReconnect}
+        driveConnecting={driveConnecting}
         busy={busy}
         onConnectDrive={onConnectDrive}
+        onCancelConnectDrive={onCancelConnectDrive}
         onDisconnectDrive={onDisconnectDrive}
       />
       <BackupScheduleCard
@@ -152,9 +118,10 @@ export function BackupRecoveryBlock({
         schedule={schedule}
         lastRun={lastRun}
         busy={busy}
+        backingUp={backingUp}
         onScheduleChange={onScheduleChange}
         onRunBackup={onRunBackup}
       />
-    </div>
+    </section>
   );
 }

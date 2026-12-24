@@ -1,30 +1,21 @@
 "use client";
 
 import * as React from "react";
+import { Badge } from "@/components/primitives/Badge";
 import { Button } from "@/components/primitives/Button";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/primitives/Card";
-import { Input } from "@/components/primitives/Input";
-import { Label } from "@/components/primitives/Label";
-
-export interface CloudDriveConnectPayload {
-  clientId: string;
-  email?: string;
-  tokenJson: string;
-}
+import { Card, CardContent } from "@/components/primitives/Card";
 
 export interface CloudDriveCardProps {
   driveConnected?: boolean;
   driveEmail?: string | null;
   driveFolderName?: string;
-  oauthClientId?: string | null;
+  /** Google access was removed and has to be approved again. */
+  driveNeedsReconnect?: boolean;
+  /** Waiting for the person to approve access in their browser. */
+  driveConnecting?: boolean;
   busy?: boolean;
-  onConnectDrive?: (input: CloudDriveConnectPayload) => void;
+  onConnectDrive?: () => void;
+  onCancelConnectDrive?: () => void;
   onDisconnectDrive?: () => void;
 }
 
@@ -32,83 +23,65 @@ export function CloudDriveCard({
   driveConnected = false,
   driveEmail = null,
   driveFolderName = "WaypointBackups",
-  oauthClientId = "",
+  driveNeedsReconnect = false,
+  driveConnecting = false,
   busy = false,
   onConnectDrive,
+  onCancelConnectDrive,
   onDisconnectDrive,
 }: CloudDriveCardProps) {
-  const [clientIdDraft, setClientIdDraft] = React.useState<string | undefined>(undefined);
-  const [emailDraft, setEmailDraft] = React.useState("");
-  const [tokenDraft, setTokenDraft] = React.useState("");
-  const effectiveClientId = clientIdDraft ?? oauthClientId ?? "";
+  let badge: React.ReactNode = <Badge variant="outline" className="text-xs">Not connected</Badge>;
+  let description = "Backups stay on this computer until Google Drive is connected.";
+  if (driveConnecting) {
+    badge = <Badge variant="warning" className="text-xs">Waiting for approval</Badge>;
+    description = "Choose a Google account and approve access in your browser.";
+  } else if (driveConnected && driveNeedsReconnect) {
+    badge = <Badge variant="destructive" className="text-xs">Access removed</Badge>;
+    description = `Google access was removed${driveEmail ? ` for ${driveEmail}` : ""}. Reconnect to continue backing up.`;
+  } else if (driveConnected) {
+    badge = <Badge variant="success" className="text-xs">Connected</Badge>;
+    description = `${driveEmail ? `${driveEmail} · ` : ""}Folder: ${driveFolderName}`;
+  }
+
+  let connectLabel = "Connect Google Drive";
+  if (driveConnected) {
+    connectLabel = driveNeedsReconnect ? "Reconnect Google Drive" : "Use another account";
+  }
 
   return (
-    <Card>
-      <CardHeader className="flex flex-row items-center justify-between space-y-0">
-        <div>
-          <CardTitle className="text-sm">Google Drive (drive.file)</CardTitle>
-          <CardDescription className="text-xs">
-            {driveConnected
-              ? `Connected${driveEmail ? ` (${driveEmail})` : ""} · Folder: ${driveFolderName}`
-              : "Not connected (local Restic repository only)"}
-          </CardDescription>
+    <Card className="border-border bg-card/50">
+      <CardContent className="flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex min-w-0 flex-col gap-1.5">
+          <div className="flex items-center gap-2.5">
+            <span className="text-sm font-semibold text-foreground">Google Drive</span>
+            {badge}
+          </div>
+          <p className="text-sm text-muted-foreground">{description}</p>
         </div>
-        {driveConnected && (
-          <Button size="sm" variant="outline" onClick={onDisconnectDrive} disabled={busy}>
-            Disconnect
-          </Button>
-        )}
-      </CardHeader>
-      {!driveConnected && (
-        <CardContent>
-          <form
-            onSubmit={(e) => {
-              e.preventDefault();
-              onConnectDrive?.({
-                clientId: effectiveClientId,
-                email: emailDraft || undefined,
-                tokenJson: tokenDraft,
-              });
-              setTokenDraft("");
-            }}
-            className="space-y-3"
-          >
-            <div className="space-y-1">
-              <Label htmlFor="drive-client-id">Google OAuth Client ID</Label>
-              <Input
-                id="drive-client-id"
-                required
-                placeholder="1234567890-abc.apps.googleusercontent.com"
-                value={effectiveClientId}
-                onChange={(e) => setClientIdDraft(e.target.value)}
-              />
-            </div>
-            <div className="space-y-1">
-              <Label htmlFor="drive-email">Google Account Email (optional)</Label>
-              <Input
-                id="drive-email"
-                placeholder="user@example.com"
-                value={emailDraft}
-                onChange={(e) => setEmailDraft(e.target.value)}
-              />
-            </div>
-            <div className="space-y-1">
-              <Label htmlFor="drive-token">OAuth Token JSON</Label>
-              <Input
-                id="drive-token"
-                required
-                type="password"
-                placeholder='{"access_token":...}'
-                value={tokenDraft}
-                onChange={(e) => setTokenDraft(e.target.value)}
-              />
-            </div>
-            <Button type="submit" size="sm" disabled={busy}>
-              Connect Google Drive
+        <div className="flex shrink-0 items-center gap-2">
+          {driveConnecting ? (
+            <Button variant="outline" size="sm" onClick={onCancelConnectDrive}>
+              Cancel
             </Button>
-          </form>
-        </CardContent>
-      )}
+          ) : (
+            <>
+              <Button
+                variant={driveConnected && !driveNeedsReconnect ? "outline" : "default"}
+                size="sm"
+                onClick={onConnectDrive}
+                disabled={busy}
+              >
+                {connectLabel}
+              </Button>
+              {driveConnected && (
+                <Button variant="outline" size="sm" onClick={onDisconnectDrive} disabled={busy}>
+                  Disconnect
+                </Button>
+              )}
+            </>
+          )}
+        </div>
+      </CardContent>
     </Card>
   );
 }

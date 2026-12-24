@@ -52,11 +52,12 @@ export const Error: Story = {
     hasRecoverySecret: true,
     driveConnected: true,
     driveEmail: "user@example.com",
-    error: "Google Drive authorization revoked. Re-authorize under the same OAuth client ID.",
+    driveNeedsReconnect: true,
+    error: "Google access was removed. Reconnect Google Drive to continue backing up.",
     lastRun: {
       timestamp: "2026-12-19T12:00:00Z",
       outcome: "failed",
-      detail: "oauth token revoked",
+      detail: "Google access was removed.",
     },
   },
 };

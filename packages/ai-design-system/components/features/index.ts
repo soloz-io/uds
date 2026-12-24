@@ -110,6 +110,14 @@ export type {
   BackupRunOutcome,
   BackupRunRecord,
   BackupSnapshotItem,
-  BackupDriveConnectInput,
   UseBackupRecoveryFeatureReturn,
 } from "./BackupRecoveryFeature";
+
+// ConnectionTargetsFeature Feature
+export { ConnectionTargetsFeature, useConnectionTargetsFeatureMock } from "./ConnectionTargetsFeature";
+export type {
+  CloudTargetInput,
+  ConnectionApiKey,
+  ConnectionTargetsFeatureProps,
+  UseConnectionTargetsFeatureReturn,
+} from "./ConnectionTargetsFeature";

@@ -45,11 +45,12 @@ export function useBackupRecoveryFeatureMock(): UseBackupRecoveryFeatureReturn {
       setInfo("Recovery secret rotated across local and remote repositories.");
     },
     onScheduleChange: (next) => setSchedule(next),
-    onConnectDrive: (input) => {
+    onConnectDrive: () => {
       setDriveConnected(true);
-      setDriveEmail(input.email ?? "user@example.com");
-      setInfo("Google Drive connected (drive.file scope).");
+      setDriveEmail("user@example.com");
+      setInfo("Google Drive connected.");
     },
+    onCancelConnectDrive: () => setInfo(null),
     onDisconnectDrive: () => {
       setDriveConnected(false);
       setDriveEmail(null);
