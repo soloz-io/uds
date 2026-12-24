@@ -42,7 +42,7 @@ export const mockOntology = {
       "type": "cardGroup",
       "position": {
         "x": 0,
-        "y": 1300.6666666666665
+        "y": 817.3333333333333
       },
       "data": {
         "type": "cardGroup",
@@ -63,24 +63,6 @@ export const mockOntology = {
               }
             ],
             "sections": [
-              {
-                "id": "properties",
-                "label": "Properties",
-                "rows": [
-                  {
-                    "id": "com.northbean.business#id",
-                    "label": "id",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  },
-                  {
-                    "id": "com.northbean.business#name",
-                    "label": "name",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  }
-                ]
-              },
               {
                 "id": "actions",
                 "label": "Actions",
@@ -113,7 +95,7 @@ export const mockOntology = {
       "type": "cardGroup",
       "position": {
         "x": 384,
-        "y": 1276.6666666666665
+        "y": 817.3333333333333
       },
       "data": {
         "type": "cardGroup",
@@ -134,36 +116,6 @@ export const mockOntology = {
               }
             ],
             "sections": [
-              {
-                "id": "properties",
-                "label": "Properties",
-                "rows": [
-                  {
-                    "id": "com.northbean.vision#id",
-                    "label": "id",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  },
-                  {
-                    "id": "com.northbean.vision#name",
-                    "label": "name",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  },
-                  {
-                    "id": "com.northbean.vision#statement",
-                    "label": "statement",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  },
-                  {
-                    "id": "com.northbean.vision#businessId",
-                    "label": "businessId",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  }
-                ]
-              },
               {
                 "id": "actions",
                 "label": "Actions",
@@ -196,7 +148,7 @@ export const mockOntology = {
       "type": "cardGroup",
       "position": {
         "x": 768,
-        "y": 1276.6666666666665
+        "y": 817.3333333333333
       },
       "data": {
         "type": "cardGroup",
@@ -217,36 +169,6 @@ export const mockOntology = {
               }
             ],
             "sections": [
-              {
-                "id": "properties",
-                "label": "Properties",
-                "rows": [
-                  {
-                    "id": "com.northbean.mission#id",
-                    "label": "id",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  },
-                  {
-                    "id": "com.northbean.mission#name",
-                    "label": "name",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  },
-                  {
-                    "id": "com.northbean.mission#statement",
-                    "label": "statement",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  },
-                  {
-                    "id": "com.northbean.mission#visionId",
-                    "label": "visionId",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  }
-                ]
-              },
               {
                 "id": "actions",
                 "label": "Actions",
@@ -279,7 +201,7 @@ export const mockOntology = {
       "type": "cardGroup",
       "position": {
         "x": 1152,
-        "y": 1202.6666666666665
+        "y": 755.3333333333333
       },
       "data": {
         "type": "cardGroup",
@@ -300,42 +222,6 @@ export const mockOntology = {
               }
             ],
             "sections": [
-              {
-                "id": "properties",
-                "label": "Properties",
-                "rows": [
-                  {
-                    "id": "com.northbean.goal#id",
-                    "label": "id",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  },
-                  {
-                    "id": "com.northbean.goal#name",
-                    "label": "name",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  },
-                  {
-                    "id": "com.northbean.goal#level",
-                    "label": "level",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  },
-                  {
-                    "id": "com.northbean.goal#missionId",
-                    "label": "missionId",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  },
-                  {
-                    "id": "com.northbean.goal#parentGoalId",
-                    "label": "parentGoalId",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  }
-                ]
-              },
               {
                 "id": "actions",
                 "label": "Actions",
@@ -409,7 +295,7 @@ export const mockOntology = {
       "type": "cardGroup",
       "position": {
         "x": 1536,
-        "y": 1708
+        "y": 1044
       },
       "data": {
         "type": "cardGroup",
@@ -430,24 +316,6 @@ export const mockOntology = {
               }
             ],
             "sections": [
-              {
-                "id": "properties",
-                "label": "Properties",
-                "rows": [
-                  {
-                    "id": "com.northbean.capability#id",
-                    "label": "id",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  },
-                  {
-                    "id": "com.northbean.capability#name",
-                    "label": "name",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  }
-                ]
-              },
               {
                 "id": "actions",
                 "label": "Actions",
@@ -514,7 +382,7 @@ export const mockOntology = {
       "type": "cardGroup",
       "position": {
         "x": 1536,
-        "y": 2311.666666666667
+        "y": 1473.8666666666666
       },
       "data": {
         "type": "cardGroup",
@@ -538,24 +406,6 @@ export const mockOntology = {
               }
             ],
             "sections": [
-              {
-                "id": "properties",
-                "label": "Properties",
-                "rows": [
-                  {
-                    "id": "com.northbean.channel#id",
-                    "label": "id",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  },
-                  {
-                    "id": "com.northbean.channel#name",
-                    "label": "name",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  }
-                ]
-              },
               {
                 "id": "actions",
                 "label": "Actions",
@@ -604,30 +454,6 @@ export const mockOntology = {
               }
             ],
             "sections": [
-              {
-                "id": "properties",
-                "label": "Properties",
-                "rows": [
-                  {
-                    "id": "com.northbean.customerSegment#id",
-                    "label": "id",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  },
-                  {
-                    "id": "com.northbean.customerSegment#name",
-                    "label": "name",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  },
-                  {
-                    "id": "com.northbean.customerSegment#businessId",
-                    "label": "businessId",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  }
-                ]
-              },
               {
                 "id": "actions",
                 "label": "Actions",
@@ -688,30 +514,6 @@ export const mockOntology = {
             ],
             "sections": [
               {
-                "id": "properties",
-                "label": "Properties",
-                "rows": [
-                  {
-                    "id": "com.northbean.productLine#id",
-                    "label": "id",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  },
-                  {
-                    "id": "com.northbean.productLine#name",
-                    "label": "name",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  },
-                  {
-                    "id": "com.northbean.productLine#businessId",
-                    "label": "businessId",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  }
-                ]
-              },
-              {
                 "id": "actions",
                 "label": "Actions",
                 "rows": []
@@ -760,24 +562,6 @@ export const mockOntology = {
             ],
             "sections": [
               {
-                "id": "properties",
-                "label": "Properties",
-                "rows": [
-                  {
-                    "id": "com.northbean.valueProposition#id",
-                    "label": "id",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  },
-                  {
-                    "id": "com.northbean.valueProposition#name",
-                    "label": "name",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  }
-                ]
-              },
-              {
                 "id": "actions",
                 "label": "Actions",
                 "rows": []
@@ -821,7 +605,7 @@ export const mockOntology = {
       "type": "cardGroup",
       "position": {
         "x": 1536,
-        "y": 1018
+        "y": 643
       },
       "data": {
         "type": "cardGroup",
@@ -842,36 +626,6 @@ export const mockOntology = {
               }
             ],
             "sections": [
-              {
-                "id": "properties",
-                "label": "Properties",
-                "rows": [
-                  {
-                    "id": "com.northbean.hypothesis#id",
-                    "label": "id",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  },
-                  {
-                    "id": "com.northbean.hypothesis#name",
-                    "label": "name",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  },
-                  {
-                    "id": "com.northbean.hypothesis#statement",
-                    "label": "statement",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  },
-                  {
-                    "id": "com.northbean.hypothesis#goalId",
-                    "label": "goalId",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  }
-                ]
-              },
               {
                 "id": "actions",
                 "label": "Actions",
@@ -904,7 +658,7 @@ export const mockOntology = {
       "type": "cardGroup",
       "position": {
         "x": 1536,
-        "y": 26
+        "y": 38
       },
       "data": {
         "type": "cardGroup",
@@ -925,54 +679,6 @@ export const mockOntology = {
               }
             ],
             "sections": [
-              {
-                "id": "properties",
-                "label": "Properties",
-                "rows": [
-                  {
-                    "id": "com.northbean.keyResult#id",
-                    "label": "id",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  },
-                  {
-                    "id": "com.northbean.keyResult#name",
-                    "label": "name",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  },
-                  {
-                    "id": "com.northbean.keyResult#goalId",
-                    "label": "goalId",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  },
-                  {
-                    "id": "com.northbean.keyResult#metricId",
-                    "label": "metricId",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  },
-                  {
-                    "id": "com.northbean.keyResult#target",
-                    "label": "target",
-                    "caption": "double",
-                    "icon": "hexagon"
-                  },
-                  {
-                    "id": "com.northbean.keyResult#direction",
-                    "label": "direction",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  },
-                  {
-                    "id": "com.northbean.keyResult#date",
-                    "label": "date",
-                    "caption": "date",
-                    "icon": "hexagon"
-                  }
-                ]
-              },
               {
                 "id": "actions",
                 "label": "Actions",
@@ -1015,7 +721,7 @@ export const mockOntology = {
       "type": "cardGroup",
       "position": {
         "x": 1920,
-        "y": 1696
+        "y": 1056
       },
       "data": {
         "type": "cardGroup",
@@ -1036,36 +742,6 @@ export const mockOntology = {
               }
             ],
             "sections": [
-              {
-                "id": "properties",
-                "label": "Properties",
-                "rows": [
-                  {
-                    "id": "com.northbean.workflow#id",
-                    "label": "id",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  },
-                  {
-                    "id": "com.northbean.workflow#name",
-                    "label": "name",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  },
-                  {
-                    "id": "com.northbean.workflow#purpose",
-                    "label": "purpose",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  },
-                  {
-                    "id": "com.northbean.workflow#lifecycleStates",
-                    "label": "lifecycleStates",
-                    "caption": "string[]",
-                    "icon": "hexagon"
-                  }
-                ]
-              },
               {
                 "id": "actions",
                 "label": "Actions",
@@ -1125,7 +801,7 @@ export const mockOntology = {
       "type": "cardGroup",
       "position": {
         "x": 1920,
-        "y": 2615.666666666667
+        "y": 1713.8666666666666
       },
       "data": {
         "type": "cardGroup",
@@ -1146,36 +822,6 @@ export const mockOntology = {
               }
             ],
             "sections": [
-              {
-                "id": "properties",
-                "label": "Properties",
-                "rows": [
-                  {
-                    "id": "com.northbean.coffee#id",
-                    "label": "id",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  },
-                  {
-                    "id": "com.northbean.coffee#name",
-                    "label": "name",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  },
-                  {
-                    "id": "com.northbean.coffee#origin",
-                    "label": "origin",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  },
-                  {
-                    "id": "com.northbean.coffee#productLineId",
-                    "label": "productLineId",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  }
-                ]
-              },
               {
                 "id": "actions",
                 "label": "Actions",
@@ -1248,30 +894,6 @@ export const mockOntology = {
             ],
             "sections": [
               {
-                "id": "properties",
-                "label": "Properties",
-                "rows": [
-                  {
-                    "id": "com.northbean.customerAccount#id",
-                    "label": "id",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  },
-                  {
-                    "id": "com.northbean.customerAccount#name",
-                    "label": "name",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  },
-                  {
-                    "id": "com.northbean.customerAccount#segmentId",
-                    "label": "segmentId",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  }
-                ]
-              },
-              {
                 "id": "actions",
                 "label": "Actions",
                 "rows": [
@@ -1304,7 +926,7 @@ export const mockOntology = {
       "type": "cardGroup",
       "position": {
         "x": 1920,
-        "y": 1284
+        "y": 816
       },
       "data": {
         "type": "cardGroup",
@@ -1325,48 +947,6 @@ export const mockOntology = {
               }
             ],
             "sections": [
-              {
-                "id": "properties",
-                "label": "Properties",
-                "rows": [
-                  {
-                    "id": "com.northbean.successCriterion#id",
-                    "label": "id",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  },
-                  {
-                    "id": "com.northbean.successCriterion#name",
-                    "label": "name",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  },
-                  {
-                    "id": "com.northbean.successCriterion#hypothesisId",
-                    "label": "hypothesisId",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  },
-                  {
-                    "id": "com.northbean.successCriterion#metricId",
-                    "label": "metricId",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  },
-                  {
-                    "id": "com.northbean.successCriterion#direction",
-                    "label": "direction",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  },
-                  {
-                    "id": "com.northbean.successCriterion#threshold",
-                    "label": "threshold",
-                    "caption": "double",
-                    "icon": "hexagon"
-                  }
-                ]
-              },
               {
                 "id": "actions",
                 "label": "Actions",
@@ -1399,7 +979,7 @@ export const mockOntology = {
       "type": "cardGroup",
       "position": {
         "x": 1920,
-        "y": 536
+        "y": 364
       },
       "data": {
         "type": "cardGroup",
@@ -1420,36 +1000,6 @@ export const mockOntology = {
               }
             ],
             "sections": [
-              {
-                "id": "properties",
-                "label": "Properties",
-                "rows": [
-                  {
-                    "id": "com.northbean.experiment#id",
-                    "label": "id",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  },
-                  {
-                    "id": "com.northbean.experiment#name",
-                    "label": "name",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  },
-                  {
-                    "id": "com.northbean.experiment#hypothesisId",
-                    "label": "hypothesisId",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  },
-                  {
-                    "id": "com.northbean.experiment#windowDays",
-                    "label": "windowDays",
-                    "caption": "integer",
-                    "icon": "hexagon"
-                  }
-                ]
-              },
               {
                 "id": "actions",
                 "label": "Actions",
@@ -1493,48 +1043,6 @@ export const mockOntology = {
               }
             ],
             "sections": [
-              {
-                "id": "properties",
-                "label": "Properties",
-                "rows": [
-                  {
-                    "id": "com.northbean.inputLimit#id",
-                    "label": "id",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  },
-                  {
-                    "id": "com.northbean.inputLimit#name",
-                    "label": "name",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  },
-                  {
-                    "id": "com.northbean.inputLimit#experimentId",
-                    "label": "experimentId",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  },
-                  {
-                    "id": "com.northbean.inputLimit#metricId",
-                    "label": "metricId",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  },
-                  {
-                    "id": "com.northbean.inputLimit#limit",
-                    "label": "limit",
-                    "caption": "double",
-                    "icon": "hexagon"
-                  },
-                  {
-                    "id": "com.northbean.inputLimit#direction",
-                    "label": "direction",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  }
-                ]
-              },
               {
                 "id": "actions",
                 "label": "Actions",
@@ -1588,48 +1096,6 @@ export const mockOntology = {
               }
             ],
             "sections": [
-              {
-                "id": "properties",
-                "label": "Properties",
-                "rows": [
-                  {
-                    "id": "com.northbean.metric#id",
-                    "label": "id",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  },
-                  {
-                    "id": "com.northbean.metric#name",
-                    "label": "name",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  },
-                  {
-                    "id": "com.northbean.metric#unit",
-                    "label": "unit",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  },
-                  {
-                    "id": "com.northbean.metric#keyValueArea",
-                    "label": "keyValueArea",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  },
-                  {
-                    "id": "com.northbean.metric#category",
-                    "label": "category",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  },
-                  {
-                    "id": "com.northbean.metric#businessId",
-                    "label": "businessId",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  }
-                ]
-              },
               {
                 "id": "actions",
                 "label": "Actions",
@@ -1708,7 +1174,7 @@ export const mockOntology = {
       "type": "cardGroup",
       "position": {
         "x": 2304,
-        "y": 1894
+        "y": 1235
       },
       "data": {
         "type": "cardGroup",
@@ -1733,36 +1199,6 @@ export const mockOntology = {
               }
             ],
             "sections": [
-              {
-                "id": "properties",
-                "label": "Properties",
-                "rows": [
-                  {
-                    "id": "com.northbean.refund#id",
-                    "label": "id",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  },
-                  {
-                    "id": "com.northbean.refund#name",
-                    "label": "name",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  },
-                  {
-                    "id": "com.northbean.refund#orderId",
-                    "label": "orderId",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  },
-                  {
-                    "id": "com.northbean.refund#amount",
-                    "label": "amount",
-                    "caption": "double",
-                    "icon": "hexagon"
-                  }
-                ]
-              },
               {
                 "id": "actions",
                 "label": "Actions",
@@ -1813,36 +1249,6 @@ export const mockOntology = {
             ],
             "sections": [
               {
-                "id": "properties",
-                "label": "Properties",
-                "rows": [
-                  {
-                    "id": "com.northbean.shipment#id",
-                    "label": "id",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  },
-                  {
-                    "id": "com.northbean.shipment#name",
-                    "label": "name",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  },
-                  {
-                    "id": "com.northbean.shipment#orderId",
-                    "label": "orderId",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  },
-                  {
-                    "id": "com.northbean.shipment#carrier",
-                    "label": "carrier",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  }
-                ]
-              },
-              {
                 "id": "actions",
                 "label": "Actions",
                 "rows": []
@@ -1868,7 +1274,7 @@ export const mockOntology = {
       "type": "cardGroup",
       "position": {
         "x": 2304,
-        "y": 2552
+        "y": 1686.5333333333333
       },
       "data": {
         "type": "cardGroup",
@@ -1897,42 +1303,6 @@ export const mockOntology = {
               }
             ],
             "sections": [
-              {
-                "id": "properties",
-                "label": "Properties",
-                "rows": [
-                  {
-                    "id": "com.northbean.subscription#id",
-                    "label": "id",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  },
-                  {
-                    "id": "com.northbean.subscription#name",
-                    "label": "name",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  },
-                  {
-                    "id": "com.northbean.subscription#accountId",
-                    "label": "accountId",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  },
-                  {
-                    "id": "com.northbean.subscription#coffeeId",
-                    "label": "coffeeId",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  },
-                  {
-                    "id": "com.northbean.subscription#cadence",
-                    "label": "cadence",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  }
-                ]
-              },
               {
                 "id": "actions",
                 "label": "Actions",
@@ -1980,7 +1350,7 @@ export const mockOntology = {
       "type": "cardGroup",
       "position": {
         "x": 2304,
-        "y": 1118
+        "y": 659
       },
       "data": {
         "type": "cardGroup",
@@ -2005,36 +1375,6 @@ export const mockOntology = {
               }
             ],
             "sections": [
-              {
-                "id": "properties",
-                "label": "Properties",
-                "rows": [
-                  {
-                    "id": "com.northbean.order#id",
-                    "label": "id",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  },
-                  {
-                    "id": "com.northbean.order#name",
-                    "label": "name",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  },
-                  {
-                    "id": "com.northbean.order#subscriptionId",
-                    "label": "subscriptionId",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  },
-                  {
-                    "id": "com.northbean.order#total",
-                    "label": "total",
-                    "caption": "double",
-                    "icon": "hexagon"
-                  }
-                ]
-              },
               {
                 "id": "actions",
                 "label": "Actions",
@@ -2080,7 +1420,7 @@ export const mockOntology = {
       "type": "cardGroup",
       "position": {
         "x": 2304,
-        "y": 1506
+        "y": 923
       },
       "data": {
         "type": "cardGroup",
@@ -2101,24 +1441,6 @@ export const mockOntology = {
               }
             ],
             "sections": [
-              {
-                "id": "properties",
-                "label": "Properties",
-                "rows": [
-                  {
-                    "id": "com.northbean.businessEvent#id",
-                    "label": "id",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  },
-                  {
-                    "id": "com.northbean.businessEvent#name",
-                    "label": "name",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  }
-                ]
-              },
               {
                 "id": "actions",
                 "label": "Actions",
@@ -2166,7 +1488,7 @@ export const mockOntology = {
       "type": "cardGroup",
       "position": {
         "x": 2304,
-        "y": 2988
+        "y": 1974.5333333333333
       },
       "data": {
         "type": "cardGroup",
@@ -2187,30 +1509,6 @@ export const mockOntology = {
               }
             ],
             "sections": [
-              {
-                "id": "properties",
-                "label": "Properties",
-                "rows": [
-                  {
-                    "id": "com.northbean.actor#id",
-                    "label": "id",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  },
-                  {
-                    "id": "com.northbean.actor#name",
-                    "label": "name",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  },
-                  {
-                    "id": "com.northbean.actor#responsibility",
-                    "label": "responsibility",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  }
-                ]
-              },
               {
                 "id": "actions",
                 "label": "Actions",
@@ -2258,7 +1556,7 @@ export const mockOntology = {
       "type": "cardGroup",
       "position": {
         "x": 0,
-        "y": 3783.666666666667
+        "y": 2593.866666666667
       },
       "data": {
         "type": "cardGroup",
@@ -2279,30 +1577,6 @@ export const mockOntology = {
               }
             ],
             "sections": [
-              {
-                "id": "properties",
-                "label": "Properties",
-                "rows": [
-                  {
-                    "id": "com.northbean.role#id",
-                    "label": "id",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  },
-                  {
-                    "id": "com.northbean.role#name",
-                    "label": "name",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  },
-                  {
-                    "id": "com.northbean.role#key",
-                    "label": "key",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  }
-                ]
-              },
               {
                 "id": "actions",
                 "label": "Actions",
@@ -2554,7 +1828,7 @@ export const mockOntology = {
       "source": "objects-1",
       "target": "objects-2",
       "sourceHandle": "com.northbean.customerSegment:out",
-      "targetHandle": "com.northbean.customerAccount#segmentId:in",
+      "targetHandle": "com.northbean.customerAccount:in",
       "type": "association",
       "data": {
         "role": "hierarchy",
@@ -2593,7 +1867,7 @@ export const mockOntology = {
       "source": "objects-1",
       "target": "objects-2",
       "sourceHandle": "com.northbean.productLine:out",
-      "targetHandle": "com.northbean.coffee#productLineId:in",
+      "targetHandle": "com.northbean.coffee:in",
       "type": "association",
       "data": {
         "role": "hierarchy",
@@ -2619,7 +1893,7 @@ export const mockOntology = {
       "source": "ebm-metrics",
       "target": "ebm-success-criteria",
       "sourceHandle": "com.northbean.metric:out",
-      "targetHandle": "com.northbean.successCriterion#metricId:in",
+      "targetHandle": "com.northbean.successCriterion:in",
       "type": "association",
       "data": {
         "role": "measures",
@@ -2632,7 +1906,7 @@ export const mockOntology = {
       "source": "ebm-hypotheses",
       "target": "ebm-success-criteria",
       "sourceHandle": "com.northbean.hypothesis:out",
-      "targetHandle": "com.northbean.successCriterion#hypothesisId:in",
+      "targetHandle": "com.northbean.successCriterion:in",
       "type": "association",
       "data": {
         "role": "measures",
@@ -2645,7 +1919,7 @@ export const mockOntology = {
       "source": "ebm-hypotheses",
       "target": "ebm-experiments",
       "sourceHandle": "com.northbean.hypothesis:out",
-      "targetHandle": "com.northbean.experiment#hypothesisId:in",
+      "targetHandle": "com.northbean.experiment:in",
       "type": "association",
       "data": {
         "role": "tests",
@@ -2671,7 +1945,7 @@ export const mockOntology = {
       "source": "ebm-goals",
       "target": "ebm-goals",
       "sourceHandle": "com.northbean.goal:out",
-      "targetHandle": "com.northbean.goal#parentGoalId:in",
+      "targetHandle": "com.northbean.goal:in",
       "type": "association",
       "data": {
         "role": "hierarchy",
@@ -2684,7 +1958,7 @@ export const mockOntology = {
       "source": "mission",
       "target": "ebm-goals",
       "sourceHandle": "com.northbean.mission:out",
-      "targetHandle": "com.northbean.goal#missionId:in",
+      "targetHandle": "com.northbean.goal:in",
       "type": "association",
       "data": {
         "role": "hierarchy",
@@ -2710,7 +1984,7 @@ export const mockOntology = {
       "source": "ebm-goals",
       "target": "ebm-hypotheses",
       "sourceHandle": "com.northbean.goal:out",
-      "targetHandle": "com.northbean.hypothesis#goalId:in",
+      "targetHandle": "com.northbean.hypothesis:in",
       "type": "association",
       "data": {
         "role": "hierarchy",
@@ -2723,7 +1997,7 @@ export const mockOntology = {
       "source": "ebm-metrics",
       "target": "targets",
       "sourceHandle": "com.northbean.metric:out",
-      "targetHandle": "com.northbean.keyResult#metricId:in",
+      "targetHandle": "com.northbean.keyResult:in",
       "type": "association",
       "data": {
         "role": "measures",
@@ -2736,7 +2010,7 @@ export const mockOntology = {
       "source": "ebm-goals",
       "target": "targets",
       "sourceHandle": "com.northbean.goal:out",
-      "targetHandle": "com.northbean.keyResult#goalId:in",
+      "targetHandle": "com.northbean.keyResult:in",
       "type": "association",
       "data": {
         "role": "measures",
@@ -2749,7 +2023,7 @@ export const mockOntology = {
       "source": "ebm-metrics",
       "target": "ebm-experiments",
       "sourceHandle": "com.northbean.metric:out",
-      "targetHandle": "com.northbean.inputLimit#metricId:in",
+      "targetHandle": "com.northbean.inputLimit:in",
       "type": "association",
       "data": {
         "role": "constrains",
@@ -2762,7 +2036,7 @@ export const mockOntology = {
       "source": "ebm-experiments",
       "target": "ebm-experiments",
       "sourceHandle": "com.northbean.experiment:out",
-      "targetHandle": "com.northbean.inputLimit#experimentId:in",
+      "targetHandle": "com.northbean.inputLimit:in",
       "type": "association",
       "data": {
         "role": "constrains",
@@ -2775,7 +2049,7 @@ export const mockOntology = {
       "source": "business",
       "target": "ebm-metrics",
       "sourceHandle": "com.northbean.business:out",
-      "targetHandle": "com.northbean.metric#businessId:in",
+      "targetHandle": "com.northbean.metric:in",
       "type": "association",
       "data": {
         "role": "ownership",
@@ -2792,7 +2066,7 @@ export const mockOntology = {
       "source": "vision",
       "target": "mission",
       "sourceHandle": "com.northbean.vision:out",
-      "targetHandle": "com.northbean.mission#visionId:in",
+      "targetHandle": "com.northbean.mission:in",
       "type": "association",
       "data": {
         "role": "hierarchy",
@@ -2805,7 +2079,7 @@ export const mockOntology = {
       "source": "objects-3",
       "target": "objects-4",
       "sourceHandle": "com.northbean.subscription:out",
-      "targetHandle": "com.northbean.order#subscriptionId:in",
+      "targetHandle": "com.northbean.order:in",
       "type": "association",
       "data": {
         "role": "hierarchy",
@@ -2818,7 +2092,7 @@ export const mockOntology = {
       "source": "business",
       "target": "objects-1",
       "sourceHandle": "com.northbean.business:out",
-      "targetHandle": "com.northbean.productLine#businessId:in",
+      "targetHandle": "com.northbean.productLine:in",
       "type": "association",
       "data": {
         "role": "ownership",
@@ -2835,7 +2109,7 @@ export const mockOntology = {
       "source": "objects-4",
       "target": "objects-5",
       "sourceHandle": "com.northbean.order:out",
-      "targetHandle": "com.northbean.refund#orderId:in",
+      "targetHandle": "com.northbean.refund:in",
       "type": "association",
       "data": {
         "role": "hierarchy",
@@ -2861,7 +2135,7 @@ export const mockOntology = {
       "source": "business",
       "target": "objects-1",
       "sourceHandle": "com.northbean.business:out",
-      "targetHandle": "com.northbean.customerSegment#businessId:in",
+      "targetHandle": "com.northbean.customerSegment:in",
       "type": "association",
       "data": {
         "role": "ownership",
@@ -2878,7 +2152,7 @@ export const mockOntology = {
       "source": "objects-4",
       "target": "objects-5",
       "sourceHandle": "com.northbean.order:out",
-      "targetHandle": "com.northbean.shipment#orderId:in",
+      "targetHandle": "com.northbean.shipment:in",
       "type": "association",
       "data": {
         "role": "hierarchy",
@@ -2891,7 +2165,7 @@ export const mockOntology = {
       "source": "objects-2",
       "target": "objects-3",
       "sourceHandle": "com.northbean.customerAccount:out",
-      "targetHandle": "com.northbean.subscription#accountId:in",
+      "targetHandle": "com.northbean.subscription:in",
       "type": "association",
       "data": {
         "role": "hierarchy",
@@ -2904,7 +2178,7 @@ export const mockOntology = {
       "source": "objects-2",
       "target": "objects-3",
       "sourceHandle": "com.northbean.coffee:out",
-      "targetHandle": "com.northbean.subscription#coffeeId:in",
+      "targetHandle": "com.northbean.subscription:in",
       "type": "association",
       "data": {
         "role": "supports",
@@ -2917,7 +2191,7 @@ export const mockOntology = {
       "source": "business",
       "target": "vision",
       "sourceHandle": "com.northbean.business:out",
-      "targetHandle": "com.northbean.vision#businessId:in",
+      "targetHandle": "com.northbean.vision:in",
       "type": "association",
       "data": {
         "role": "hierarchy",
@@ -4962,19 +4236,22 @@ export const mockInspections: Record<string, TwinInspection> = {
             "id": "r6",
             "name": "id",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           },
           {
             "id": "r7",
             "name": "name",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           },
           {
             "id": "r8",
             "name": "responsibility",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           }
         ]
       },
@@ -5021,156 +4298,6 @@ export const mockInspections: Record<string, TwinInspection> = {
         },
         "nodeId": "actors",
         "rowId": "actor-support-lead"
-      },
-      "r6": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "actors",
-        "rowId": "com.northbean.actor#id"
-      },
-      "r7": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "actors",
-        "rowId": "com.northbean.actor#name"
-      },
-      "r8": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "actors",
-        "rowId": "com.northbean.actor#responsibility"
-      }
-    }
-  },
-  "ontology|actors|com.northbean.actor#id": {
-    "title": "id",
-    "description": "Property of Actor",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Actor",
-            "icon": "user"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "actors",
-        "rowId": "com.northbean.actor"
-      }
-    }
-  },
-  "ontology|actors|com.northbean.actor#name": {
-    "title": "name",
-    "description": "Property of Actor",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Actor",
-            "icon": "user"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "actors",
-        "rowId": "com.northbean.actor"
-      }
-    }
-  },
-  "ontology|actors|com.northbean.actor#responsibility": {
-    "title": "responsibility",
-    "description": "Property of Actor",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Actor",
-            "icon": "user"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "actors",
-        "rowId": "com.northbean.actor"
       }
     }
   },
@@ -5675,13 +4802,15 @@ export const mockInspections: Record<string, TwinInspection> = {
             "id": "r7",
             "name": "id",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           },
           {
             "id": "r8",
             "name": "name",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           }
         ]
       },
@@ -5735,106 +4864,6 @@ export const mockInspections: Record<string, TwinInspection> = {
         },
         "nodeId": "business",
         "rowId": "northbean"
-      },
-      "r7": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "business",
-        "rowId": "com.northbean.business#id"
-      },
-      "r8": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "business",
-        "rowId": "com.northbean.business#name"
-      }
-    }
-  },
-  "ontology|business|com.northbean.business#id": {
-    "title": "id",
-    "description": "Property of Business",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Business",
-            "icon": "landmark"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "business",
-        "rowId": "com.northbean.business"
-      }
-    }
-  },
-  "ontology|business|com.northbean.business#name": {
-    "title": "name",
-    "description": "Property of Business",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Business",
-            "icon": "landmark"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "business",
-        "rowId": "com.northbean.business"
       }
     }
   },
@@ -6101,13 +5130,15 @@ export const mockInspections: Record<string, TwinInspection> = {
             "id": "r6",
             "name": "id",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           },
           {
             "id": "r7",
             "name": "name",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           }
         ]
       },
@@ -6154,106 +5185,6 @@ export const mockInspections: Record<string, TwinInspection> = {
         },
         "nodeId": "events",
         "rowId": "evt-subscription-started"
-      },
-      "r6": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "events",
-        "rowId": "com.northbean.businessEvent#id"
-      },
-      "r7": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "events",
-        "rowId": "com.northbean.businessEvent#name"
-      }
-    }
-  },
-  "ontology|events|com.northbean.businessEvent#id": {
-    "title": "id",
-    "description": "Property of Business Event",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Business Event",
-            "icon": "activity"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "events",
-        "rowId": "com.northbean.businessEvent"
-      }
-    }
-  },
-  "ontology|events|com.northbean.businessEvent#name": {
-    "title": "name",
-    "description": "Property of Business Event",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Business Event",
-            "icon": "activity"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "events",
-        "rowId": "com.northbean.businessEvent"
       }
     }
   },
@@ -6684,13 +5615,15 @@ export const mockInspections: Record<string, TwinInspection> = {
             "id": "r9",
             "name": "id",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           },
           {
             "id": "r10",
             "name": "name",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           }
         ]
       },
@@ -6758,106 +5691,6 @@ export const mockInspections: Record<string, TwinInspection> = {
         },
         "nodeId": "capabilities",
         "rowId": "cap-support"
-      },
-      "r9": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "capabilities",
-        "rowId": "com.northbean.capability#id"
-      },
-      "r10": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "capabilities",
-        "rowId": "com.northbean.capability#name"
-      }
-    }
-  },
-  "ontology|capabilities|com.northbean.capability#id": {
-    "title": "id",
-    "description": "Property of Capability",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Capability",
-            "icon": "zap"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "capabilities",
-        "rowId": "com.northbean.capability"
-      }
-    }
-  },
-  "ontology|capabilities|com.northbean.capability#name": {
-    "title": "name",
-    "description": "Property of Capability",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Capability",
-            "icon": "zap"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "capabilities",
-        "rowId": "com.northbean.capability"
       }
     }
   },
@@ -7448,13 +6281,15 @@ export const mockInspections: Record<string, TwinInspection> = {
             "id": "r5",
             "name": "id",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           },
           {
             "id": "r6",
             "name": "name",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           }
         ]
       },
@@ -7500,106 +6335,6 @@ export const mockInspections: Record<string, TwinInspection> = {
         },
         "nodeId": "objects-1",
         "rowId": "channel-web"
-      },
-      "r5": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "objects-1",
-        "rowId": "com.northbean.channel#id"
-      },
-      "r6": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "objects-1",
-        "rowId": "com.northbean.channel#name"
-      }
-    }
-  },
-  "ontology|objects-1|com.northbean.channel#id": {
-    "title": "id",
-    "description": "Property of Channel",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Channel",
-            "icon": "box"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "objects-1",
-        "rowId": "com.northbean.channel"
-      }
-    }
-  },
-  "ontology|objects-1|com.northbean.channel#name": {
-    "title": "name",
-    "description": "Property of Channel",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Channel",
-            "icon": "box"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "objects-1",
-        "rowId": "com.northbean.channel"
       }
     }
   },
@@ -7890,25 +6625,29 @@ export const mockInspections: Record<string, TwinInspection> = {
             "id": "r10",
             "name": "id",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           },
           {
             "id": "r11",
             "name": "name",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           },
           {
             "id": "r12",
             "name": "origin",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           },
           {
             "id": "r13",
             "name": "productLineId",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           }
         ]
       },
@@ -7983,226 +6722,6 @@ export const mockInspections: Record<string, TwinInspection> = {
         },
         "nodeId": "objects-2",
         "rowId": "coffee-house"
-      },
-      "r10": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "objects-2",
-        "rowId": "com.northbean.coffee#id"
-      },
-      "r11": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "objects-2",
-        "rowId": "com.northbean.coffee#name"
-      },
-      "r12": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "objects-2",
-        "rowId": "com.northbean.coffee#origin"
-      },
-      "r13": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "objects-2",
-        "rowId": "com.northbean.coffee#productLineId"
-      }
-    }
-  },
-  "ontology|objects-2|com.northbean.coffee#id": {
-    "title": "id",
-    "description": "Property of Coffee",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Coffee",
-            "icon": "box"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "objects-2",
-        "rowId": "com.northbean.coffee"
-      }
-    }
-  },
-  "ontology|objects-2|com.northbean.coffee#name": {
-    "title": "name",
-    "description": "Property of Coffee",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Coffee",
-            "icon": "box"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "objects-2",
-        "rowId": "com.northbean.coffee"
-      }
-    }
-  },
-  "ontology|objects-2|com.northbean.coffee#origin": {
-    "title": "origin",
-    "description": "Property of Coffee",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Coffee",
-            "icon": "box"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "objects-2",
-        "rowId": "com.northbean.coffee"
-      }
-    }
-  },
-  "ontology|objects-2|com.northbean.coffee#productLineId": {
-    "title": "productLineId",
-    "description": "Property of Coffee",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Coffee",
-            "icon": "box"
-          }
-        ]
-      },
-      {
-        "id": "g2",
-        "title": "Links",
-        "icon": "link",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r2",
-            "name": "coffeeInLine → Product Line",
-            "icon": "link"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "objects-2",
-        "rowId": "com.northbean.coffee"
-      },
-      "r2": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "objects-1",
-        "rowId": "com.northbean.productLine"
       }
     }
   },
@@ -8821,19 +7340,22 @@ export const mockInspections: Record<string, TwinInspection> = {
             "id": "r6",
             "name": "id",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           },
           {
             "id": "r7",
             "name": "name",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           },
           {
             "id": "r8",
             "name": "segmentId",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           }
         ]
       }
@@ -8859,176 +7381,6 @@ export const mockInspections: Record<string, TwinInspection> = {
         },
         "nodeId": "objects-3",
         "rowId": "com.northbean.subscription"
-      },
-      "r6": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "objects-2",
-        "rowId": "com.northbean.customerAccount#id"
-      },
-      "r7": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "objects-2",
-        "rowId": "com.northbean.customerAccount#name"
-      },
-      "r8": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "objects-2",
-        "rowId": "com.northbean.customerAccount#segmentId"
-      }
-    }
-  },
-  "ontology|objects-2|com.northbean.customerAccount#id": {
-    "title": "id",
-    "description": "Property of Customer Account",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Customer Account",
-            "icon": "box"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "objects-2",
-        "rowId": "com.northbean.customerAccount"
-      }
-    }
-  },
-  "ontology|objects-2|com.northbean.customerAccount#name": {
-    "title": "name",
-    "description": "Property of Customer Account",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Customer Account",
-            "icon": "box"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "objects-2",
-        "rowId": "com.northbean.customerAccount"
-      }
-    }
-  },
-  "ontology|objects-2|com.northbean.customerAccount#segmentId": {
-    "title": "segmentId",
-    "description": "Property of Customer Account",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Customer Account",
-            "icon": "box"
-          }
-        ]
-      },
-      {
-        "id": "g2",
-        "title": "Links",
-        "icon": "link",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r2",
-            "name": "accountInSegment → Customer Segment",
-            "icon": "link"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "objects-2",
-        "rowId": "com.northbean.customerAccount"
-      },
-      "r2": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "objects-1",
-        "rowId": "com.northbean.customerSegment"
       }
     }
   },
@@ -9211,19 +7563,22 @@ export const mockInspections: Record<string, TwinInspection> = {
             "id": "r9",
             "name": "id",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           },
           {
             "id": "r10",
             "name": "name",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           },
           {
             "id": "r11",
             "name": "businessId",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           }
         ]
       },
@@ -9291,176 +7646,6 @@ export const mockInspections: Record<string, TwinInspection> = {
         },
         "nodeId": "objects-1",
         "rowId": "seg-offices"
-      },
-      "r9": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "objects-1",
-        "rowId": "com.northbean.customerSegment#id"
-      },
-      "r10": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "objects-1",
-        "rowId": "com.northbean.customerSegment#name"
-      },
-      "r11": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "objects-1",
-        "rowId": "com.northbean.customerSegment#businessId"
-      }
-    }
-  },
-  "ontology|objects-1|com.northbean.customerSegment#id": {
-    "title": "id",
-    "description": "Property of Customer Segment",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Customer Segment",
-            "icon": "box"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "objects-1",
-        "rowId": "com.northbean.customerSegment"
-      }
-    }
-  },
-  "ontology|objects-1|com.northbean.customerSegment#name": {
-    "title": "name",
-    "description": "Property of Customer Segment",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Customer Segment",
-            "icon": "box"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "objects-1",
-        "rowId": "com.northbean.customerSegment"
-      }
-    }
-  },
-  "ontology|objects-1|com.northbean.customerSegment#businessId": {
-    "title": "businessId",
-    "description": "Property of Customer Segment",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Customer Segment",
-            "icon": "box"
-          }
-        ]
-      },
-      {
-        "id": "g2",
-        "title": "Links",
-        "icon": "link",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r2",
-            "name": "segmentOfBusiness → Business",
-            "icon": "link"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "objects-1",
-        "rowId": "com.northbean.customerSegment"
-      },
-      "r2": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "business",
-        "rowId": "com.northbean.business"
       }
     }
   },
@@ -9883,25 +8068,29 @@ export const mockInspections: Record<string, TwinInspection> = {
             "id": "r6",
             "name": "id",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           },
           {
             "id": "r7",
             "name": "name",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           },
           {
             "id": "r8",
             "name": "hypothesisId",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           },
           {
             "id": "r9",
             "name": "windowDays",
             "description": "integer",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           }
         ]
       },
@@ -9948,226 +8137,6 @@ export const mockInspections: Record<string, TwinInspection> = {
         },
         "nodeId": "ebm-experiments",
         "rowId": "exp-skip-reminder"
-      },
-      "r6": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "ebm-experiments",
-        "rowId": "com.northbean.experiment#id"
-      },
-      "r7": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "ebm-experiments",
-        "rowId": "com.northbean.experiment#name"
-      },
-      "r8": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "ebm-experiments",
-        "rowId": "com.northbean.experiment#hypothesisId"
-      },
-      "r9": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "ebm-experiments",
-        "rowId": "com.northbean.experiment#windowDays"
-      }
-    }
-  },
-  "ontology|ebm-experiments|com.northbean.experiment#id": {
-    "title": "id",
-    "description": "Property of Experiment",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Experiment",
-            "icon": "refresh-cw"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "ebm-experiments",
-        "rowId": "com.northbean.experiment"
-      }
-    }
-  },
-  "ontology|ebm-experiments|com.northbean.experiment#name": {
-    "title": "name",
-    "description": "Property of Experiment",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Experiment",
-            "icon": "refresh-cw"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "ebm-experiments",
-        "rowId": "com.northbean.experiment"
-      }
-    }
-  },
-  "ontology|ebm-experiments|com.northbean.experiment#hypothesisId": {
-    "title": "hypothesisId",
-    "description": "Property of Experiment",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Experiment",
-            "icon": "refresh-cw"
-          }
-        ]
-      },
-      {
-        "id": "g2",
-        "title": "Links",
-        "icon": "link",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r2",
-            "name": "experimentOfHypothesis → Hypothesis",
-            "icon": "link"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "ebm-experiments",
-        "rowId": "com.northbean.experiment"
-      },
-      "r2": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "ebm-hypotheses",
-        "rowId": "com.northbean.hypothesis"
-      }
-    }
-  },
-  "ontology|ebm-experiments|com.northbean.experiment#windowDays": {
-    "title": "windowDays",
-    "description": "Property of Experiment",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "integer",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Experiment",
-            "icon": "refresh-cw"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "ebm-experiments",
-        "rowId": "com.northbean.experiment"
       }
     }
   },
@@ -10407,31 +8376,36 @@ export const mockInspections: Record<string, TwinInspection> = {
             "id": "r11",
             "name": "id",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           },
           {
             "id": "r12",
             "name": "name",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           },
           {
             "id": "r13",
             "name": "level (Goal Level)",
             "description": "string · EBM orders goals in a chain from aspirational Vision and Mission down through Strategic, Intermediate, and Immediate Tactical Goals tested empirically.",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           },
           {
             "id": "r14",
             "name": "missionId",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           },
           {
             "id": "r15",
             "name": "parentGoalId",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           }
         ]
       },
@@ -10513,325 +8487,6 @@ export const mockInspections: Record<string, TwinInspection> = {
         },
         "nodeId": "ebm-goals",
         "rowId": "goal-recurring-revenue"
-      },
-      "r11": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "ebm-goals",
-        "rowId": "com.northbean.goal#id"
-      },
-      "r12": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "ebm-goals",
-        "rowId": "com.northbean.goal#name"
-      },
-      "r13": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "ebm-goals",
-        "rowId": "com.northbean.goal#level"
-      },
-      "r14": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "ebm-goals",
-        "rowId": "com.northbean.goal#missionId"
-      },
-      "r15": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "ebm-goals",
-        "rowId": "com.northbean.goal#parentGoalId"
-      }
-    }
-  },
-  "ontology|ebm-goals|com.northbean.goal#id": {
-    "title": "id",
-    "description": "Property of Goal",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Goal",
-            "icon": "trending-up"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "ebm-goals",
-        "rowId": "com.northbean.goal"
-      }
-    }
-  },
-  "ontology|ebm-goals|com.northbean.goal#name": {
-    "title": "name",
-    "description": "Property of Goal",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Goal",
-            "icon": "trending-up"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "ebm-goals",
-        "rowId": "com.northbean.goal"
-      }
-    }
-  },
-  "ontology|ebm-goals|com.northbean.goal#level": {
-    "title": "level",
-    "description": "EBM orders goals in a chain from aspirational Vision and Mission down through Strategic, Intermediate, and Immediate Tactical Goals tested empirically.",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Goal",
-            "icon": "trending-up"
-          }
-        ]
-      },
-      {
-        "id": "g2",
-        "title": "Goal Level",
-        "icon": "tag",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r2",
-            "name": "Strategic (strategic)",
-            "description": "Important things the organization feels it needs to achieve to realize its Mission and Vision; far away with high uncertainty, pursued empirically through Intermediate Goals.",
-            "icon": "tag",
-            "clickable": false
-          },
-          {
-            "id": "r3",
-            "name": "Intermediate (intermediate)",
-            "description": "Measurable achievements whose attainment indicates the organization is on the path toward a Strategic Goal.",
-            "icon": "tag",
-            "clickable": false
-          },
-          {
-            "id": "r4",
-            "name": "Immediate Tactical (immediateTactical)",
-            "description": "The near-term focus of improvement efforts that guides hypotheses and experiments toward an Intermediate Goal.",
-            "icon": "tag",
-            "clickable": false
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "ebm-goals",
-        "rowId": "com.northbean.goal"
-      }
-    }
-  },
-  "ontology|ebm-goals|com.northbean.goal#missionId": {
-    "title": "missionId",
-    "description": "Property of Goal",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Goal",
-            "icon": "trending-up"
-          }
-        ]
-      },
-      {
-        "id": "g2",
-        "title": "Links",
-        "icon": "link",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r2",
-            "name": "goalServesMission → Mission",
-            "icon": "link"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "ebm-goals",
-        "rowId": "com.northbean.goal"
-      },
-      "r2": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "mission",
-        "rowId": "com.northbean.mission"
-      }
-    }
-  },
-  "ontology|ebm-goals|com.northbean.goal#parentGoalId": {
-    "title": "parentGoalId",
-    "description": "Property of Goal",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Goal",
-            "icon": "trending-up"
-          }
-        ]
-      },
-      {
-        "id": "g2",
-        "title": "Links",
-        "icon": "link",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r2",
-            "name": "goalServesGoal → Goal",
-            "icon": "link"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "ebm-goals",
-        "rowId": "com.northbean.goal"
-      },
-      "r2": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "ebm-goals",
-        "rowId": "com.northbean.goal"
       }
     }
   },
@@ -11359,25 +9014,29 @@ export const mockInspections: Record<string, TwinInspection> = {
             "id": "r6",
             "name": "id",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           },
           {
             "id": "r7",
             "name": "name",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           },
           {
             "id": "r8",
             "name": "statement",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           },
           {
             "id": "r9",
             "name": "goalId",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           }
         ]
       },
@@ -11424,226 +9083,6 @@ export const mockInspections: Record<string, TwinInspection> = {
         },
         "nodeId": "ebm-hypotheses",
         "rowId": "hyp-skip-reminder"
-      },
-      "r6": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "ebm-hypotheses",
-        "rowId": "com.northbean.hypothesis#id"
-      },
-      "r7": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "ebm-hypotheses",
-        "rowId": "com.northbean.hypothesis#name"
-      },
-      "r8": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "ebm-hypotheses",
-        "rowId": "com.northbean.hypothesis#statement"
-      },
-      "r9": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "ebm-hypotheses",
-        "rowId": "com.northbean.hypothesis#goalId"
-      }
-    }
-  },
-  "ontology|ebm-hypotheses|com.northbean.hypothesis#id": {
-    "title": "id",
-    "description": "Property of Hypothesis",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Hypothesis",
-            "icon": "message-square"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "ebm-hypotheses",
-        "rowId": "com.northbean.hypothesis"
-      }
-    }
-  },
-  "ontology|ebm-hypotheses|com.northbean.hypothesis#name": {
-    "title": "name",
-    "description": "Property of Hypothesis",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Hypothesis",
-            "icon": "message-square"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "ebm-hypotheses",
-        "rowId": "com.northbean.hypothesis"
-      }
-    }
-  },
-  "ontology|ebm-hypotheses|com.northbean.hypothesis#statement": {
-    "title": "statement",
-    "description": "Property of Hypothesis",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Hypothesis",
-            "icon": "message-square"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "ebm-hypotheses",
-        "rowId": "com.northbean.hypothesis"
-      }
-    }
-  },
-  "ontology|ebm-hypotheses|com.northbean.hypothesis#goalId": {
-    "title": "goalId",
-    "description": "Property of Hypothesis",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Hypothesis",
-            "icon": "message-square"
-          }
-        ]
-      },
-      {
-        "id": "g2",
-        "title": "Links",
-        "icon": "link",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r2",
-            "name": "hypothesisOfGoal → Goal",
-            "icon": "link"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "ebm-hypotheses",
-        "rowId": "com.northbean.hypothesis"
-      },
-      "r2": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "ebm-goals",
-        "rowId": "com.northbean.goal"
       }
     }
   },
@@ -11841,37 +9280,43 @@ export const mockInspections: Record<string, TwinInspection> = {
             "id": "r5",
             "name": "id",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           },
           {
             "id": "r6",
             "name": "name",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           },
           {
             "id": "r7",
             "name": "experimentId",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           },
           {
             "id": "r8",
             "name": "metricId",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           },
           {
             "id": "r9",
             "name": "limit",
             "description": "double",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           },
           {
             "id": "r10",
             "name": "direction",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           }
         ]
       },
@@ -11911,346 +9356,6 @@ export const mockInspections: Record<string, TwinInspection> = {
         },
         "nodeId": "ebm-experiments",
         "rowId": "limit-reminder-spend"
-      },
-      "r5": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "ebm-experiments",
-        "rowId": "com.northbean.inputLimit#id"
-      },
-      "r6": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "ebm-experiments",
-        "rowId": "com.northbean.inputLimit#name"
-      },
-      "r7": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "ebm-experiments",
-        "rowId": "com.northbean.inputLimit#experimentId"
-      },
-      "r8": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "ebm-experiments",
-        "rowId": "com.northbean.inputLimit#metricId"
-      },
-      "r9": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "ebm-experiments",
-        "rowId": "com.northbean.inputLimit#limit"
-      },
-      "r10": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "ebm-experiments",
-        "rowId": "com.northbean.inputLimit#direction"
-      }
-    }
-  },
-  "ontology|ebm-experiments|com.northbean.inputLimit#id": {
-    "title": "id",
-    "description": "Property of Input Limit",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Input Limit",
-            "icon": "wallet"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "ebm-experiments",
-        "rowId": "com.northbean.inputLimit"
-      }
-    }
-  },
-  "ontology|ebm-experiments|com.northbean.inputLimit#name": {
-    "title": "name",
-    "description": "Property of Input Limit",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Input Limit",
-            "icon": "wallet"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "ebm-experiments",
-        "rowId": "com.northbean.inputLimit"
-      }
-    }
-  },
-  "ontology|ebm-experiments|com.northbean.inputLimit#experimentId": {
-    "title": "experimentId",
-    "description": "Property of Input Limit",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Input Limit",
-            "icon": "wallet"
-          }
-        ]
-      },
-      {
-        "id": "g2",
-        "title": "Links",
-        "icon": "link",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r2",
-            "name": "limitOfExperiment → Experiment",
-            "icon": "link"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "ebm-experiments",
-        "rowId": "com.northbean.inputLimit"
-      },
-      "r2": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "ebm-experiments",
-        "rowId": "com.northbean.experiment"
-      }
-    }
-  },
-  "ontology|ebm-experiments|com.northbean.inputLimit#metricId": {
-    "title": "metricId",
-    "description": "Property of Input Limit",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Input Limit",
-            "icon": "wallet"
-          }
-        ]
-      },
-      {
-        "id": "g2",
-        "title": "Links",
-        "icon": "link",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r2",
-            "name": "limitMetric → Metric",
-            "icon": "link"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "ebm-experiments",
-        "rowId": "com.northbean.inputLimit"
-      },
-      "r2": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "ebm-metrics",
-        "rowId": "com.northbean.metric"
-      }
-    }
-  },
-  "ontology|ebm-experiments|com.northbean.inputLimit#limit": {
-    "title": "limit",
-    "description": "Property of Input Limit",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "double",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Input Limit",
-            "icon": "wallet"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "ebm-experiments",
-        "rowId": "com.northbean.inputLimit"
-      }
-    }
-  },
-  "ontology|ebm-experiments|com.northbean.inputLimit#direction": {
-    "title": "direction",
-    "description": "Property of Input Limit",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Input Limit",
-            "icon": "wallet"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "ebm-experiments",
-        "rowId": "com.northbean.inputLimit"
       }
     }
   },
@@ -12458,43 +9563,50 @@ export const mockInspections: Record<string, TwinInspection> = {
             "id": "r7",
             "name": "id",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           },
           {
             "id": "r8",
             "name": "name",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           },
           {
             "id": "r9",
             "name": "goalId",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           },
           {
             "id": "r10",
             "name": "metricId",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           },
           {
             "id": "r11",
             "name": "target",
             "description": "double",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           },
           {
             "id": "r12",
             "name": "direction",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           },
           {
             "id": "r13",
             "name": "date",
             "description": "date",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           }
         ]
       },
@@ -12548,396 +9660,6 @@ export const mockInspections: Record<string, TwinInspection> = {
         },
         "nodeId": "targets",
         "rowId": "kr-skips-10"
-      },
-      "r7": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "targets",
-        "rowId": "com.northbean.keyResult#id"
-      },
-      "r8": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "targets",
-        "rowId": "com.northbean.keyResult#name"
-      },
-      "r9": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "targets",
-        "rowId": "com.northbean.keyResult#goalId"
-      },
-      "r10": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "targets",
-        "rowId": "com.northbean.keyResult#metricId"
-      },
-      "r11": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "targets",
-        "rowId": "com.northbean.keyResult#target"
-      },
-      "r12": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "targets",
-        "rowId": "com.northbean.keyResult#direction"
-      },
-      "r13": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "targets",
-        "rowId": "com.northbean.keyResult#date"
-      }
-    }
-  },
-  "ontology|targets|com.northbean.keyResult#id": {
-    "title": "id",
-    "description": "Property of Key Result",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Key Result",
-            "icon": "circle-check"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "targets",
-        "rowId": "com.northbean.keyResult"
-      }
-    }
-  },
-  "ontology|targets|com.northbean.keyResult#name": {
-    "title": "name",
-    "description": "Property of Key Result",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Key Result",
-            "icon": "circle-check"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "targets",
-        "rowId": "com.northbean.keyResult"
-      }
-    }
-  },
-  "ontology|targets|com.northbean.keyResult#goalId": {
-    "title": "goalId",
-    "description": "Property of Key Result",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Key Result",
-            "icon": "circle-check"
-          }
-        ]
-      },
-      {
-        "id": "g2",
-        "title": "Links",
-        "icon": "link",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r2",
-            "name": "keyResultOfGoal → Goal",
-            "icon": "link"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "targets",
-        "rowId": "com.northbean.keyResult"
-      },
-      "r2": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "ebm-goals",
-        "rowId": "com.northbean.goal"
-      }
-    }
-  },
-  "ontology|targets|com.northbean.keyResult#metricId": {
-    "title": "metricId",
-    "description": "Property of Key Result",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Key Result",
-            "icon": "circle-check"
-          }
-        ]
-      },
-      {
-        "id": "g2",
-        "title": "Links",
-        "icon": "link",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r2",
-            "name": "keyResultMetric → Metric",
-            "icon": "link"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "targets",
-        "rowId": "com.northbean.keyResult"
-      },
-      "r2": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "ebm-metrics",
-        "rowId": "com.northbean.metric"
-      }
-    }
-  },
-  "ontology|targets|com.northbean.keyResult#target": {
-    "title": "target",
-    "description": "Property of Key Result",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "double",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Key Result",
-            "icon": "circle-check"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "targets",
-        "rowId": "com.northbean.keyResult"
-      }
-    }
-  },
-  "ontology|targets|com.northbean.keyResult#direction": {
-    "title": "direction",
-    "description": "Property of Key Result",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Key Result",
-            "icon": "circle-check"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "targets",
-        "rowId": "com.northbean.keyResult"
-      }
-    }
-  },
-  "ontology|targets|com.northbean.keyResult#date": {
-    "title": "date",
-    "description": "Property of Key Result",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "date",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Key Result",
-            "icon": "circle-check"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "targets",
-        "rowId": "com.northbean.keyResult"
       }
     }
   },
@@ -13421,37 +10143,43 @@ export const mockInspections: Record<string, TwinInspection> = {
             "id": "r11",
             "name": "id",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           },
           {
             "id": "r12",
             "name": "name",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           },
           {
             "id": "r13",
             "name": "unit",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           },
           {
             "id": "r14",
             "name": "keyValueArea (Key Value Area)",
             "description": "string · Four lenses examining Market Value (CV, UV) and Organizational Capability (A2I, T2M). Inputs and activities do not belong to a Key Value Area.",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           },
           {
             "id": "r15",
             "name": "category (Measure Category)",
             "description": "string · Five EBM measure categories classifying what a measure actually observes, from internal effort to realized customer value.",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           },
           {
             "id": "r16",
             "name": "businessId",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           }
         ]
       },
@@ -13533,405 +10261,6 @@ export const mockInspections: Record<string, TwinInspection> = {
         },
         "nodeId": "ebm-metrics",
         "rowId": "metric-skips"
-      },
-      "r11": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "ebm-metrics",
-        "rowId": "com.northbean.metric#id"
-      },
-      "r12": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "ebm-metrics",
-        "rowId": "com.northbean.metric#name"
-      },
-      "r13": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "ebm-metrics",
-        "rowId": "com.northbean.metric#unit"
-      },
-      "r14": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "ebm-metrics",
-        "rowId": "com.northbean.metric#keyValueArea"
-      },
-      "r15": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "ebm-metrics",
-        "rowId": "com.northbean.metric#category"
-      },
-      "r16": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "ebm-metrics",
-        "rowId": "com.northbean.metric#businessId"
-      }
-    }
-  },
-  "ontology|ebm-metrics|com.northbean.metric#id": {
-    "title": "id",
-    "description": "Property of Metric",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Metric",
-            "icon": "pie-chart"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "ebm-metrics",
-        "rowId": "com.northbean.metric"
-      }
-    }
-  },
-  "ontology|ebm-metrics|com.northbean.metric#name": {
-    "title": "name",
-    "description": "Property of Metric",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Metric",
-            "icon": "pie-chart"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "ebm-metrics",
-        "rowId": "com.northbean.metric"
-      }
-    }
-  },
-  "ontology|ebm-metrics|com.northbean.metric#unit": {
-    "title": "unit",
-    "description": "Property of Metric",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Metric",
-            "icon": "pie-chart"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "ebm-metrics",
-        "rowId": "com.northbean.metric"
-      }
-    }
-  },
-  "ontology|ebm-metrics|com.northbean.metric#keyValueArea": {
-    "title": "keyValueArea",
-    "description": "Four lenses examining Market Value (CV, UV) and Organizational Capability (A2I, T2M). Inputs and activities do not belong to a Key Value Area.",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Metric",
-            "icon": "pie-chart"
-          }
-        ]
-      },
-      {
-        "id": "g2",
-        "title": "Key Value Area",
-        "icon": "tag",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r2",
-            "name": "Current Value (CV)",
-            "description": "Measures that quantify the value the product or service delivers to customers and stakeholders today.",
-            "icon": "tag",
-            "clickable": false
-          },
-          {
-            "id": "r3",
-            "name": "Unrealized Value (UV)",
-            "description": "Measures the potential value the organization could realize if it met unmet customer desires and closed satisfaction gaps.",
-            "icon": "tag",
-            "clickable": false
-          },
-          {
-            "id": "r4",
-            "name": "Ability to Innovate (A2I)",
-            "description": "Measures the effectiveness of an organization in delivering new capabilities that solve problems or create new opportunities.",
-            "icon": "tag",
-            "clickable": false
-          },
-          {
-            "id": "r5",
-            "name": "Time-to-Market (T2M)",
-            "description": "Measures the responsiveness of an organization in delivering value and obtaining customer feedback quickly.",
-            "icon": "tag",
-            "clickable": false
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "ebm-metrics",
-        "rowId": "com.northbean.metric"
-      }
-    }
-  },
-  "ontology|ebm-metrics|com.northbean.metric#category": {
-    "title": "category",
-    "description": "Five EBM measure categories classifying what a measure actually observes, from internal effort to realized customer value.",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Metric",
-            "icon": "pie-chart"
-          }
-        ]
-      },
-      {
-        "id": "g2",
-        "title": "Measure Category",
-        "icon": "tag",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r2",
-            "name": "Input (input)",
-            "description": "Things the organization spends money or resources on. Inputs establish constraints on experiments and have no direct correlation with customer value.",
-            "icon": "tag",
-            "clickable": false
-          },
-          {
-            "id": "r3",
-            "name": "Activity (activity)",
-            "description": "Things people in the organization do (work performed, meetings, coding, reviews). Not evidence of customer value.",
-            "icon": "tag",
-            "clickable": false
-          },
-          {
-            "id": "r4",
-            "name": "Output (output)",
-            "description": "Things the organization produces (releases, features, reports). Easier to count, but not evidence of customer value on their own.",
-            "icon": "tag",
-            "clickable": false
-          },
-          {
-            "id": "r5",
-            "name": "Outcome (outcome)",
-            "description": "Desirable things a customer or user experiences: new or improved capability that was not achievable before.",
-            "icon": "tag",
-            "clickable": false
-          },
-          {
-            "id": "r6",
-            "name": "Impact (impact)",
-            "description": "Results the organization or its non-customer stakeholders (such as investors) achieve when customers achieve their desired outcomes.",
-            "icon": "tag",
-            "clickable": false
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "ebm-metrics",
-        "rowId": "com.northbean.metric"
-      }
-    }
-  },
-  "ontology|ebm-metrics|com.northbean.metric#businessId": {
-    "title": "businessId",
-    "description": "Property of Metric",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Metric",
-            "icon": "pie-chart"
-          }
-        ]
-      },
-      {
-        "id": "g2",
-        "title": "Links",
-        "icon": "link",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r2",
-            "name": "metricOfBusiness → Business",
-            "icon": "link"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "ebm-metrics",
-        "rowId": "com.northbean.metric"
-      },
-      "r2": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "business",
-        "rowId": "com.northbean.business"
       }
     }
   },
@@ -14523,25 +10852,29 @@ export const mockInspections: Record<string, TwinInspection> = {
             "id": "r5",
             "name": "id",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           },
           {
             "id": "r6",
             "name": "name",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           },
           {
             "id": "r7",
             "name": "statement",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           },
           {
             "id": "r8",
             "name": "visionId",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           }
         ]
       },
@@ -14581,226 +10914,6 @@ export const mockInspections: Record<string, TwinInspection> = {
         },
         "nodeId": "mission",
         "rowId": "mission-northbean"
-      },
-      "r5": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "mission",
-        "rowId": "com.northbean.mission#id"
-      },
-      "r6": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "mission",
-        "rowId": "com.northbean.mission#name"
-      },
-      "r7": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "mission",
-        "rowId": "com.northbean.mission#statement"
-      },
-      "r8": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "mission",
-        "rowId": "com.northbean.mission#visionId"
-      }
-    }
-  },
-  "ontology|mission|com.northbean.mission#id": {
-    "title": "id",
-    "description": "Property of Mission",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Mission",
-            "icon": "rocket"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "mission",
-        "rowId": "com.northbean.mission"
-      }
-    }
-  },
-  "ontology|mission|com.northbean.mission#name": {
-    "title": "name",
-    "description": "Property of Mission",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Mission",
-            "icon": "rocket"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "mission",
-        "rowId": "com.northbean.mission"
-      }
-    }
-  },
-  "ontology|mission|com.northbean.mission#statement": {
-    "title": "statement",
-    "description": "Property of Mission",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Mission",
-            "icon": "rocket"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "mission",
-        "rowId": "com.northbean.mission"
-      }
-    }
-  },
-  "ontology|mission|com.northbean.mission#visionId": {
-    "title": "visionId",
-    "description": "Property of Mission",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Mission",
-            "icon": "rocket"
-          }
-        ]
-      },
-      {
-        "id": "g2",
-        "title": "Links",
-        "icon": "link",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r2",
-            "name": "missionServesVision → Vision",
-            "icon": "link"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "mission",
-        "rowId": "com.northbean.mission"
-      },
-      "r2": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "vision",
-        "rowId": "com.northbean.vision"
       }
     }
   },
@@ -15004,25 +11117,29 @@ export const mockInspections: Record<string, TwinInspection> = {
             "id": "r8",
             "name": "id",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           },
           {
             "id": "r9",
             "name": "name",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           },
           {
             "id": "r10",
             "name": "subscriptionId",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           },
           {
             "id": "r11",
             "name": "total",
             "description": "double",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           }
         ]
       }
@@ -15062,226 +11179,6 @@ export const mockInspections: Record<string, TwinInspection> = {
         },
         "nodeId": "objects-5",
         "rowId": "com.northbean.shipment"
-      },
-      "r8": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "objects-4",
-        "rowId": "com.northbean.order#id"
-      },
-      "r9": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "objects-4",
-        "rowId": "com.northbean.order#name"
-      },
-      "r10": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "objects-4",
-        "rowId": "com.northbean.order#subscriptionId"
-      },
-      "r11": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "objects-4",
-        "rowId": "com.northbean.order#total"
-      }
-    }
-  },
-  "ontology|objects-4|com.northbean.order#id": {
-    "title": "id",
-    "description": "Property of Order",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Order",
-            "icon": "box"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "objects-4",
-        "rowId": "com.northbean.order"
-      }
-    }
-  },
-  "ontology|objects-4|com.northbean.order#name": {
-    "title": "name",
-    "description": "Property of Order",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Order",
-            "icon": "box"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "objects-4",
-        "rowId": "com.northbean.order"
-      }
-    }
-  },
-  "ontology|objects-4|com.northbean.order#subscriptionId": {
-    "title": "subscriptionId",
-    "description": "Property of Order",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Order",
-            "icon": "box"
-          }
-        ]
-      },
-      {
-        "id": "g2",
-        "title": "Links",
-        "icon": "link",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r2",
-            "name": "orderOfSubscription → Subscription",
-            "icon": "link"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "objects-4",
-        "rowId": "com.northbean.order"
-      },
-      "r2": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "objects-3",
-        "rowId": "com.northbean.subscription"
-      }
-    }
-  },
-  "ontology|objects-4|com.northbean.order#total": {
-    "title": "total",
-    "description": "Property of Order",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "double",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Order",
-            "icon": "box"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "objects-4",
-        "rowId": "com.northbean.order"
       }
     }
   },
@@ -15594,114 +11491,6 @@ export const mockInspections: Record<string, TwinInspection> = {
             "id": "r8",
             "name": "No live binding",
             "icon": "warning",
-            "clickable": false
-          }
-        ]
-      }
-    ],
-    "targets": {}
-  },
-  "ontology|policies|com.northbean.policy#id": {
-    "title": "id",
-    "description": "Property of Policy",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Policy",
-            "icon": "shield-check",
-            "clickable": false
-          }
-        ]
-      }
-    ],
-    "targets": {}
-  },
-  "ontology|policies|com.northbean.policy#name": {
-    "title": "name",
-    "description": "Property of Policy",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Policy",
-            "icon": "shield-check",
-            "clickable": false
-          }
-        ]
-      }
-    ],
-    "targets": {}
-  },
-  "ontology|policies|com.northbean.policy#rule": {
-    "title": "rule",
-    "description": "Property of Policy",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Policy",
-            "icon": "shield-check",
             "clickable": false
           }
         ]
@@ -16043,19 +11832,22 @@ export const mockInspections: Record<string, TwinInspection> = {
             "id": "r7",
             "name": "id",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           },
           {
             "id": "r8",
             "name": "name",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           },
           {
             "id": "r9",
             "name": "businessId",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           }
         ]
       },
@@ -16109,176 +11901,6 @@ export const mockInspections: Record<string, TwinInspection> = {
         },
         "nodeId": "objects-1",
         "rowId": "line-single-origin"
-      },
-      "r7": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "objects-1",
-        "rowId": "com.northbean.productLine#id"
-      },
-      "r8": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "objects-1",
-        "rowId": "com.northbean.productLine#name"
-      },
-      "r9": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "objects-1",
-        "rowId": "com.northbean.productLine#businessId"
-      }
-    }
-  },
-  "ontology|objects-1|com.northbean.productLine#id": {
-    "title": "id",
-    "description": "Property of Product Line",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Product Line",
-            "icon": "box"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "objects-1",
-        "rowId": "com.northbean.productLine"
-      }
-    }
-  },
-  "ontology|objects-1|com.northbean.productLine#name": {
-    "title": "name",
-    "description": "Property of Product Line",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Product Line",
-            "icon": "box"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "objects-1",
-        "rowId": "com.northbean.productLine"
-      }
-    }
-  },
-  "ontology|objects-1|com.northbean.productLine#businessId": {
-    "title": "businessId",
-    "description": "Property of Product Line",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Product Line",
-            "icon": "box"
-          }
-        ]
-      },
-      {
-        "id": "g2",
-        "title": "Links",
-        "icon": "link",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r2",
-            "name": "productLineOfBusiness → Business",
-            "icon": "link"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "objects-1",
-        "rowId": "com.northbean.productLine"
-      },
-      "r2": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "business",
-        "rowId": "com.northbean.business"
       }
     }
   },
@@ -16615,25 +12237,29 @@ export const mockInspections: Record<string, TwinInspection> = {
             "id": "r6",
             "name": "id",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           },
           {
             "id": "r7",
             "name": "name",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           },
           {
             "id": "r8",
             "name": "orderId",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           },
           {
             "id": "r9",
             "name": "amount",
             "description": "double",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           }
         ]
       }
@@ -16659,226 +12285,6 @@ export const mockInspections: Record<string, TwinInspection> = {
         },
         "nodeId": "objects-4",
         "rowId": "com.northbean.order"
-      },
-      "r6": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "objects-5",
-        "rowId": "com.northbean.refund#id"
-      },
-      "r7": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "objects-5",
-        "rowId": "com.northbean.refund#name"
-      },
-      "r8": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "objects-5",
-        "rowId": "com.northbean.refund#orderId"
-      },
-      "r9": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "objects-5",
-        "rowId": "com.northbean.refund#amount"
-      }
-    }
-  },
-  "ontology|objects-5|com.northbean.refund#id": {
-    "title": "id",
-    "description": "Property of Refund",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Refund",
-            "icon": "box"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "objects-5",
-        "rowId": "com.northbean.refund"
-      }
-    }
-  },
-  "ontology|objects-5|com.northbean.refund#name": {
-    "title": "name",
-    "description": "Property of Refund",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Refund",
-            "icon": "box"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "objects-5",
-        "rowId": "com.northbean.refund"
-      }
-    }
-  },
-  "ontology|objects-5|com.northbean.refund#orderId": {
-    "title": "orderId",
-    "description": "Property of Refund",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Refund",
-            "icon": "box"
-          }
-        ]
-      },
-      {
-        "id": "g2",
-        "title": "Links",
-        "icon": "link",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r2",
-            "name": "refundOfOrder → Order",
-            "icon": "link"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "objects-5",
-        "rowId": "com.northbean.refund"
-      },
-      "r2": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "objects-4",
-        "rowId": "com.northbean.order"
-      }
-    }
-  },
-  "ontology|objects-5|com.northbean.refund#amount": {
-    "title": "amount",
-    "description": "Property of Refund",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "double",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Refund",
-            "icon": "box"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "objects-5",
-        "rowId": "com.northbean.refund"
       }
     }
   },
@@ -17164,19 +12570,22 @@ export const mockInspections: Record<string, TwinInspection> = {
             "id": "r6",
             "name": "id",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           },
           {
             "id": "r7",
             "name": "name",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           },
           {
             "id": "r8",
             "name": "key",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           }
         ]
       },
@@ -17223,156 +12632,6 @@ export const mockInspections: Record<string, TwinInspection> = {
         },
         "nodeId": "roles",
         "rowId": "role-support-lead"
-      },
-      "r6": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "roles",
-        "rowId": "com.northbean.role#id"
-      },
-      "r7": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "roles",
-        "rowId": "com.northbean.role#name"
-      },
-      "r8": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "roles",
-        "rowId": "com.northbean.role#key"
-      }
-    }
-  },
-  "ontology|roles|com.northbean.role#id": {
-    "title": "id",
-    "description": "Property of Role",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Role",
-            "icon": "user"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "roles",
-        "rowId": "com.northbean.role"
-      }
-    }
-  },
-  "ontology|roles|com.northbean.role#name": {
-    "title": "name",
-    "description": "Property of Role",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Role",
-            "icon": "user"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "roles",
-        "rowId": "com.northbean.role"
-      }
-    }
-  },
-  "ontology|roles|com.northbean.role#key": {
-    "title": "key",
-    "description": "Property of Role",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Role",
-            "icon": "user"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "roles",
-        "rowId": "com.northbean.role"
       }
     }
   },
@@ -17849,25 +13108,29 @@ export const mockInspections: Record<string, TwinInspection> = {
             "id": "r3",
             "name": "id",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           },
           {
             "id": "r4",
             "name": "name",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           },
           {
             "id": "r5",
             "name": "orderId",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           },
           {
             "id": "r6",
             "name": "carrier",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           }
         ]
       },
@@ -17893,226 +13156,6 @@ export const mockInspections: Record<string, TwinInspection> = {
         },
         "nodeId": "objects-4",
         "rowId": "com.northbean.order"
-      },
-      "r3": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "objects-5",
-        "rowId": "com.northbean.shipment#id"
-      },
-      "r4": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "objects-5",
-        "rowId": "com.northbean.shipment#name"
-      },
-      "r5": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "objects-5",
-        "rowId": "com.northbean.shipment#orderId"
-      },
-      "r6": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "objects-5",
-        "rowId": "com.northbean.shipment#carrier"
-      }
-    }
-  },
-  "ontology|objects-5|com.northbean.shipment#id": {
-    "title": "id",
-    "description": "Property of Shipment",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Shipment",
-            "icon": "box"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "objects-5",
-        "rowId": "com.northbean.shipment"
-      }
-    }
-  },
-  "ontology|objects-5|com.northbean.shipment#name": {
-    "title": "name",
-    "description": "Property of Shipment",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Shipment",
-            "icon": "box"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "objects-5",
-        "rowId": "com.northbean.shipment"
-      }
-    }
-  },
-  "ontology|objects-5|com.northbean.shipment#orderId": {
-    "title": "orderId",
-    "description": "Property of Shipment",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Shipment",
-            "icon": "box"
-          }
-        ]
-      },
-      {
-        "id": "g2",
-        "title": "Links",
-        "icon": "link",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r2",
-            "name": "shipmentOfOrder → Order",
-            "icon": "link"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "objects-5",
-        "rowId": "com.northbean.shipment"
-      },
-      "r2": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "objects-4",
-        "rowId": "com.northbean.order"
-      }
-    }
-  },
-  "ontology|objects-5|com.northbean.shipment#carrier": {
-    "title": "carrier",
-    "description": "Property of Shipment",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Shipment",
-            "icon": "box"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "objects-5",
-        "rowId": "com.northbean.shipment"
       }
     }
   },
@@ -18171,261 +13214,6 @@ export const mockInspections: Record<string, TwinInspection> = {
     ],
     "targets": {
       "r2": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "objects-3",
-        "rowId": "com.northbean.subscription"
-      }
-    }
-  },
-  "ontology|objects-3|com.northbean.subscription#id": {
-    "title": "id",
-    "description": "Property of Subscription",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Subscription",
-            "icon": "box"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "objects-3",
-        "rowId": "com.northbean.subscription"
-      }
-    }
-  },
-  "ontology|objects-3|com.northbean.subscription#name": {
-    "title": "name",
-    "description": "Property of Subscription",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Subscription",
-            "icon": "box"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "objects-3",
-        "rowId": "com.northbean.subscription"
-      }
-    }
-  },
-  "ontology|objects-3|com.northbean.subscription#accountId": {
-    "title": "accountId",
-    "description": "Property of Subscription",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Subscription",
-            "icon": "box"
-          }
-        ]
-      },
-      {
-        "id": "g2",
-        "title": "Links",
-        "icon": "link",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r2",
-            "name": "subscriptionOfAccount → Customer Account",
-            "icon": "link"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "objects-3",
-        "rowId": "com.northbean.subscription"
-      },
-      "r2": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "objects-2",
-        "rowId": "com.northbean.customerAccount"
-      }
-    }
-  },
-  "ontology|objects-3|com.northbean.subscription#coffeeId": {
-    "title": "coffeeId",
-    "description": "Property of Subscription",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Subscription",
-            "icon": "box"
-          }
-        ]
-      },
-      {
-        "id": "g2",
-        "title": "Links",
-        "icon": "link",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r2",
-            "name": "subscriptionToCoffee → Coffee",
-            "icon": "link"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "objects-3",
-        "rowId": "com.northbean.subscription"
-      },
-      "r2": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "objects-2",
-        "rowId": "com.northbean.coffee"
-      }
-    }
-  },
-  "ontology|objects-3|com.northbean.subscription#cadence": {
-    "title": "cadence",
-    "description": "Property of Subscription",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Subscription",
-            "icon": "box"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
         "level": {
           "kind": "ontology"
         },
@@ -18749,37 +13537,43 @@ export const mockInspections: Record<string, TwinInspection> = {
             "id": "r5",
             "name": "id",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           },
           {
             "id": "r6",
             "name": "name",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           },
           {
             "id": "r7",
             "name": "hypothesisId",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           },
           {
             "id": "r8",
             "name": "metricId",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           },
           {
             "id": "r9",
             "name": "direction",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           },
           {
             "id": "r10",
             "name": "threshold",
             "description": "double",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           }
         ]
       },
@@ -18819,346 +13613,6 @@ export const mockInspections: Record<string, TwinInspection> = {
         },
         "nodeId": "ebm-success-criteria",
         "rowId": "crit-skips-under-10"
-      },
-      "r5": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "ebm-success-criteria",
-        "rowId": "com.northbean.successCriterion#id"
-      },
-      "r6": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "ebm-success-criteria",
-        "rowId": "com.northbean.successCriterion#name"
-      },
-      "r7": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "ebm-success-criteria",
-        "rowId": "com.northbean.successCriterion#hypothesisId"
-      },
-      "r8": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "ebm-success-criteria",
-        "rowId": "com.northbean.successCriterion#metricId"
-      },
-      "r9": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "ebm-success-criteria",
-        "rowId": "com.northbean.successCriterion#direction"
-      },
-      "r10": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "ebm-success-criteria",
-        "rowId": "com.northbean.successCriterion#threshold"
-      }
-    }
-  },
-  "ontology|ebm-success-criteria|com.northbean.successCriterion#id": {
-    "title": "id",
-    "description": "Property of Success Criterion",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Success Criterion",
-            "icon": "check"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "ebm-success-criteria",
-        "rowId": "com.northbean.successCriterion"
-      }
-    }
-  },
-  "ontology|ebm-success-criteria|com.northbean.successCriterion#name": {
-    "title": "name",
-    "description": "Property of Success Criterion",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Success Criterion",
-            "icon": "check"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "ebm-success-criteria",
-        "rowId": "com.northbean.successCriterion"
-      }
-    }
-  },
-  "ontology|ebm-success-criteria|com.northbean.successCriterion#hypothesisId": {
-    "title": "hypothesisId",
-    "description": "Property of Success Criterion",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Success Criterion",
-            "icon": "check"
-          }
-        ]
-      },
-      {
-        "id": "g2",
-        "title": "Links",
-        "icon": "link",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r2",
-            "name": "criterionOfHypothesis → Hypothesis",
-            "icon": "link"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "ebm-success-criteria",
-        "rowId": "com.northbean.successCriterion"
-      },
-      "r2": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "ebm-hypotheses",
-        "rowId": "com.northbean.hypothesis"
-      }
-    }
-  },
-  "ontology|ebm-success-criteria|com.northbean.successCriterion#metricId": {
-    "title": "metricId",
-    "description": "Property of Success Criterion",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Success Criterion",
-            "icon": "check"
-          }
-        ]
-      },
-      {
-        "id": "g2",
-        "title": "Links",
-        "icon": "link",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r2",
-            "name": "criterionMetric → Metric",
-            "icon": "link"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "ebm-success-criteria",
-        "rowId": "com.northbean.successCriterion"
-      },
-      "r2": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "ebm-metrics",
-        "rowId": "com.northbean.metric"
-      }
-    }
-  },
-  "ontology|ebm-success-criteria|com.northbean.successCriterion#direction": {
-    "title": "direction",
-    "description": "Property of Success Criterion",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Success Criterion",
-            "icon": "check"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "ebm-success-criteria",
-        "rowId": "com.northbean.successCriterion"
-      }
-    }
-  },
-  "ontology|ebm-success-criteria|com.northbean.successCriterion#threshold": {
-    "title": "threshold",
-    "description": "Property of Success Criterion",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "double",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Success Criterion",
-            "icon": "check"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "ebm-success-criteria",
-        "rowId": "com.northbean.successCriterion"
       }
     }
   },
@@ -19356,13 +13810,15 @@ export const mockInspections: Record<string, TwinInspection> = {
             "id": "r5",
             "name": "id",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           },
           {
             "id": "r6",
             "name": "name",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           }
         ]
       },
@@ -19402,106 +13858,6 @@ export const mockInspections: Record<string, TwinInspection> = {
         },
         "nodeId": "objects-1",
         "rowId": "vp-traceable"
-      },
-      "r5": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "objects-1",
-        "rowId": "com.northbean.valueProposition#id"
-      },
-      "r6": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "objects-1",
-        "rowId": "com.northbean.valueProposition#name"
-      }
-    }
-  },
-  "ontology|objects-1|com.northbean.valueProposition#id": {
-    "title": "id",
-    "description": "Property of Value Proposition",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Value Proposition",
-            "icon": "box"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "objects-1",
-        "rowId": "com.northbean.valueProposition"
-      }
-    }
-  },
-  "ontology|objects-1|com.northbean.valueProposition#name": {
-    "title": "name",
-    "description": "Property of Value Proposition",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Value Proposition",
-            "icon": "box"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "objects-1",
-        "rowId": "com.northbean.valueProposition"
       }
     }
   },
@@ -19770,25 +14126,29 @@ export const mockInspections: Record<string, TwinInspection> = {
             "id": "r5",
             "name": "id",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           },
           {
             "id": "r6",
             "name": "name",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           },
           {
             "id": "r7",
             "name": "statement",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           },
           {
             "id": "r8",
             "name": "businessId",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           }
         ]
       },
@@ -19828,226 +14188,6 @@ export const mockInspections: Record<string, TwinInspection> = {
         },
         "nodeId": "vision",
         "rowId": "vision-northbean"
-      },
-      "r5": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "vision",
-        "rowId": "com.northbean.vision#id"
-      },
-      "r6": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "vision",
-        "rowId": "com.northbean.vision#name"
-      },
-      "r7": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "vision",
-        "rowId": "com.northbean.vision#statement"
-      },
-      "r8": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "vision",
-        "rowId": "com.northbean.vision#businessId"
-      }
-    }
-  },
-  "ontology|vision|com.northbean.vision#id": {
-    "title": "id",
-    "description": "Property of Vision",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Vision",
-            "icon": "globe"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "vision",
-        "rowId": "com.northbean.vision"
-      }
-    }
-  },
-  "ontology|vision|com.northbean.vision#name": {
-    "title": "name",
-    "description": "Property of Vision",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Vision",
-            "icon": "globe"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "vision",
-        "rowId": "com.northbean.vision"
-      }
-    }
-  },
-  "ontology|vision|com.northbean.vision#statement": {
-    "title": "statement",
-    "description": "Property of Vision",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Vision",
-            "icon": "globe"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "vision",
-        "rowId": "com.northbean.vision"
-      }
-    }
-  },
-  "ontology|vision|com.northbean.vision#businessId": {
-    "title": "businessId",
-    "description": "Property of Vision",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Vision",
-            "icon": "globe"
-          }
-        ]
-      },
-      {
-        "id": "g2",
-        "title": "Links",
-        "icon": "link",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r2",
-            "name": "visionOfBusiness → Business",
-            "icon": "link"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "vision",
-        "rowId": "com.northbean.vision"
-      },
-      "r2": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "business",
-        "rowId": "com.northbean.business"
       }
     }
   },
@@ -20248,25 +14388,29 @@ export const mockInspections: Record<string, TwinInspection> = {
             "id": "r8",
             "name": "id",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           },
           {
             "id": "r9",
             "name": "name",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           },
           {
             "id": "r10",
             "name": "purpose",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           },
           {
             "id": "r11",
             "name": "lifecycleStates",
             "description": "string[]",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           }
         ]
       },
@@ -20327,206 +14471,6 @@ export const mockInspections: Record<string, TwinInspection> = {
         },
         "nodeId": "workflows",
         "rowId": "subscription-signup"
-      },
-      "r8": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "workflows",
-        "rowId": "com.northbean.workflow#id"
-      },
-      "r9": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "workflows",
-        "rowId": "com.northbean.workflow#name"
-      },
-      "r10": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "workflows",
-        "rowId": "com.northbean.workflow#purpose"
-      },
-      "r11": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "workflows",
-        "rowId": "com.northbean.workflow#lifecycleStates"
-      }
-    }
-  },
-  "ontology|workflows|com.northbean.workflow#id": {
-    "title": "id",
-    "description": "Property of Workflow",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Workflow",
-            "icon": "git-branch"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "workflows",
-        "rowId": "com.northbean.workflow"
-      }
-    }
-  },
-  "ontology|workflows|com.northbean.workflow#name": {
-    "title": "name",
-    "description": "Property of Workflow",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Workflow",
-            "icon": "git-branch"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "workflows",
-        "rowId": "com.northbean.workflow"
-      }
-    }
-  },
-  "ontology|workflows|com.northbean.workflow#purpose": {
-    "title": "purpose",
-    "description": "Property of Workflow",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Workflow",
-            "icon": "git-branch"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "workflows",
-        "rowId": "com.northbean.workflow"
-      }
-    }
-  },
-  "ontology|workflows|com.northbean.workflow#lifecycleStates": {
-    "title": "lifecycleStates",
-    "description": "Property of Workflow",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string[]",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Workflow",
-            "icon": "git-branch"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "workflows",
-        "rowId": "com.northbean.workflow"
       }
     }
   },
@@ -24757,7 +18701,7 @@ export const mockProposedOntology = {
       "type": "cardGroup",
       "position": {
         "x": 0,
-        "y": 1300.6666666666665
+        "y": 817.3333333333333
       },
       "data": {
         "type": "cardGroup",
@@ -24778,24 +18722,6 @@ export const mockProposedOntology = {
               }
             ],
             "sections": [
-              {
-                "id": "properties",
-                "label": "Properties",
-                "rows": [
-                  {
-                    "id": "com.northbean.business#id",
-                    "label": "id",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  },
-                  {
-                    "id": "com.northbean.business#name",
-                    "label": "name",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  }
-                ]
-              },
               {
                 "id": "actions",
                 "label": "Actions",
@@ -24828,7 +18754,7 @@ export const mockProposedOntology = {
       "type": "cardGroup",
       "position": {
         "x": 384,
-        "y": 1276.6666666666665
+        "y": 817.3333333333333
       },
       "data": {
         "type": "cardGroup",
@@ -24849,36 +18775,6 @@ export const mockProposedOntology = {
               }
             ],
             "sections": [
-              {
-                "id": "properties",
-                "label": "Properties",
-                "rows": [
-                  {
-                    "id": "com.northbean.vision#id",
-                    "label": "id",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  },
-                  {
-                    "id": "com.northbean.vision#name",
-                    "label": "name",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  },
-                  {
-                    "id": "com.northbean.vision#statement",
-                    "label": "statement",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  },
-                  {
-                    "id": "com.northbean.vision#businessId",
-                    "label": "businessId",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  }
-                ]
-              },
               {
                 "id": "actions",
                 "label": "Actions",
@@ -24911,7 +18807,7 @@ export const mockProposedOntology = {
       "type": "cardGroup",
       "position": {
         "x": 768,
-        "y": 1276.6666666666665
+        "y": 817.3333333333333
       },
       "data": {
         "type": "cardGroup",
@@ -24932,36 +18828,6 @@ export const mockProposedOntology = {
               }
             ],
             "sections": [
-              {
-                "id": "properties",
-                "label": "Properties",
-                "rows": [
-                  {
-                    "id": "com.northbean.mission#id",
-                    "label": "id",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  },
-                  {
-                    "id": "com.northbean.mission#name",
-                    "label": "name",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  },
-                  {
-                    "id": "com.northbean.mission#statement",
-                    "label": "statement",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  },
-                  {
-                    "id": "com.northbean.mission#visionId",
-                    "label": "visionId",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  }
-                ]
-              },
               {
                 "id": "actions",
                 "label": "Actions",
@@ -24994,7 +18860,7 @@ export const mockProposedOntology = {
       "type": "cardGroup",
       "position": {
         "x": 1152,
-        "y": 1202.6666666666665
+        "y": 755.3333333333333
       },
       "data": {
         "type": "cardGroup",
@@ -25020,42 +18886,6 @@ export const mockProposedOntology = {
             ],
             "change": "changed",
             "sections": [
-              {
-                "id": "properties",
-                "label": "Properties",
-                "rows": [
-                  {
-                    "id": "com.northbean.goal#id",
-                    "label": "id",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  },
-                  {
-                    "id": "com.northbean.goal#name",
-                    "label": "name",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  },
-                  {
-                    "id": "com.northbean.goal#level",
-                    "label": "level",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  },
-                  {
-                    "id": "com.northbean.goal#missionId",
-                    "label": "missionId",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  },
-                  {
-                    "id": "com.northbean.goal#parentGoalId",
-                    "label": "parentGoalId",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  }
-                ]
-              },
               {
                 "id": "actions",
                 "label": "Actions",
@@ -25130,7 +18960,7 @@ export const mockProposedOntology = {
       "type": "cardGroup",
       "position": {
         "x": 1536,
-        "y": 1708
+        "y": 1044
       },
       "data": {
         "type": "cardGroup",
@@ -25151,24 +18981,6 @@ export const mockProposedOntology = {
               }
             ],
             "sections": [
-              {
-                "id": "properties",
-                "label": "Properties",
-                "rows": [
-                  {
-                    "id": "com.northbean.capability#id",
-                    "label": "id",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  },
-                  {
-                    "id": "com.northbean.capability#name",
-                    "label": "name",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  }
-                ]
-              },
               {
                 "id": "actions",
                 "label": "Actions",
@@ -25235,7 +19047,7 @@ export const mockProposedOntology = {
       "type": "cardGroup",
       "position": {
         "x": 1536,
-        "y": 2313.6666666666665
+        "y": 1475.8666666666666
       },
       "data": {
         "type": "cardGroup",
@@ -25259,24 +19071,6 @@ export const mockProposedOntology = {
               }
             ],
             "sections": [
-              {
-                "id": "properties",
-                "label": "Properties",
-                "rows": [
-                  {
-                    "id": "com.northbean.channel#id",
-                    "label": "id",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  },
-                  {
-                    "id": "com.northbean.channel#name",
-                    "label": "name",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  }
-                ]
-              },
               {
                 "id": "actions",
                 "label": "Actions",
@@ -25330,30 +19124,6 @@ export const mockProposedOntology = {
             ],
             "change": "changed",
             "sections": [
-              {
-                "id": "properties",
-                "label": "Properties",
-                "rows": [
-                  {
-                    "id": "com.northbean.customerSegment#id",
-                    "label": "id",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  },
-                  {
-                    "id": "com.northbean.customerSegment#name",
-                    "label": "name",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  },
-                  {
-                    "id": "com.northbean.customerSegment#businessId",
-                    "label": "businessId",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  }
-                ]
-              },
               {
                 "id": "actions",
                 "label": "Actions",
@@ -25420,30 +19190,6 @@ export const mockProposedOntology = {
             ],
             "sections": [
               {
-                "id": "properties",
-                "label": "Properties",
-                "rows": [
-                  {
-                    "id": "com.northbean.productLine#id",
-                    "label": "id",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  },
-                  {
-                    "id": "com.northbean.productLine#name",
-                    "label": "name",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  },
-                  {
-                    "id": "com.northbean.productLine#businessId",
-                    "label": "businessId",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  }
-                ]
-              },
-              {
                 "id": "actions",
                 "label": "Actions",
                 "rows": []
@@ -25492,24 +19238,6 @@ export const mockProposedOntology = {
             ],
             "sections": [
               {
-                "id": "properties",
-                "label": "Properties",
-                "rows": [
-                  {
-                    "id": "com.northbean.valueProposition#id",
-                    "label": "id",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  },
-                  {
-                    "id": "com.northbean.valueProposition#name",
-                    "label": "name",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  }
-                ]
-              },
-              {
                 "id": "actions",
                 "label": "Actions",
                 "rows": []
@@ -25553,7 +19281,7 @@ export const mockProposedOntology = {
       "type": "cardGroup",
       "position": {
         "x": 1536,
-        "y": 1018
+        "y": 643
       },
       "data": {
         "type": "cardGroup",
@@ -25574,36 +19302,6 @@ export const mockProposedOntology = {
               }
             ],
             "sections": [
-              {
-                "id": "properties",
-                "label": "Properties",
-                "rows": [
-                  {
-                    "id": "com.northbean.hypothesis#id",
-                    "label": "id",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  },
-                  {
-                    "id": "com.northbean.hypothesis#name",
-                    "label": "name",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  },
-                  {
-                    "id": "com.northbean.hypothesis#statement",
-                    "label": "statement",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  },
-                  {
-                    "id": "com.northbean.hypothesis#goalId",
-                    "label": "goalId",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  }
-                ]
-              },
               {
                 "id": "actions",
                 "label": "Actions",
@@ -25636,7 +19334,7 @@ export const mockProposedOntology = {
       "type": "cardGroup",
       "position": {
         "x": 1536,
-        "y": 26
+        "y": 38
       },
       "data": {
         "type": "cardGroup",
@@ -25657,54 +19355,6 @@ export const mockProposedOntology = {
               }
             ],
             "sections": [
-              {
-                "id": "properties",
-                "label": "Properties",
-                "rows": [
-                  {
-                    "id": "com.northbean.keyResult#id",
-                    "label": "id",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  },
-                  {
-                    "id": "com.northbean.keyResult#name",
-                    "label": "name",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  },
-                  {
-                    "id": "com.northbean.keyResult#goalId",
-                    "label": "goalId",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  },
-                  {
-                    "id": "com.northbean.keyResult#metricId",
-                    "label": "metricId",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  },
-                  {
-                    "id": "com.northbean.keyResult#target",
-                    "label": "target",
-                    "caption": "double",
-                    "icon": "hexagon"
-                  },
-                  {
-                    "id": "com.northbean.keyResult#direction",
-                    "label": "direction",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  },
-                  {
-                    "id": "com.northbean.keyResult#date",
-                    "label": "date",
-                    "caption": "date",
-                    "icon": "hexagon"
-                  }
-                ]
-              },
               {
                 "id": "actions",
                 "label": "Actions",
@@ -25747,7 +19397,7 @@ export const mockProposedOntology = {
       "type": "cardGroup",
       "position": {
         "x": 1920,
-        "y": 1696
+        "y": 1056
       },
       "data": {
         "type": "cardGroup",
@@ -25768,36 +19418,6 @@ export const mockProposedOntology = {
               }
             ],
             "sections": [
-              {
-                "id": "properties",
-                "label": "Properties",
-                "rows": [
-                  {
-                    "id": "com.northbean.workflow#id",
-                    "label": "id",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  },
-                  {
-                    "id": "com.northbean.workflow#name",
-                    "label": "name",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  },
-                  {
-                    "id": "com.northbean.workflow#purpose",
-                    "label": "purpose",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  },
-                  {
-                    "id": "com.northbean.workflow#lifecycleStates",
-                    "label": "lifecycleStates",
-                    "caption": "string[]",
-                    "icon": "hexagon"
-                  }
-                ]
-              },
               {
                 "id": "actions",
                 "label": "Actions",
@@ -25857,7 +19477,7 @@ export const mockProposedOntology = {
       "type": "cardGroup",
       "position": {
         "x": 1920,
-        "y": 2629.6666666666665
+        "y": 1727.8666666666666
       },
       "data": {
         "type": "cardGroup",
@@ -25878,36 +19498,6 @@ export const mockProposedOntology = {
               }
             ],
             "sections": [
-              {
-                "id": "properties",
-                "label": "Properties",
-                "rows": [
-                  {
-                    "id": "com.northbean.coffee#id",
-                    "label": "id",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  },
-                  {
-                    "id": "com.northbean.coffee#name",
-                    "label": "name",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  },
-                  {
-                    "id": "com.northbean.coffee#origin",
-                    "label": "origin",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  },
-                  {
-                    "id": "com.northbean.coffee#productLineId",
-                    "label": "productLineId",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  }
-                ]
-              },
               {
                 "id": "actions",
                 "label": "Actions",
@@ -25980,30 +19570,6 @@ export const mockProposedOntology = {
             ],
             "sections": [
               {
-                "id": "properties",
-                "label": "Properties",
-                "rows": [
-                  {
-                    "id": "com.northbean.customerAccount#id",
-                    "label": "id",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  },
-                  {
-                    "id": "com.northbean.customerAccount#name",
-                    "label": "name",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  },
-                  {
-                    "id": "com.northbean.customerAccount#segmentId",
-                    "label": "segmentId",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  }
-                ]
-              },
-              {
                 "id": "actions",
                 "label": "Actions",
                 "rows": [
@@ -26036,7 +19602,7 @@ export const mockProposedOntology = {
       "type": "cardGroup",
       "position": {
         "x": 1920,
-        "y": 1284
+        "y": 816
       },
       "data": {
         "type": "cardGroup",
@@ -26057,48 +19623,6 @@ export const mockProposedOntology = {
               }
             ],
             "sections": [
-              {
-                "id": "properties",
-                "label": "Properties",
-                "rows": [
-                  {
-                    "id": "com.northbean.successCriterion#id",
-                    "label": "id",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  },
-                  {
-                    "id": "com.northbean.successCriterion#name",
-                    "label": "name",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  },
-                  {
-                    "id": "com.northbean.successCriterion#hypothesisId",
-                    "label": "hypothesisId",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  },
-                  {
-                    "id": "com.northbean.successCriterion#metricId",
-                    "label": "metricId",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  },
-                  {
-                    "id": "com.northbean.successCriterion#direction",
-                    "label": "direction",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  },
-                  {
-                    "id": "com.northbean.successCriterion#threshold",
-                    "label": "threshold",
-                    "caption": "double",
-                    "icon": "hexagon"
-                  }
-                ]
-              },
               {
                 "id": "actions",
                 "label": "Actions",
@@ -26131,7 +19655,7 @@ export const mockProposedOntology = {
       "type": "cardGroup",
       "position": {
         "x": 1920,
-        "y": 536
+        "y": 364
       },
       "data": {
         "type": "cardGroup",
@@ -26152,36 +19676,6 @@ export const mockProposedOntology = {
               }
             ],
             "sections": [
-              {
-                "id": "properties",
-                "label": "Properties",
-                "rows": [
-                  {
-                    "id": "com.northbean.experiment#id",
-                    "label": "id",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  },
-                  {
-                    "id": "com.northbean.experiment#name",
-                    "label": "name",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  },
-                  {
-                    "id": "com.northbean.experiment#hypothesisId",
-                    "label": "hypothesisId",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  },
-                  {
-                    "id": "com.northbean.experiment#windowDays",
-                    "label": "windowDays",
-                    "caption": "integer",
-                    "icon": "hexagon"
-                  }
-                ]
-              },
               {
                 "id": "actions",
                 "label": "Actions",
@@ -26225,48 +19719,6 @@ export const mockProposedOntology = {
               }
             ],
             "sections": [
-              {
-                "id": "properties",
-                "label": "Properties",
-                "rows": [
-                  {
-                    "id": "com.northbean.inputLimit#id",
-                    "label": "id",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  },
-                  {
-                    "id": "com.northbean.inputLimit#name",
-                    "label": "name",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  },
-                  {
-                    "id": "com.northbean.inputLimit#experimentId",
-                    "label": "experimentId",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  },
-                  {
-                    "id": "com.northbean.inputLimit#metricId",
-                    "label": "metricId",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  },
-                  {
-                    "id": "com.northbean.inputLimit#limit",
-                    "label": "limit",
-                    "caption": "double",
-                    "icon": "hexagon"
-                  },
-                  {
-                    "id": "com.northbean.inputLimit#direction",
-                    "label": "direction",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  }
-                ]
-              },
               {
                 "id": "actions",
                 "label": "Actions",
@@ -26320,48 +19772,6 @@ export const mockProposedOntology = {
               }
             ],
             "sections": [
-              {
-                "id": "properties",
-                "label": "Properties",
-                "rows": [
-                  {
-                    "id": "com.northbean.metric#id",
-                    "label": "id",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  },
-                  {
-                    "id": "com.northbean.metric#name",
-                    "label": "name",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  },
-                  {
-                    "id": "com.northbean.metric#unit",
-                    "label": "unit",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  },
-                  {
-                    "id": "com.northbean.metric#keyValueArea",
-                    "label": "keyValueArea",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  },
-                  {
-                    "id": "com.northbean.metric#category",
-                    "label": "category",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  },
-                  {
-                    "id": "com.northbean.metric#businessId",
-                    "label": "businessId",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  }
-                ]
-              },
               {
                 "id": "actions",
                 "label": "Actions",
@@ -26440,7 +19850,7 @@ export const mockProposedOntology = {
       "type": "cardGroup",
       "position": {
         "x": 2304,
-        "y": 1894
+        "y": 1235
       },
       "data": {
         "type": "cardGroup",
@@ -26465,36 +19875,6 @@ export const mockProposedOntology = {
               }
             ],
             "sections": [
-              {
-                "id": "properties",
-                "label": "Properties",
-                "rows": [
-                  {
-                    "id": "com.northbean.refund#id",
-                    "label": "id",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  },
-                  {
-                    "id": "com.northbean.refund#name",
-                    "label": "name",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  },
-                  {
-                    "id": "com.northbean.refund#orderId",
-                    "label": "orderId",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  },
-                  {
-                    "id": "com.northbean.refund#amount",
-                    "label": "amount",
-                    "caption": "double",
-                    "icon": "hexagon"
-                  }
-                ]
-              },
               {
                 "id": "actions",
                 "label": "Actions",
@@ -26545,36 +19925,6 @@ export const mockProposedOntology = {
             ],
             "sections": [
               {
-                "id": "properties",
-                "label": "Properties",
-                "rows": [
-                  {
-                    "id": "com.northbean.shipment#id",
-                    "label": "id",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  },
-                  {
-                    "id": "com.northbean.shipment#name",
-                    "label": "name",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  },
-                  {
-                    "id": "com.northbean.shipment#orderId",
-                    "label": "orderId",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  },
-                  {
-                    "id": "com.northbean.shipment#carrier",
-                    "label": "carrier",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  }
-                ]
-              },
-              {
                 "id": "actions",
                 "label": "Actions",
                 "rows": []
@@ -26600,7 +19950,7 @@ export const mockProposedOntology = {
       "type": "cardGroup",
       "position": {
         "x": 2304,
-        "y": 2546
+        "y": 1680.5333333333333
       },
       "data": {
         "type": "cardGroup",
@@ -26634,42 +19984,6 @@ export const mockProposedOntology = {
             ],
             "change": "changed",
             "sections": [
-              {
-                "id": "properties",
-                "label": "Properties",
-                "rows": [
-                  {
-                    "id": "com.northbean.subscription#id",
-                    "label": "id",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  },
-                  {
-                    "id": "com.northbean.subscription#name",
-                    "label": "name",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  },
-                  {
-                    "id": "com.northbean.subscription#accountId",
-                    "label": "accountId",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  },
-                  {
-                    "id": "com.northbean.subscription#coffeeId",
-                    "label": "coffeeId",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  },
-                  {
-                    "id": "com.northbean.subscription#cadence",
-                    "label": "cadence",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  }
-                ]
-              },
               {
                 "id": "actions",
                 "label": "Actions",
@@ -26724,7 +20038,7 @@ export const mockProposedOntology = {
       "type": "cardGroup",
       "position": {
         "x": 2304,
-        "y": 1118
+        "y": 659
       },
       "data": {
         "type": "cardGroup",
@@ -26749,36 +20063,6 @@ export const mockProposedOntology = {
               }
             ],
             "sections": [
-              {
-                "id": "properties",
-                "label": "Properties",
-                "rows": [
-                  {
-                    "id": "com.northbean.order#id",
-                    "label": "id",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  },
-                  {
-                    "id": "com.northbean.order#name",
-                    "label": "name",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  },
-                  {
-                    "id": "com.northbean.order#subscriptionId",
-                    "label": "subscriptionId",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  },
-                  {
-                    "id": "com.northbean.order#total",
-                    "label": "total",
-                    "caption": "double",
-                    "icon": "hexagon"
-                  }
-                ]
-              },
               {
                 "id": "actions",
                 "label": "Actions",
@@ -26824,7 +20108,7 @@ export const mockProposedOntology = {
       "type": "cardGroup",
       "position": {
         "x": 2304,
-        "y": 1506
+        "y": 923
       },
       "data": {
         "type": "cardGroup",
@@ -26845,24 +20129,6 @@ export const mockProposedOntology = {
               }
             ],
             "sections": [
-              {
-                "id": "properties",
-                "label": "Properties",
-                "rows": [
-                  {
-                    "id": "com.northbean.businessEvent#id",
-                    "label": "id",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  },
-                  {
-                    "id": "com.northbean.businessEvent#name",
-                    "label": "name",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  }
-                ]
-              },
               {
                 "id": "actions",
                 "label": "Actions",
@@ -26910,7 +20176,7 @@ export const mockProposedOntology = {
       "type": "cardGroup",
       "position": {
         "x": 2304,
-        "y": 3006
+        "y": 1992.5333333333333
       },
       "data": {
         "type": "cardGroup",
@@ -26931,30 +20197,6 @@ export const mockProposedOntology = {
               }
             ],
             "sections": [
-              {
-                "id": "properties",
-                "label": "Properties",
-                "rows": [
-                  {
-                    "id": "com.northbean.actor#id",
-                    "label": "id",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  },
-                  {
-                    "id": "com.northbean.actor#name",
-                    "label": "name",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  },
-                  {
-                    "id": "com.northbean.actor#responsibility",
-                    "label": "responsibility",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  }
-                ]
-              },
               {
                 "id": "actions",
                 "label": "Actions",
@@ -27002,7 +20244,7 @@ export const mockProposedOntology = {
       "type": "cardGroup",
       "position": {
         "x": 0,
-        "y": 3809.6666666666665
+        "y": 2619.866666666667
       },
       "data": {
         "type": "cardGroup",
@@ -27023,30 +20265,6 @@ export const mockProposedOntology = {
               }
             ],
             "sections": [
-              {
-                "id": "properties",
-                "label": "Properties",
-                "rows": [
-                  {
-                    "id": "com.northbean.role#id",
-                    "label": "id",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  },
-                  {
-                    "id": "com.northbean.role#name",
-                    "label": "name",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  },
-                  {
-                    "id": "com.northbean.role#key",
-                    "label": "key",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  }
-                ]
-              },
               {
                 "id": "actions",
                 "label": "Actions",
@@ -27314,7 +20532,7 @@ export const mockProposedOntology = {
       "source": "objects-1",
       "target": "objects-2",
       "sourceHandle": "com.northbean.customerSegment:out",
-      "targetHandle": "com.northbean.customerAccount#segmentId:in",
+      "targetHandle": "com.northbean.customerAccount:in",
       "type": "association",
       "data": {
         "role": "hierarchy",
@@ -27353,7 +20571,7 @@ export const mockProposedOntology = {
       "source": "objects-1",
       "target": "objects-2",
       "sourceHandle": "com.northbean.productLine:out",
-      "targetHandle": "com.northbean.coffee#productLineId:in",
+      "targetHandle": "com.northbean.coffee:in",
       "type": "association",
       "data": {
         "role": "hierarchy",
@@ -27379,7 +20597,7 @@ export const mockProposedOntology = {
       "source": "ebm-metrics",
       "target": "ebm-success-criteria",
       "sourceHandle": "com.northbean.metric:out",
-      "targetHandle": "com.northbean.successCriterion#metricId:in",
+      "targetHandle": "com.northbean.successCriterion:in",
       "type": "association",
       "data": {
         "role": "measures",
@@ -27392,7 +20610,7 @@ export const mockProposedOntology = {
       "source": "ebm-hypotheses",
       "target": "ebm-success-criteria",
       "sourceHandle": "com.northbean.hypothesis:out",
-      "targetHandle": "com.northbean.successCriterion#hypothesisId:in",
+      "targetHandle": "com.northbean.successCriterion:in",
       "type": "association",
       "data": {
         "role": "measures",
@@ -27405,7 +20623,7 @@ export const mockProposedOntology = {
       "source": "ebm-hypotheses",
       "target": "ebm-experiments",
       "sourceHandle": "com.northbean.hypothesis:out",
-      "targetHandle": "com.northbean.experiment#hypothesisId:in",
+      "targetHandle": "com.northbean.experiment:in",
       "type": "association",
       "data": {
         "role": "tests",
@@ -27431,7 +20649,7 @@ export const mockProposedOntology = {
       "source": "ebm-goals",
       "target": "ebm-goals",
       "sourceHandle": "com.northbean.goal:out",
-      "targetHandle": "com.northbean.goal#parentGoalId:in",
+      "targetHandle": "com.northbean.goal:in",
       "type": "association",
       "data": {
         "role": "hierarchy",
@@ -27444,7 +20662,7 @@ export const mockProposedOntology = {
       "source": "mission",
       "target": "ebm-goals",
       "sourceHandle": "com.northbean.mission:out",
-      "targetHandle": "com.northbean.goal#missionId:in",
+      "targetHandle": "com.northbean.goal:in",
       "type": "association",
       "data": {
         "role": "hierarchy",
@@ -27470,7 +20688,7 @@ export const mockProposedOntology = {
       "source": "ebm-goals",
       "target": "ebm-hypotheses",
       "sourceHandle": "com.northbean.goal:out",
-      "targetHandle": "com.northbean.hypothesis#goalId:in",
+      "targetHandle": "com.northbean.hypothesis:in",
       "type": "association",
       "data": {
         "role": "hierarchy",
@@ -27483,7 +20701,7 @@ export const mockProposedOntology = {
       "source": "ebm-metrics",
       "target": "targets",
       "sourceHandle": "com.northbean.metric:out",
-      "targetHandle": "com.northbean.keyResult#metricId:in",
+      "targetHandle": "com.northbean.keyResult:in",
       "type": "association",
       "data": {
         "role": "measures",
@@ -27496,7 +20714,7 @@ export const mockProposedOntology = {
       "source": "ebm-goals",
       "target": "targets",
       "sourceHandle": "com.northbean.goal:out",
-      "targetHandle": "com.northbean.keyResult#goalId:in",
+      "targetHandle": "com.northbean.keyResult:in",
       "type": "association",
       "data": {
         "role": "measures",
@@ -27509,7 +20727,7 @@ export const mockProposedOntology = {
       "source": "ebm-metrics",
       "target": "ebm-experiments",
       "sourceHandle": "com.northbean.metric:out",
-      "targetHandle": "com.northbean.inputLimit#metricId:in",
+      "targetHandle": "com.northbean.inputLimit:in",
       "type": "association",
       "data": {
         "role": "constrains",
@@ -27522,7 +20740,7 @@ export const mockProposedOntology = {
       "source": "ebm-experiments",
       "target": "ebm-experiments",
       "sourceHandle": "com.northbean.experiment:out",
-      "targetHandle": "com.northbean.inputLimit#experimentId:in",
+      "targetHandle": "com.northbean.inputLimit:in",
       "type": "association",
       "data": {
         "role": "constrains",
@@ -27535,7 +20753,7 @@ export const mockProposedOntology = {
       "source": "business",
       "target": "ebm-metrics",
       "sourceHandle": "com.northbean.business:out",
-      "targetHandle": "com.northbean.metric#businessId:in",
+      "targetHandle": "com.northbean.metric:in",
       "type": "association",
       "data": {
         "role": "ownership",
@@ -27552,7 +20770,7 @@ export const mockProposedOntology = {
       "source": "vision",
       "target": "mission",
       "sourceHandle": "com.northbean.vision:out",
-      "targetHandle": "com.northbean.mission#visionId:in",
+      "targetHandle": "com.northbean.mission:in",
       "type": "association",
       "data": {
         "role": "hierarchy",
@@ -27565,7 +20783,7 @@ export const mockProposedOntology = {
       "source": "objects-3",
       "target": "objects-4",
       "sourceHandle": "com.northbean.subscription:out",
-      "targetHandle": "com.northbean.order#subscriptionId:in",
+      "targetHandle": "com.northbean.order:in",
       "type": "association",
       "data": {
         "role": "hierarchy",
@@ -27578,7 +20796,7 @@ export const mockProposedOntology = {
       "source": "business",
       "target": "objects-1",
       "sourceHandle": "com.northbean.business:out",
-      "targetHandle": "com.northbean.productLine#businessId:in",
+      "targetHandle": "com.northbean.productLine:in",
       "type": "association",
       "data": {
         "role": "ownership",
@@ -27595,7 +20813,7 @@ export const mockProposedOntology = {
       "source": "objects-4",
       "target": "objects-5",
       "sourceHandle": "com.northbean.order:out",
-      "targetHandle": "com.northbean.refund#orderId:in",
+      "targetHandle": "com.northbean.refund:in",
       "type": "association",
       "data": {
         "role": "hierarchy",
@@ -27621,7 +20839,7 @@ export const mockProposedOntology = {
       "source": "business",
       "target": "objects-1",
       "sourceHandle": "com.northbean.business:out",
-      "targetHandle": "com.northbean.customerSegment#businessId:in",
+      "targetHandle": "com.northbean.customerSegment:in",
       "type": "association",
       "data": {
         "role": "ownership",
@@ -27638,7 +20856,7 @@ export const mockProposedOntology = {
       "source": "objects-4",
       "target": "objects-5",
       "sourceHandle": "com.northbean.order:out",
-      "targetHandle": "com.northbean.shipment#orderId:in",
+      "targetHandle": "com.northbean.shipment:in",
       "type": "association",
       "data": {
         "role": "hierarchy",
@@ -27651,7 +20869,7 @@ export const mockProposedOntology = {
       "source": "objects-2",
       "target": "objects-3",
       "sourceHandle": "com.northbean.customerAccount:out",
-      "targetHandle": "com.northbean.subscription#accountId:in",
+      "targetHandle": "com.northbean.subscription:in",
       "type": "association",
       "data": {
         "role": "hierarchy",
@@ -27664,7 +20882,7 @@ export const mockProposedOntology = {
       "source": "objects-2",
       "target": "objects-3",
       "sourceHandle": "com.northbean.coffee:out",
-      "targetHandle": "com.northbean.subscription#coffeeId:in",
+      "targetHandle": "com.northbean.subscription:in",
       "type": "association",
       "data": {
         "role": "supports",
@@ -27677,7 +20895,7 @@ export const mockProposedOntology = {
       "source": "business",
       "target": "vision",
       "sourceHandle": "com.northbean.business:out",
-      "targetHandle": "com.northbean.vision#businessId:in",
+      "targetHandle": "com.northbean.vision:in",
       "type": "association",
       "data": {
         "role": "hierarchy",
@@ -29549,19 +22767,22 @@ export const mockProposedInspections: Record<string, TwinInspection> = {
             "id": "r6",
             "name": "id",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           },
           {
             "id": "r7",
             "name": "name",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           },
           {
             "id": "r8",
             "name": "responsibility",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           }
         ]
       },
@@ -29608,156 +22829,6 @@ export const mockProposedInspections: Record<string, TwinInspection> = {
         },
         "nodeId": "actors",
         "rowId": "actor-support-lead"
-      },
-      "r6": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "actors",
-        "rowId": "com.northbean.actor#id"
-      },
-      "r7": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "actors",
-        "rowId": "com.northbean.actor#name"
-      },
-      "r8": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "actors",
-        "rowId": "com.northbean.actor#responsibility"
-      }
-    }
-  },
-  "ontology|actors|com.northbean.actor#id": {
-    "title": "id",
-    "description": "Property of Actor",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Actor",
-            "icon": "user"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "actors",
-        "rowId": "com.northbean.actor"
-      }
-    }
-  },
-  "ontology|actors|com.northbean.actor#name": {
-    "title": "name",
-    "description": "Property of Actor",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Actor",
-            "icon": "user"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "actors",
-        "rowId": "com.northbean.actor"
-      }
-    }
-  },
-  "ontology|actors|com.northbean.actor#responsibility": {
-    "title": "responsibility",
-    "description": "Property of Actor",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Actor",
-            "icon": "user"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "actors",
-        "rowId": "com.northbean.actor"
       }
     }
   },
@@ -30274,13 +23345,15 @@ export const mockProposedInspections: Record<string, TwinInspection> = {
             "id": "r7",
             "name": "id",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           },
           {
             "id": "r8",
             "name": "name",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           }
         ]
       },
@@ -30334,106 +23407,6 @@ export const mockProposedInspections: Record<string, TwinInspection> = {
         },
         "nodeId": "business",
         "rowId": "northbean"
-      },
-      "r7": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "business",
-        "rowId": "com.northbean.business#id"
-      },
-      "r8": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "business",
-        "rowId": "com.northbean.business#name"
-      }
-    }
-  },
-  "ontology|business|com.northbean.business#id": {
-    "title": "id",
-    "description": "Property of Business",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Business",
-            "icon": "landmark"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "business",
-        "rowId": "com.northbean.business"
-      }
-    }
-  },
-  "ontology|business|com.northbean.business#name": {
-    "title": "name",
-    "description": "Property of Business",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Business",
-            "icon": "landmark"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "business",
-        "rowId": "com.northbean.business"
       }
     }
   },
@@ -30712,13 +23685,15 @@ export const mockProposedInspections: Record<string, TwinInspection> = {
             "id": "r6",
             "name": "id",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           },
           {
             "id": "r7",
             "name": "name",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           }
         ]
       },
@@ -30765,106 +23740,6 @@ export const mockProposedInspections: Record<string, TwinInspection> = {
         },
         "nodeId": "events",
         "rowId": "evt-subscription-started"
-      },
-      "r6": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "events",
-        "rowId": "com.northbean.businessEvent#id"
-      },
-      "r7": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "events",
-        "rowId": "com.northbean.businessEvent#name"
-      }
-    }
-  },
-  "ontology|events|com.northbean.businessEvent#id": {
-    "title": "id",
-    "description": "Property of Business Event",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Business Event",
-            "icon": "activity"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "events",
-        "rowId": "com.northbean.businessEvent"
-      }
-    }
-  },
-  "ontology|events|com.northbean.businessEvent#name": {
-    "title": "name",
-    "description": "Property of Business Event",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Business Event",
-            "icon": "activity"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "events",
-        "rowId": "com.northbean.businessEvent"
       }
     }
   },
@@ -31295,13 +24170,15 @@ export const mockProposedInspections: Record<string, TwinInspection> = {
             "id": "r9",
             "name": "id",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           },
           {
             "id": "r10",
             "name": "name",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           }
         ]
       },
@@ -31369,106 +24246,6 @@ export const mockProposedInspections: Record<string, TwinInspection> = {
         },
         "nodeId": "capabilities",
         "rowId": "cap-support"
-      },
-      "r9": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "capabilities",
-        "rowId": "com.northbean.capability#id"
-      },
-      "r10": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "capabilities",
-        "rowId": "com.northbean.capability#name"
-      }
-    }
-  },
-  "ontology|capabilities|com.northbean.capability#id": {
-    "title": "id",
-    "description": "Property of Capability",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Capability",
-            "icon": "zap"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "capabilities",
-        "rowId": "com.northbean.capability"
-      }
-    }
-  },
-  "ontology|capabilities|com.northbean.capability#name": {
-    "title": "name",
-    "description": "Property of Capability",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Capability",
-            "icon": "zap"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "capabilities",
-        "rowId": "com.northbean.capability"
       }
     }
   },
@@ -32071,13 +24848,15 @@ export const mockProposedInspections: Record<string, TwinInspection> = {
             "id": "r5",
             "name": "id",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           },
           {
             "id": "r6",
             "name": "name",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           }
         ]
       },
@@ -32123,106 +24902,6 @@ export const mockProposedInspections: Record<string, TwinInspection> = {
         },
         "nodeId": "objects-1",
         "rowId": "channel-web"
-      },
-      "r5": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "objects-1",
-        "rowId": "com.northbean.channel#id"
-      },
-      "r6": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "objects-1",
-        "rowId": "com.northbean.channel#name"
-      }
-    }
-  },
-  "ontology|objects-1|com.northbean.channel#id": {
-    "title": "id",
-    "description": "Property of Channel",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Channel",
-            "icon": "box"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "objects-1",
-        "rowId": "com.northbean.channel"
-      }
-    }
-  },
-  "ontology|objects-1|com.northbean.channel#name": {
-    "title": "name",
-    "description": "Property of Channel",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Channel",
-            "icon": "box"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "objects-1",
-        "rowId": "com.northbean.channel"
       }
     }
   },
@@ -32513,25 +25192,29 @@ export const mockProposedInspections: Record<string, TwinInspection> = {
             "id": "r10",
             "name": "id",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           },
           {
             "id": "r11",
             "name": "name",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           },
           {
             "id": "r12",
             "name": "origin",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           },
           {
             "id": "r13",
             "name": "productLineId",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           }
         ]
       },
@@ -32606,226 +25289,6 @@ export const mockProposedInspections: Record<string, TwinInspection> = {
         },
         "nodeId": "objects-2",
         "rowId": "coffee-house"
-      },
-      "r10": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "objects-2",
-        "rowId": "com.northbean.coffee#id"
-      },
-      "r11": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "objects-2",
-        "rowId": "com.northbean.coffee#name"
-      },
-      "r12": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "objects-2",
-        "rowId": "com.northbean.coffee#origin"
-      },
-      "r13": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "objects-2",
-        "rowId": "com.northbean.coffee#productLineId"
-      }
-    }
-  },
-  "ontology|objects-2|com.northbean.coffee#id": {
-    "title": "id",
-    "description": "Property of Coffee",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Coffee",
-            "icon": "box"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "objects-2",
-        "rowId": "com.northbean.coffee"
-      }
-    }
-  },
-  "ontology|objects-2|com.northbean.coffee#name": {
-    "title": "name",
-    "description": "Property of Coffee",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Coffee",
-            "icon": "box"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "objects-2",
-        "rowId": "com.northbean.coffee"
-      }
-    }
-  },
-  "ontology|objects-2|com.northbean.coffee#origin": {
-    "title": "origin",
-    "description": "Property of Coffee",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Coffee",
-            "icon": "box"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "objects-2",
-        "rowId": "com.northbean.coffee"
-      }
-    }
-  },
-  "ontology|objects-2|com.northbean.coffee#productLineId": {
-    "title": "productLineId",
-    "description": "Property of Coffee",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Coffee",
-            "icon": "box"
-          }
-        ]
-      },
-      {
-        "id": "g2",
-        "title": "Links",
-        "icon": "link",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r2",
-            "name": "coffeeInLine → Product Line",
-            "icon": "link"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "objects-2",
-        "rowId": "com.northbean.coffee"
-      },
-      "r2": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "objects-1",
-        "rowId": "com.northbean.productLine"
       }
     }
   },
@@ -33444,19 +25907,22 @@ export const mockProposedInspections: Record<string, TwinInspection> = {
             "id": "r6",
             "name": "id",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           },
           {
             "id": "r7",
             "name": "name",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           },
           {
             "id": "r8",
             "name": "segmentId",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           }
         ]
       }
@@ -33482,176 +25948,6 @@ export const mockProposedInspections: Record<string, TwinInspection> = {
         },
         "nodeId": "objects-3",
         "rowId": "com.northbean.subscription"
-      },
-      "r6": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "objects-2",
-        "rowId": "com.northbean.customerAccount#id"
-      },
-      "r7": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "objects-2",
-        "rowId": "com.northbean.customerAccount#name"
-      },
-      "r8": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "objects-2",
-        "rowId": "com.northbean.customerAccount#segmentId"
-      }
-    }
-  },
-  "ontology|objects-2|com.northbean.customerAccount#id": {
-    "title": "id",
-    "description": "Property of Customer Account",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Customer Account",
-            "icon": "box"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "objects-2",
-        "rowId": "com.northbean.customerAccount"
-      }
-    }
-  },
-  "ontology|objects-2|com.northbean.customerAccount#name": {
-    "title": "name",
-    "description": "Property of Customer Account",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Customer Account",
-            "icon": "box"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "objects-2",
-        "rowId": "com.northbean.customerAccount"
-      }
-    }
-  },
-  "ontology|objects-2|com.northbean.customerAccount#segmentId": {
-    "title": "segmentId",
-    "description": "Property of Customer Account",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Customer Account",
-            "icon": "box"
-          }
-        ]
-      },
-      {
-        "id": "g2",
-        "title": "Links",
-        "icon": "link",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r2",
-            "name": "accountInSegment → Customer Segment",
-            "icon": "link"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "objects-2",
-        "rowId": "com.northbean.customerAccount"
-      },
-      "r2": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "objects-1",
-        "rowId": "com.northbean.customerSegment"
       }
     }
   },
@@ -33839,19 +26135,22 @@ export const mockProposedInspections: Record<string, TwinInspection> = {
             "id": "r10",
             "name": "id",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           },
           {
             "id": "r11",
             "name": "name",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           },
           {
             "id": "r12",
             "name": "businessId",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           }
         ]
       },
@@ -33926,176 +26225,6 @@ export const mockProposedInspections: Record<string, TwinInspection> = {
         },
         "nodeId": "objects-1",
         "rowId": "seg-offices"
-      },
-      "r10": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "objects-1",
-        "rowId": "com.northbean.customerSegment#id"
-      },
-      "r11": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "objects-1",
-        "rowId": "com.northbean.customerSegment#name"
-      },
-      "r12": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "objects-1",
-        "rowId": "com.northbean.customerSegment#businessId"
-      }
-    }
-  },
-  "ontology|objects-1|com.northbean.customerSegment#id": {
-    "title": "id",
-    "description": "Property of Customer Segment",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Customer Segment",
-            "icon": "box"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "objects-1",
-        "rowId": "com.northbean.customerSegment"
-      }
-    }
-  },
-  "ontology|objects-1|com.northbean.customerSegment#name": {
-    "title": "name",
-    "description": "Property of Customer Segment",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Customer Segment",
-            "icon": "box"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "objects-1",
-        "rowId": "com.northbean.customerSegment"
-      }
-    }
-  },
-  "ontology|objects-1|com.northbean.customerSegment#businessId": {
-    "title": "businessId",
-    "description": "Property of Customer Segment",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Customer Segment",
-            "icon": "box"
-          }
-        ]
-      },
-      {
-        "id": "g2",
-        "title": "Links",
-        "icon": "link",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r2",
-            "name": "segmentOfBusiness → Business",
-            "icon": "link"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "objects-1",
-        "rowId": "com.northbean.customerSegment"
-      },
-      "r2": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "business",
-        "rowId": "com.northbean.business"
       }
     }
   },
@@ -34633,25 +26762,29 @@ export const mockProposedInspections: Record<string, TwinInspection> = {
             "id": "r6",
             "name": "id",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           },
           {
             "id": "r7",
             "name": "name",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           },
           {
             "id": "r8",
             "name": "hypothesisId",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           },
           {
             "id": "r9",
             "name": "windowDays",
             "description": "integer",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           }
         ]
       },
@@ -34698,226 +26831,6 @@ export const mockProposedInspections: Record<string, TwinInspection> = {
         },
         "nodeId": "ebm-experiments",
         "rowId": "exp-skip-reminder"
-      },
-      "r6": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "ebm-experiments",
-        "rowId": "com.northbean.experiment#id"
-      },
-      "r7": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "ebm-experiments",
-        "rowId": "com.northbean.experiment#name"
-      },
-      "r8": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "ebm-experiments",
-        "rowId": "com.northbean.experiment#hypothesisId"
-      },
-      "r9": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "ebm-experiments",
-        "rowId": "com.northbean.experiment#windowDays"
-      }
-    }
-  },
-  "ontology|ebm-experiments|com.northbean.experiment#id": {
-    "title": "id",
-    "description": "Property of Experiment",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Experiment",
-            "icon": "refresh-cw"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "ebm-experiments",
-        "rowId": "com.northbean.experiment"
-      }
-    }
-  },
-  "ontology|ebm-experiments|com.northbean.experiment#name": {
-    "title": "name",
-    "description": "Property of Experiment",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Experiment",
-            "icon": "refresh-cw"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "ebm-experiments",
-        "rowId": "com.northbean.experiment"
-      }
-    }
-  },
-  "ontology|ebm-experiments|com.northbean.experiment#hypothesisId": {
-    "title": "hypothesisId",
-    "description": "Property of Experiment",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Experiment",
-            "icon": "refresh-cw"
-          }
-        ]
-      },
-      {
-        "id": "g2",
-        "title": "Links",
-        "icon": "link",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r2",
-            "name": "experimentOfHypothesis → Hypothesis",
-            "icon": "link"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "ebm-experiments",
-        "rowId": "com.northbean.experiment"
-      },
-      "r2": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "ebm-hypotheses",
-        "rowId": "com.northbean.hypothesis"
-      }
-    }
-  },
-  "ontology|ebm-experiments|com.northbean.experiment#windowDays": {
-    "title": "windowDays",
-    "description": "Property of Experiment",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "integer",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Experiment",
-            "icon": "refresh-cw"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "ebm-experiments",
-        "rowId": "com.northbean.experiment"
       }
     }
   },
@@ -35157,31 +27070,36 @@ export const mockProposedInspections: Record<string, TwinInspection> = {
             "id": "r11",
             "name": "id",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           },
           {
             "id": "r12",
             "name": "name",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           },
           {
             "id": "r13",
             "name": "level (Goal Level)",
             "description": "string · EBM orders goals in a chain from aspirational Vision and Mission down through Strategic, Intermediate, and Immediate Tactical Goals tested empirically.",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           },
           {
             "id": "r14",
             "name": "missionId",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           },
           {
             "id": "r15",
             "name": "parentGoalId",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           }
         ]
       },
@@ -35263,325 +27181,6 @@ export const mockProposedInspections: Record<string, TwinInspection> = {
         },
         "nodeId": "ebm-goals",
         "rowId": "goal-recurring-revenue"
-      },
-      "r11": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "ebm-goals",
-        "rowId": "com.northbean.goal#id"
-      },
-      "r12": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "ebm-goals",
-        "rowId": "com.northbean.goal#name"
-      },
-      "r13": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "ebm-goals",
-        "rowId": "com.northbean.goal#level"
-      },
-      "r14": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "ebm-goals",
-        "rowId": "com.northbean.goal#missionId"
-      },
-      "r15": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "ebm-goals",
-        "rowId": "com.northbean.goal#parentGoalId"
-      }
-    }
-  },
-  "ontology|ebm-goals|com.northbean.goal#id": {
-    "title": "id",
-    "description": "Property of Goal",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Goal",
-            "icon": "trending-up"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "ebm-goals",
-        "rowId": "com.northbean.goal"
-      }
-    }
-  },
-  "ontology|ebm-goals|com.northbean.goal#name": {
-    "title": "name",
-    "description": "Property of Goal",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Goal",
-            "icon": "trending-up"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "ebm-goals",
-        "rowId": "com.northbean.goal"
-      }
-    }
-  },
-  "ontology|ebm-goals|com.northbean.goal#level": {
-    "title": "level",
-    "description": "EBM orders goals in a chain from aspirational Vision and Mission down through Strategic, Intermediate, and Immediate Tactical Goals tested empirically.",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Goal",
-            "icon": "trending-up"
-          }
-        ]
-      },
-      {
-        "id": "g2",
-        "title": "Goal Level",
-        "icon": "tag",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r2",
-            "name": "Strategic (strategic)",
-            "description": "Important things the organization feels it needs to achieve to realize its Mission and Vision; far away with high uncertainty, pursued empirically through Intermediate Goals.",
-            "icon": "tag",
-            "clickable": false
-          },
-          {
-            "id": "r3",
-            "name": "Intermediate (intermediate)",
-            "description": "Measurable achievements whose attainment indicates the organization is on the path toward a Strategic Goal.",
-            "icon": "tag",
-            "clickable": false
-          },
-          {
-            "id": "r4",
-            "name": "Immediate Tactical (immediateTactical)",
-            "description": "The near-term focus of improvement efforts that guides hypotheses and experiments toward an Intermediate Goal.",
-            "icon": "tag",
-            "clickable": false
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "ebm-goals",
-        "rowId": "com.northbean.goal"
-      }
-    }
-  },
-  "ontology|ebm-goals|com.northbean.goal#missionId": {
-    "title": "missionId",
-    "description": "Property of Goal",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Goal",
-            "icon": "trending-up"
-          }
-        ]
-      },
-      {
-        "id": "g2",
-        "title": "Links",
-        "icon": "link",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r2",
-            "name": "goalServesMission → Mission",
-            "icon": "link"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "ebm-goals",
-        "rowId": "com.northbean.goal"
-      },
-      "r2": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "mission",
-        "rowId": "com.northbean.mission"
-      }
-    }
-  },
-  "ontology|ebm-goals|com.northbean.goal#parentGoalId": {
-    "title": "parentGoalId",
-    "description": "Property of Goal",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Goal",
-            "icon": "trending-up"
-          }
-        ]
-      },
-      {
-        "id": "g2",
-        "title": "Links",
-        "icon": "link",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r2",
-            "name": "goalServesGoal → Goal",
-            "icon": "link"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "ebm-goals",
-        "rowId": "com.northbean.goal"
-      },
-      "r2": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "ebm-goals",
-        "rowId": "com.northbean.goal"
       }
     }
   },
@@ -36135,25 +27734,29 @@ export const mockProposedInspections: Record<string, TwinInspection> = {
             "id": "r6",
             "name": "id",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           },
           {
             "id": "r7",
             "name": "name",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           },
           {
             "id": "r8",
             "name": "statement",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           },
           {
             "id": "r9",
             "name": "goalId",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           }
         ]
       },
@@ -36200,226 +27803,6 @@ export const mockProposedInspections: Record<string, TwinInspection> = {
         },
         "nodeId": "ebm-hypotheses",
         "rowId": "hyp-skip-reminder"
-      },
-      "r6": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "ebm-hypotheses",
-        "rowId": "com.northbean.hypothesis#id"
-      },
-      "r7": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "ebm-hypotheses",
-        "rowId": "com.northbean.hypothesis#name"
-      },
-      "r8": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "ebm-hypotheses",
-        "rowId": "com.northbean.hypothesis#statement"
-      },
-      "r9": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "ebm-hypotheses",
-        "rowId": "com.northbean.hypothesis#goalId"
-      }
-    }
-  },
-  "ontology|ebm-hypotheses|com.northbean.hypothesis#id": {
-    "title": "id",
-    "description": "Property of Hypothesis",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Hypothesis",
-            "icon": "message-square"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "ebm-hypotheses",
-        "rowId": "com.northbean.hypothesis"
-      }
-    }
-  },
-  "ontology|ebm-hypotheses|com.northbean.hypothesis#name": {
-    "title": "name",
-    "description": "Property of Hypothesis",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Hypothesis",
-            "icon": "message-square"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "ebm-hypotheses",
-        "rowId": "com.northbean.hypothesis"
-      }
-    }
-  },
-  "ontology|ebm-hypotheses|com.northbean.hypothesis#statement": {
-    "title": "statement",
-    "description": "Property of Hypothesis",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Hypothesis",
-            "icon": "message-square"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "ebm-hypotheses",
-        "rowId": "com.northbean.hypothesis"
-      }
-    }
-  },
-  "ontology|ebm-hypotheses|com.northbean.hypothesis#goalId": {
-    "title": "goalId",
-    "description": "Property of Hypothesis",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Hypothesis",
-            "icon": "message-square"
-          }
-        ]
-      },
-      {
-        "id": "g2",
-        "title": "Links",
-        "icon": "link",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r2",
-            "name": "hypothesisOfGoal → Goal",
-            "icon": "link"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "ebm-hypotheses",
-        "rowId": "com.northbean.hypothesis"
-      },
-      "r2": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "ebm-goals",
-        "rowId": "com.northbean.goal"
       }
     }
   },
@@ -36617,37 +28000,43 @@ export const mockProposedInspections: Record<string, TwinInspection> = {
             "id": "r5",
             "name": "id",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           },
           {
             "id": "r6",
             "name": "name",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           },
           {
             "id": "r7",
             "name": "experimentId",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           },
           {
             "id": "r8",
             "name": "metricId",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           },
           {
             "id": "r9",
             "name": "limit",
             "description": "double",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           },
           {
             "id": "r10",
             "name": "direction",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           }
         ]
       },
@@ -36687,346 +28076,6 @@ export const mockProposedInspections: Record<string, TwinInspection> = {
         },
         "nodeId": "ebm-experiments",
         "rowId": "limit-reminder-spend"
-      },
-      "r5": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "ebm-experiments",
-        "rowId": "com.northbean.inputLimit#id"
-      },
-      "r6": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "ebm-experiments",
-        "rowId": "com.northbean.inputLimit#name"
-      },
-      "r7": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "ebm-experiments",
-        "rowId": "com.northbean.inputLimit#experimentId"
-      },
-      "r8": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "ebm-experiments",
-        "rowId": "com.northbean.inputLimit#metricId"
-      },
-      "r9": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "ebm-experiments",
-        "rowId": "com.northbean.inputLimit#limit"
-      },
-      "r10": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "ebm-experiments",
-        "rowId": "com.northbean.inputLimit#direction"
-      }
-    }
-  },
-  "ontology|ebm-experiments|com.northbean.inputLimit#id": {
-    "title": "id",
-    "description": "Property of Input Limit",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Input Limit",
-            "icon": "wallet"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "ebm-experiments",
-        "rowId": "com.northbean.inputLimit"
-      }
-    }
-  },
-  "ontology|ebm-experiments|com.northbean.inputLimit#name": {
-    "title": "name",
-    "description": "Property of Input Limit",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Input Limit",
-            "icon": "wallet"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "ebm-experiments",
-        "rowId": "com.northbean.inputLimit"
-      }
-    }
-  },
-  "ontology|ebm-experiments|com.northbean.inputLimit#experimentId": {
-    "title": "experimentId",
-    "description": "Property of Input Limit",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Input Limit",
-            "icon": "wallet"
-          }
-        ]
-      },
-      {
-        "id": "g2",
-        "title": "Links",
-        "icon": "link",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r2",
-            "name": "limitOfExperiment → Experiment",
-            "icon": "link"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "ebm-experiments",
-        "rowId": "com.northbean.inputLimit"
-      },
-      "r2": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "ebm-experiments",
-        "rowId": "com.northbean.experiment"
-      }
-    }
-  },
-  "ontology|ebm-experiments|com.northbean.inputLimit#metricId": {
-    "title": "metricId",
-    "description": "Property of Input Limit",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Input Limit",
-            "icon": "wallet"
-          }
-        ]
-      },
-      {
-        "id": "g2",
-        "title": "Links",
-        "icon": "link",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r2",
-            "name": "limitMetric → Metric",
-            "icon": "link"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "ebm-experiments",
-        "rowId": "com.northbean.inputLimit"
-      },
-      "r2": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "ebm-metrics",
-        "rowId": "com.northbean.metric"
-      }
-    }
-  },
-  "ontology|ebm-experiments|com.northbean.inputLimit#limit": {
-    "title": "limit",
-    "description": "Property of Input Limit",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "double",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Input Limit",
-            "icon": "wallet"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "ebm-experiments",
-        "rowId": "com.northbean.inputLimit"
-      }
-    }
-  },
-  "ontology|ebm-experiments|com.northbean.inputLimit#direction": {
-    "title": "direction",
-    "description": "Property of Input Limit",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Input Limit",
-            "icon": "wallet"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "ebm-experiments",
-        "rowId": "com.northbean.inputLimit"
       }
     }
   },
@@ -37234,43 +28283,50 @@ export const mockProposedInspections: Record<string, TwinInspection> = {
             "id": "r7",
             "name": "id",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           },
           {
             "id": "r8",
             "name": "name",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           },
           {
             "id": "r9",
             "name": "goalId",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           },
           {
             "id": "r10",
             "name": "metricId",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           },
           {
             "id": "r11",
             "name": "target",
             "description": "double",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           },
           {
             "id": "r12",
             "name": "direction",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           },
           {
             "id": "r13",
             "name": "date",
             "description": "date",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           }
         ]
       },
@@ -37324,396 +28380,6 @@ export const mockProposedInspections: Record<string, TwinInspection> = {
         },
         "nodeId": "targets",
         "rowId": "kr-skips-10"
-      },
-      "r7": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "targets",
-        "rowId": "com.northbean.keyResult#id"
-      },
-      "r8": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "targets",
-        "rowId": "com.northbean.keyResult#name"
-      },
-      "r9": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "targets",
-        "rowId": "com.northbean.keyResult#goalId"
-      },
-      "r10": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "targets",
-        "rowId": "com.northbean.keyResult#metricId"
-      },
-      "r11": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "targets",
-        "rowId": "com.northbean.keyResult#target"
-      },
-      "r12": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "targets",
-        "rowId": "com.northbean.keyResult#direction"
-      },
-      "r13": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "targets",
-        "rowId": "com.northbean.keyResult#date"
-      }
-    }
-  },
-  "ontology|targets|com.northbean.keyResult#id": {
-    "title": "id",
-    "description": "Property of Key Result",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Key Result",
-            "icon": "circle-check"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "targets",
-        "rowId": "com.northbean.keyResult"
-      }
-    }
-  },
-  "ontology|targets|com.northbean.keyResult#name": {
-    "title": "name",
-    "description": "Property of Key Result",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Key Result",
-            "icon": "circle-check"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "targets",
-        "rowId": "com.northbean.keyResult"
-      }
-    }
-  },
-  "ontology|targets|com.northbean.keyResult#goalId": {
-    "title": "goalId",
-    "description": "Property of Key Result",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Key Result",
-            "icon": "circle-check"
-          }
-        ]
-      },
-      {
-        "id": "g2",
-        "title": "Links",
-        "icon": "link",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r2",
-            "name": "keyResultOfGoal → Goal",
-            "icon": "link"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "targets",
-        "rowId": "com.northbean.keyResult"
-      },
-      "r2": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "ebm-goals",
-        "rowId": "com.northbean.goal"
-      }
-    }
-  },
-  "ontology|targets|com.northbean.keyResult#metricId": {
-    "title": "metricId",
-    "description": "Property of Key Result",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Key Result",
-            "icon": "circle-check"
-          }
-        ]
-      },
-      {
-        "id": "g2",
-        "title": "Links",
-        "icon": "link",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r2",
-            "name": "keyResultMetric → Metric",
-            "icon": "link"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "targets",
-        "rowId": "com.northbean.keyResult"
-      },
-      "r2": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "ebm-metrics",
-        "rowId": "com.northbean.metric"
-      }
-    }
-  },
-  "ontology|targets|com.northbean.keyResult#target": {
-    "title": "target",
-    "description": "Property of Key Result",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "double",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Key Result",
-            "icon": "circle-check"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "targets",
-        "rowId": "com.northbean.keyResult"
-      }
-    }
-  },
-  "ontology|targets|com.northbean.keyResult#direction": {
-    "title": "direction",
-    "description": "Property of Key Result",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Key Result",
-            "icon": "circle-check"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "targets",
-        "rowId": "com.northbean.keyResult"
-      }
-    }
-  },
-  "ontology|targets|com.northbean.keyResult#date": {
-    "title": "date",
-    "description": "Property of Key Result",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "date",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Key Result",
-            "icon": "circle-check"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "targets",
-        "rowId": "com.northbean.keyResult"
       }
     }
   },
@@ -38197,37 +28863,43 @@ export const mockProposedInspections: Record<string, TwinInspection> = {
             "id": "r11",
             "name": "id",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           },
           {
             "id": "r12",
             "name": "name",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           },
           {
             "id": "r13",
             "name": "unit",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           },
           {
             "id": "r14",
             "name": "keyValueArea (Key Value Area)",
             "description": "string · Four lenses examining Market Value (CV, UV) and Organizational Capability (A2I, T2M). Inputs and activities do not belong to a Key Value Area.",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           },
           {
             "id": "r15",
             "name": "category (Measure Category)",
             "description": "string · Five EBM measure categories classifying what a measure actually observes, from internal effort to realized customer value.",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           },
           {
             "id": "r16",
             "name": "businessId",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           }
         ]
       },
@@ -38309,405 +28981,6 @@ export const mockProposedInspections: Record<string, TwinInspection> = {
         },
         "nodeId": "ebm-metrics",
         "rowId": "metric-skips"
-      },
-      "r11": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "ebm-metrics",
-        "rowId": "com.northbean.metric#id"
-      },
-      "r12": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "ebm-metrics",
-        "rowId": "com.northbean.metric#name"
-      },
-      "r13": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "ebm-metrics",
-        "rowId": "com.northbean.metric#unit"
-      },
-      "r14": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "ebm-metrics",
-        "rowId": "com.northbean.metric#keyValueArea"
-      },
-      "r15": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "ebm-metrics",
-        "rowId": "com.northbean.metric#category"
-      },
-      "r16": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "ebm-metrics",
-        "rowId": "com.northbean.metric#businessId"
-      }
-    }
-  },
-  "ontology|ebm-metrics|com.northbean.metric#id": {
-    "title": "id",
-    "description": "Property of Metric",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Metric",
-            "icon": "pie-chart"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "ebm-metrics",
-        "rowId": "com.northbean.metric"
-      }
-    }
-  },
-  "ontology|ebm-metrics|com.northbean.metric#name": {
-    "title": "name",
-    "description": "Property of Metric",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Metric",
-            "icon": "pie-chart"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "ebm-metrics",
-        "rowId": "com.northbean.metric"
-      }
-    }
-  },
-  "ontology|ebm-metrics|com.northbean.metric#unit": {
-    "title": "unit",
-    "description": "Property of Metric",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Metric",
-            "icon": "pie-chart"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "ebm-metrics",
-        "rowId": "com.northbean.metric"
-      }
-    }
-  },
-  "ontology|ebm-metrics|com.northbean.metric#keyValueArea": {
-    "title": "keyValueArea",
-    "description": "Four lenses examining Market Value (CV, UV) and Organizational Capability (A2I, T2M). Inputs and activities do not belong to a Key Value Area.",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Metric",
-            "icon": "pie-chart"
-          }
-        ]
-      },
-      {
-        "id": "g2",
-        "title": "Key Value Area",
-        "icon": "tag",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r2",
-            "name": "Current Value (CV)",
-            "description": "Measures that quantify the value the product or service delivers to customers and stakeholders today.",
-            "icon": "tag",
-            "clickable": false
-          },
-          {
-            "id": "r3",
-            "name": "Unrealized Value (UV)",
-            "description": "Measures the potential value the organization could realize if it met unmet customer desires and closed satisfaction gaps.",
-            "icon": "tag",
-            "clickable": false
-          },
-          {
-            "id": "r4",
-            "name": "Ability to Innovate (A2I)",
-            "description": "Measures the effectiveness of an organization in delivering new capabilities that solve problems or create new opportunities.",
-            "icon": "tag",
-            "clickable": false
-          },
-          {
-            "id": "r5",
-            "name": "Time-to-Market (T2M)",
-            "description": "Measures the responsiveness of an organization in delivering value and obtaining customer feedback quickly.",
-            "icon": "tag",
-            "clickable": false
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "ebm-metrics",
-        "rowId": "com.northbean.metric"
-      }
-    }
-  },
-  "ontology|ebm-metrics|com.northbean.metric#category": {
-    "title": "category",
-    "description": "Five EBM measure categories classifying what a measure actually observes, from internal effort to realized customer value.",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Metric",
-            "icon": "pie-chart"
-          }
-        ]
-      },
-      {
-        "id": "g2",
-        "title": "Measure Category",
-        "icon": "tag",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r2",
-            "name": "Input (input)",
-            "description": "Things the organization spends money or resources on. Inputs establish constraints on experiments and have no direct correlation with customer value.",
-            "icon": "tag",
-            "clickable": false
-          },
-          {
-            "id": "r3",
-            "name": "Activity (activity)",
-            "description": "Things people in the organization do (work performed, meetings, coding, reviews). Not evidence of customer value.",
-            "icon": "tag",
-            "clickable": false
-          },
-          {
-            "id": "r4",
-            "name": "Output (output)",
-            "description": "Things the organization produces (releases, features, reports). Easier to count, but not evidence of customer value on their own.",
-            "icon": "tag",
-            "clickable": false
-          },
-          {
-            "id": "r5",
-            "name": "Outcome (outcome)",
-            "description": "Desirable things a customer or user experiences: new or improved capability that was not achievable before.",
-            "icon": "tag",
-            "clickable": false
-          },
-          {
-            "id": "r6",
-            "name": "Impact (impact)",
-            "description": "Results the organization or its non-customer stakeholders (such as investors) achieve when customers achieve their desired outcomes.",
-            "icon": "tag",
-            "clickable": false
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "ebm-metrics",
-        "rowId": "com.northbean.metric"
-      }
-    }
-  },
-  "ontology|ebm-metrics|com.northbean.metric#businessId": {
-    "title": "businessId",
-    "description": "Property of Metric",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Metric",
-            "icon": "pie-chart"
-          }
-        ]
-      },
-      {
-        "id": "g2",
-        "title": "Links",
-        "icon": "link",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r2",
-            "name": "metricOfBusiness → Business",
-            "icon": "link"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "ebm-metrics",
-        "rowId": "com.northbean.metric"
-      },
-      "r2": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "business",
-        "rowId": "com.northbean.business"
       }
     }
   },
@@ -39299,25 +29572,29 @@ export const mockProposedInspections: Record<string, TwinInspection> = {
             "id": "r5",
             "name": "id",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           },
           {
             "id": "r6",
             "name": "name",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           },
           {
             "id": "r7",
             "name": "statement",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           },
           {
             "id": "r8",
             "name": "visionId",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           }
         ]
       },
@@ -39357,226 +29634,6 @@ export const mockProposedInspections: Record<string, TwinInspection> = {
         },
         "nodeId": "mission",
         "rowId": "mission-northbean"
-      },
-      "r5": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "mission",
-        "rowId": "com.northbean.mission#id"
-      },
-      "r6": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "mission",
-        "rowId": "com.northbean.mission#name"
-      },
-      "r7": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "mission",
-        "rowId": "com.northbean.mission#statement"
-      },
-      "r8": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "mission",
-        "rowId": "com.northbean.mission#visionId"
-      }
-    }
-  },
-  "ontology|mission|com.northbean.mission#id": {
-    "title": "id",
-    "description": "Property of Mission",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Mission",
-            "icon": "rocket"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "mission",
-        "rowId": "com.northbean.mission"
-      }
-    }
-  },
-  "ontology|mission|com.northbean.mission#name": {
-    "title": "name",
-    "description": "Property of Mission",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Mission",
-            "icon": "rocket"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "mission",
-        "rowId": "com.northbean.mission"
-      }
-    }
-  },
-  "ontology|mission|com.northbean.mission#statement": {
-    "title": "statement",
-    "description": "Property of Mission",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Mission",
-            "icon": "rocket"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "mission",
-        "rowId": "com.northbean.mission"
-      }
-    }
-  },
-  "ontology|mission|com.northbean.mission#visionId": {
-    "title": "visionId",
-    "description": "Property of Mission",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Mission",
-            "icon": "rocket"
-          }
-        ]
-      },
-      {
-        "id": "g2",
-        "title": "Links",
-        "icon": "link",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r2",
-            "name": "missionServesVision → Vision",
-            "icon": "link"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "mission",
-        "rowId": "com.northbean.mission"
-      },
-      "r2": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "vision",
-        "rowId": "com.northbean.vision"
       }
     }
   },
@@ -39780,25 +29837,29 @@ export const mockProposedInspections: Record<string, TwinInspection> = {
             "id": "r8",
             "name": "id",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           },
           {
             "id": "r9",
             "name": "name",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           },
           {
             "id": "r10",
             "name": "subscriptionId",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           },
           {
             "id": "r11",
             "name": "total",
             "description": "double",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           }
         ]
       }
@@ -39838,226 +29899,6 @@ export const mockProposedInspections: Record<string, TwinInspection> = {
         },
         "nodeId": "objects-5",
         "rowId": "com.northbean.shipment"
-      },
-      "r8": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "objects-4",
-        "rowId": "com.northbean.order#id"
-      },
-      "r9": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "objects-4",
-        "rowId": "com.northbean.order#name"
-      },
-      "r10": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "objects-4",
-        "rowId": "com.northbean.order#subscriptionId"
-      },
-      "r11": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "objects-4",
-        "rowId": "com.northbean.order#total"
-      }
-    }
-  },
-  "ontology|objects-4|com.northbean.order#id": {
-    "title": "id",
-    "description": "Property of Order",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Order",
-            "icon": "box"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "objects-4",
-        "rowId": "com.northbean.order"
-      }
-    }
-  },
-  "ontology|objects-4|com.northbean.order#name": {
-    "title": "name",
-    "description": "Property of Order",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Order",
-            "icon": "box"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "objects-4",
-        "rowId": "com.northbean.order"
-      }
-    }
-  },
-  "ontology|objects-4|com.northbean.order#subscriptionId": {
-    "title": "subscriptionId",
-    "description": "Property of Order",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Order",
-            "icon": "box"
-          }
-        ]
-      },
-      {
-        "id": "g2",
-        "title": "Links",
-        "icon": "link",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r2",
-            "name": "orderOfSubscription → Subscription",
-            "icon": "link"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "objects-4",
-        "rowId": "com.northbean.order"
-      },
-      "r2": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "objects-3",
-        "rowId": "com.northbean.subscription"
-      }
-    }
-  },
-  "ontology|objects-4|com.northbean.order#total": {
-    "title": "total",
-    "description": "Property of Order",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "double",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Order",
-            "icon": "box"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "objects-4",
-        "rowId": "com.northbean.order"
       }
     }
   },
@@ -40370,114 +30211,6 @@ export const mockProposedInspections: Record<string, TwinInspection> = {
             "id": "r8",
             "name": "No live binding",
             "icon": "warning",
-            "clickable": false
-          }
-        ]
-      }
-    ],
-    "targets": {}
-  },
-  "ontology|policies|com.northbean.policy#id": {
-    "title": "id",
-    "description": "Property of Policy",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Policy",
-            "icon": "shield-check",
-            "clickable": false
-          }
-        ]
-      }
-    ],
-    "targets": {}
-  },
-  "ontology|policies|com.northbean.policy#name": {
-    "title": "name",
-    "description": "Property of Policy",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Policy",
-            "icon": "shield-check",
-            "clickable": false
-          }
-        ]
-      }
-    ],
-    "targets": {}
-  },
-  "ontology|policies|com.northbean.policy#rule": {
-    "title": "rule",
-    "description": "Property of Policy",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Policy",
-            "icon": "shield-check",
             "clickable": false
           }
         ]
@@ -40819,19 +30552,22 @@ export const mockProposedInspections: Record<string, TwinInspection> = {
             "id": "r7",
             "name": "id",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           },
           {
             "id": "r8",
             "name": "name",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           },
           {
             "id": "r9",
             "name": "businessId",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           }
         ]
       },
@@ -40885,176 +30621,6 @@ export const mockProposedInspections: Record<string, TwinInspection> = {
         },
         "nodeId": "objects-1",
         "rowId": "line-single-origin"
-      },
-      "r7": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "objects-1",
-        "rowId": "com.northbean.productLine#id"
-      },
-      "r8": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "objects-1",
-        "rowId": "com.northbean.productLine#name"
-      },
-      "r9": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "objects-1",
-        "rowId": "com.northbean.productLine#businessId"
-      }
-    }
-  },
-  "ontology|objects-1|com.northbean.productLine#id": {
-    "title": "id",
-    "description": "Property of Product Line",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Product Line",
-            "icon": "box"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "objects-1",
-        "rowId": "com.northbean.productLine"
-      }
-    }
-  },
-  "ontology|objects-1|com.northbean.productLine#name": {
-    "title": "name",
-    "description": "Property of Product Line",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Product Line",
-            "icon": "box"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "objects-1",
-        "rowId": "com.northbean.productLine"
-      }
-    }
-  },
-  "ontology|objects-1|com.northbean.productLine#businessId": {
-    "title": "businessId",
-    "description": "Property of Product Line",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Product Line",
-            "icon": "box"
-          }
-        ]
-      },
-      {
-        "id": "g2",
-        "title": "Links",
-        "icon": "link",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r2",
-            "name": "productLineOfBusiness → Business",
-            "icon": "link"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "objects-1",
-        "rowId": "com.northbean.productLine"
-      },
-      "r2": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "business",
-        "rowId": "com.northbean.business"
       }
     }
   },
@@ -41391,25 +30957,29 @@ export const mockProposedInspections: Record<string, TwinInspection> = {
             "id": "r6",
             "name": "id",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           },
           {
             "id": "r7",
             "name": "name",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           },
           {
             "id": "r8",
             "name": "orderId",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           },
           {
             "id": "r9",
             "name": "amount",
             "description": "double",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           }
         ]
       }
@@ -41435,226 +31005,6 @@ export const mockProposedInspections: Record<string, TwinInspection> = {
         },
         "nodeId": "objects-4",
         "rowId": "com.northbean.order"
-      },
-      "r6": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "objects-5",
-        "rowId": "com.northbean.refund#id"
-      },
-      "r7": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "objects-5",
-        "rowId": "com.northbean.refund#name"
-      },
-      "r8": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "objects-5",
-        "rowId": "com.northbean.refund#orderId"
-      },
-      "r9": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "objects-5",
-        "rowId": "com.northbean.refund#amount"
-      }
-    }
-  },
-  "ontology|objects-5|com.northbean.refund#id": {
-    "title": "id",
-    "description": "Property of Refund",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Refund",
-            "icon": "box"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "objects-5",
-        "rowId": "com.northbean.refund"
-      }
-    }
-  },
-  "ontology|objects-5|com.northbean.refund#name": {
-    "title": "name",
-    "description": "Property of Refund",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Refund",
-            "icon": "box"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "objects-5",
-        "rowId": "com.northbean.refund"
-      }
-    }
-  },
-  "ontology|objects-5|com.northbean.refund#orderId": {
-    "title": "orderId",
-    "description": "Property of Refund",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Refund",
-            "icon": "box"
-          }
-        ]
-      },
-      {
-        "id": "g2",
-        "title": "Links",
-        "icon": "link",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r2",
-            "name": "refundOfOrder → Order",
-            "icon": "link"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "objects-5",
-        "rowId": "com.northbean.refund"
-      },
-      "r2": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "objects-4",
-        "rowId": "com.northbean.order"
-      }
-    }
-  },
-  "ontology|objects-5|com.northbean.refund#amount": {
-    "title": "amount",
-    "description": "Property of Refund",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "double",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Refund",
-            "icon": "box"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "objects-5",
-        "rowId": "com.northbean.refund"
       }
     }
   },
@@ -41940,19 +31290,22 @@ export const mockProposedInspections: Record<string, TwinInspection> = {
             "id": "r6",
             "name": "id",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           },
           {
             "id": "r7",
             "name": "name",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           },
           {
             "id": "r8",
             "name": "key",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           }
         ]
       },
@@ -41999,156 +31352,6 @@ export const mockProposedInspections: Record<string, TwinInspection> = {
         },
         "nodeId": "roles",
         "rowId": "role-support-lead"
-      },
-      "r6": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "roles",
-        "rowId": "com.northbean.role#id"
-      },
-      "r7": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "roles",
-        "rowId": "com.northbean.role#name"
-      },
-      "r8": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "roles",
-        "rowId": "com.northbean.role#key"
-      }
-    }
-  },
-  "ontology|roles|com.northbean.role#id": {
-    "title": "id",
-    "description": "Property of Role",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Role",
-            "icon": "user"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "roles",
-        "rowId": "com.northbean.role"
-      }
-    }
-  },
-  "ontology|roles|com.northbean.role#name": {
-    "title": "name",
-    "description": "Property of Role",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Role",
-            "icon": "user"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "roles",
-        "rowId": "com.northbean.role"
-      }
-    }
-  },
-  "ontology|roles|com.northbean.role#key": {
-    "title": "key",
-    "description": "Property of Role",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Role",
-            "icon": "user"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "roles",
-        "rowId": "com.northbean.role"
       }
     }
   },
@@ -42637,25 +31840,29 @@ export const mockProposedInspections: Record<string, TwinInspection> = {
             "id": "r3",
             "name": "id",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           },
           {
             "id": "r4",
             "name": "name",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           },
           {
             "id": "r5",
             "name": "orderId",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           },
           {
             "id": "r6",
             "name": "carrier",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           }
         ]
       },
@@ -42681,226 +31888,6 @@ export const mockProposedInspections: Record<string, TwinInspection> = {
         },
         "nodeId": "objects-4",
         "rowId": "com.northbean.order"
-      },
-      "r3": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "objects-5",
-        "rowId": "com.northbean.shipment#id"
-      },
-      "r4": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "objects-5",
-        "rowId": "com.northbean.shipment#name"
-      },
-      "r5": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "objects-5",
-        "rowId": "com.northbean.shipment#orderId"
-      },
-      "r6": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "objects-5",
-        "rowId": "com.northbean.shipment#carrier"
-      }
-    }
-  },
-  "ontology|objects-5|com.northbean.shipment#id": {
-    "title": "id",
-    "description": "Property of Shipment",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Shipment",
-            "icon": "box"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "objects-5",
-        "rowId": "com.northbean.shipment"
-      }
-    }
-  },
-  "ontology|objects-5|com.northbean.shipment#name": {
-    "title": "name",
-    "description": "Property of Shipment",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Shipment",
-            "icon": "box"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "objects-5",
-        "rowId": "com.northbean.shipment"
-      }
-    }
-  },
-  "ontology|objects-5|com.northbean.shipment#orderId": {
-    "title": "orderId",
-    "description": "Property of Shipment",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Shipment",
-            "icon": "box"
-          }
-        ]
-      },
-      {
-        "id": "g2",
-        "title": "Links",
-        "icon": "link",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r2",
-            "name": "shipmentOfOrder → Order",
-            "icon": "link"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "objects-5",
-        "rowId": "com.northbean.shipment"
-      },
-      "r2": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "objects-4",
-        "rowId": "com.northbean.order"
-      }
-    }
-  },
-  "ontology|objects-5|com.northbean.shipment#carrier": {
-    "title": "carrier",
-    "description": "Property of Shipment",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Shipment",
-            "icon": "box"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "objects-5",
-        "rowId": "com.northbean.shipment"
       }
     }
   },
@@ -42959,261 +31946,6 @@ export const mockProposedInspections: Record<string, TwinInspection> = {
     ],
     "targets": {
       "r2": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "objects-3",
-        "rowId": "com.northbean.subscription"
-      }
-    }
-  },
-  "ontology|objects-3|com.northbean.subscription#id": {
-    "title": "id",
-    "description": "Property of Subscription",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Subscription",
-            "icon": "box"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "objects-3",
-        "rowId": "com.northbean.subscription"
-      }
-    }
-  },
-  "ontology|objects-3|com.northbean.subscription#name": {
-    "title": "name",
-    "description": "Property of Subscription",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Subscription",
-            "icon": "box"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "objects-3",
-        "rowId": "com.northbean.subscription"
-      }
-    }
-  },
-  "ontology|objects-3|com.northbean.subscription#accountId": {
-    "title": "accountId",
-    "description": "Property of Subscription",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Subscription",
-            "icon": "box"
-          }
-        ]
-      },
-      {
-        "id": "g2",
-        "title": "Links",
-        "icon": "link",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r2",
-            "name": "subscriptionOfAccount → Customer Account",
-            "icon": "link"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "objects-3",
-        "rowId": "com.northbean.subscription"
-      },
-      "r2": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "objects-2",
-        "rowId": "com.northbean.customerAccount"
-      }
-    }
-  },
-  "ontology|objects-3|com.northbean.subscription#coffeeId": {
-    "title": "coffeeId",
-    "description": "Property of Subscription",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Subscription",
-            "icon": "box"
-          }
-        ]
-      },
-      {
-        "id": "g2",
-        "title": "Links",
-        "icon": "link",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r2",
-            "name": "subscriptionToCoffee → Coffee",
-            "icon": "link"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "objects-3",
-        "rowId": "com.northbean.subscription"
-      },
-      "r2": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "objects-2",
-        "rowId": "com.northbean.coffee"
-      }
-    }
-  },
-  "ontology|objects-3|com.northbean.subscription#cadence": {
-    "title": "cadence",
-    "description": "Property of Subscription",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Subscription",
-            "icon": "box"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
         "level": {
           "kind": "ontology"
         },
@@ -43621,37 +32353,43 @@ export const mockProposedInspections: Record<string, TwinInspection> = {
             "id": "r5",
             "name": "id",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           },
           {
             "id": "r6",
             "name": "name",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           },
           {
             "id": "r7",
             "name": "hypothesisId",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           },
           {
             "id": "r8",
             "name": "metricId",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           },
           {
             "id": "r9",
             "name": "direction",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           },
           {
             "id": "r10",
             "name": "threshold",
             "description": "double",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           }
         ]
       },
@@ -43691,346 +32429,6 @@ export const mockProposedInspections: Record<string, TwinInspection> = {
         },
         "nodeId": "ebm-success-criteria",
         "rowId": "crit-skips-under-10"
-      },
-      "r5": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "ebm-success-criteria",
-        "rowId": "com.northbean.successCriterion#id"
-      },
-      "r6": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "ebm-success-criteria",
-        "rowId": "com.northbean.successCriterion#name"
-      },
-      "r7": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "ebm-success-criteria",
-        "rowId": "com.northbean.successCriterion#hypothesisId"
-      },
-      "r8": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "ebm-success-criteria",
-        "rowId": "com.northbean.successCriterion#metricId"
-      },
-      "r9": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "ebm-success-criteria",
-        "rowId": "com.northbean.successCriterion#direction"
-      },
-      "r10": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "ebm-success-criteria",
-        "rowId": "com.northbean.successCriterion#threshold"
-      }
-    }
-  },
-  "ontology|ebm-success-criteria|com.northbean.successCriterion#id": {
-    "title": "id",
-    "description": "Property of Success Criterion",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Success Criterion",
-            "icon": "check"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "ebm-success-criteria",
-        "rowId": "com.northbean.successCriterion"
-      }
-    }
-  },
-  "ontology|ebm-success-criteria|com.northbean.successCriterion#name": {
-    "title": "name",
-    "description": "Property of Success Criterion",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Success Criterion",
-            "icon": "check"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "ebm-success-criteria",
-        "rowId": "com.northbean.successCriterion"
-      }
-    }
-  },
-  "ontology|ebm-success-criteria|com.northbean.successCriterion#hypothesisId": {
-    "title": "hypothesisId",
-    "description": "Property of Success Criterion",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Success Criterion",
-            "icon": "check"
-          }
-        ]
-      },
-      {
-        "id": "g2",
-        "title": "Links",
-        "icon": "link",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r2",
-            "name": "criterionOfHypothesis → Hypothesis",
-            "icon": "link"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "ebm-success-criteria",
-        "rowId": "com.northbean.successCriterion"
-      },
-      "r2": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "ebm-hypotheses",
-        "rowId": "com.northbean.hypothesis"
-      }
-    }
-  },
-  "ontology|ebm-success-criteria|com.northbean.successCriterion#metricId": {
-    "title": "metricId",
-    "description": "Property of Success Criterion",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Success Criterion",
-            "icon": "check"
-          }
-        ]
-      },
-      {
-        "id": "g2",
-        "title": "Links",
-        "icon": "link",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r2",
-            "name": "criterionMetric → Metric",
-            "icon": "link"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "ebm-success-criteria",
-        "rowId": "com.northbean.successCriterion"
-      },
-      "r2": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "ebm-metrics",
-        "rowId": "com.northbean.metric"
-      }
-    }
-  },
-  "ontology|ebm-success-criteria|com.northbean.successCriterion#direction": {
-    "title": "direction",
-    "description": "Property of Success Criterion",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Success Criterion",
-            "icon": "check"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "ebm-success-criteria",
-        "rowId": "com.northbean.successCriterion"
-      }
-    }
-  },
-  "ontology|ebm-success-criteria|com.northbean.successCriterion#threshold": {
-    "title": "threshold",
-    "description": "Property of Success Criterion",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "double",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Success Criterion",
-            "icon": "check"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "ebm-success-criteria",
-        "rowId": "com.northbean.successCriterion"
       }
     }
   },
@@ -44228,13 +32626,15 @@ export const mockProposedInspections: Record<string, TwinInspection> = {
             "id": "r5",
             "name": "id",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           },
           {
             "id": "r6",
             "name": "name",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           }
         ]
       },
@@ -44274,106 +32674,6 @@ export const mockProposedInspections: Record<string, TwinInspection> = {
         },
         "nodeId": "objects-1",
         "rowId": "vp-traceable"
-      },
-      "r5": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "objects-1",
-        "rowId": "com.northbean.valueProposition#id"
-      },
-      "r6": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "objects-1",
-        "rowId": "com.northbean.valueProposition#name"
-      }
-    }
-  },
-  "ontology|objects-1|com.northbean.valueProposition#id": {
-    "title": "id",
-    "description": "Property of Value Proposition",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Value Proposition",
-            "icon": "box"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "objects-1",
-        "rowId": "com.northbean.valueProposition"
-      }
-    }
-  },
-  "ontology|objects-1|com.northbean.valueProposition#name": {
-    "title": "name",
-    "description": "Property of Value Proposition",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Value Proposition",
-            "icon": "box"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "objects-1",
-        "rowId": "com.northbean.valueProposition"
       }
     }
   },
@@ -44642,25 +32942,29 @@ export const mockProposedInspections: Record<string, TwinInspection> = {
             "id": "r5",
             "name": "id",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           },
           {
             "id": "r6",
             "name": "name",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           },
           {
             "id": "r7",
             "name": "statement",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           },
           {
             "id": "r8",
             "name": "businessId",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           }
         ]
       },
@@ -44700,226 +33004,6 @@ export const mockProposedInspections: Record<string, TwinInspection> = {
         },
         "nodeId": "vision",
         "rowId": "vision-northbean"
-      },
-      "r5": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "vision",
-        "rowId": "com.northbean.vision#id"
-      },
-      "r6": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "vision",
-        "rowId": "com.northbean.vision#name"
-      },
-      "r7": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "vision",
-        "rowId": "com.northbean.vision#statement"
-      },
-      "r8": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "vision",
-        "rowId": "com.northbean.vision#businessId"
-      }
-    }
-  },
-  "ontology|vision|com.northbean.vision#id": {
-    "title": "id",
-    "description": "Property of Vision",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Vision",
-            "icon": "globe"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "vision",
-        "rowId": "com.northbean.vision"
-      }
-    }
-  },
-  "ontology|vision|com.northbean.vision#name": {
-    "title": "name",
-    "description": "Property of Vision",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Vision",
-            "icon": "globe"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "vision",
-        "rowId": "com.northbean.vision"
-      }
-    }
-  },
-  "ontology|vision|com.northbean.vision#statement": {
-    "title": "statement",
-    "description": "Property of Vision",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Vision",
-            "icon": "globe"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "vision",
-        "rowId": "com.northbean.vision"
-      }
-    }
-  },
-  "ontology|vision|com.northbean.vision#businessId": {
-    "title": "businessId",
-    "description": "Property of Vision",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Vision",
-            "icon": "globe"
-          }
-        ]
-      },
-      {
-        "id": "g2",
-        "title": "Links",
-        "icon": "link",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r2",
-            "name": "visionOfBusiness → Business",
-            "icon": "link"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "vision",
-        "rowId": "com.northbean.vision"
-      },
-      "r2": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "business",
-        "rowId": "com.northbean.business"
       }
     }
   },
@@ -45120,25 +33204,29 @@ export const mockProposedInspections: Record<string, TwinInspection> = {
             "id": "r8",
             "name": "id",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           },
           {
             "id": "r9",
             "name": "name",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           },
           {
             "id": "r10",
             "name": "purpose",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           },
           {
             "id": "r11",
             "name": "lifecycleStates",
             "description": "string[]",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           }
         ]
       },
@@ -45199,206 +33287,6 @@ export const mockProposedInspections: Record<string, TwinInspection> = {
         },
         "nodeId": "workflows",
         "rowId": "subscription-signup"
-      },
-      "r8": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "workflows",
-        "rowId": "com.northbean.workflow#id"
-      },
-      "r9": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "workflows",
-        "rowId": "com.northbean.workflow#name"
-      },
-      "r10": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "workflows",
-        "rowId": "com.northbean.workflow#purpose"
-      },
-      "r11": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "workflows",
-        "rowId": "com.northbean.workflow#lifecycleStates"
-      }
-    }
-  },
-  "ontology|workflows|com.northbean.workflow#id": {
-    "title": "id",
-    "description": "Property of Workflow",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Workflow",
-            "icon": "git-branch"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "workflows",
-        "rowId": "com.northbean.workflow"
-      }
-    }
-  },
-  "ontology|workflows|com.northbean.workflow#name": {
-    "title": "name",
-    "description": "Property of Workflow",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Workflow",
-            "icon": "git-branch"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "workflows",
-        "rowId": "com.northbean.workflow"
-      }
-    }
-  },
-  "ontology|workflows|com.northbean.workflow#purpose": {
-    "title": "purpose",
-    "description": "Property of Workflow",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Workflow",
-            "icon": "git-branch"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "workflows",
-        "rowId": "com.northbean.workflow"
-      }
-    }
-  },
-  "ontology|workflows|com.northbean.workflow#lifecycleStates": {
-    "title": "lifecycleStates",
-    "description": "Property of Workflow",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string[]",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Workflow",
-            "icon": "git-branch"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "workflows",
-        "rowId": "com.northbean.workflow"
       }
     }
   },
@@ -49656,7 +37544,7 @@ export const mockReleasedOntology = {
       "type": "cardGroup",
       "position": {
         "x": 0,
-        "y": 1300.6666666666665
+        "y": 817.3333333333333
       },
       "data": {
         "type": "cardGroup",
@@ -49677,24 +37565,6 @@ export const mockReleasedOntology = {
               }
             ],
             "sections": [
-              {
-                "id": "properties",
-                "label": "Properties",
-                "rows": [
-                  {
-                    "id": "com.northbean.business#id",
-                    "label": "id",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  },
-                  {
-                    "id": "com.northbean.business#name",
-                    "label": "name",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  }
-                ]
-              },
               {
                 "id": "actions",
                 "label": "Actions",
@@ -49727,7 +37597,7 @@ export const mockReleasedOntology = {
       "type": "cardGroup",
       "position": {
         "x": 384,
-        "y": 1276.6666666666665
+        "y": 817.3333333333333
       },
       "data": {
         "type": "cardGroup",
@@ -49748,36 +37618,6 @@ export const mockReleasedOntology = {
               }
             ],
             "sections": [
-              {
-                "id": "properties",
-                "label": "Properties",
-                "rows": [
-                  {
-                    "id": "com.northbean.vision#id",
-                    "label": "id",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  },
-                  {
-                    "id": "com.northbean.vision#name",
-                    "label": "name",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  },
-                  {
-                    "id": "com.northbean.vision#statement",
-                    "label": "statement",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  },
-                  {
-                    "id": "com.northbean.vision#businessId",
-                    "label": "businessId",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  }
-                ]
-              },
               {
                 "id": "actions",
                 "label": "Actions",
@@ -49810,7 +37650,7 @@ export const mockReleasedOntology = {
       "type": "cardGroup",
       "position": {
         "x": 768,
-        "y": 1276.6666666666665
+        "y": 817.3333333333333
       },
       "data": {
         "type": "cardGroup",
@@ -49831,36 +37671,6 @@ export const mockReleasedOntology = {
               }
             ],
             "sections": [
-              {
-                "id": "properties",
-                "label": "Properties",
-                "rows": [
-                  {
-                    "id": "com.northbean.mission#id",
-                    "label": "id",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  },
-                  {
-                    "id": "com.northbean.mission#name",
-                    "label": "name",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  },
-                  {
-                    "id": "com.northbean.mission#statement",
-                    "label": "statement",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  },
-                  {
-                    "id": "com.northbean.mission#visionId",
-                    "label": "visionId",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  }
-                ]
-              },
               {
                 "id": "actions",
                 "label": "Actions",
@@ -49893,7 +37703,7 @@ export const mockReleasedOntology = {
       "type": "cardGroup",
       "position": {
         "x": 1152,
-        "y": 1202.6666666666665
+        "y": 755.3333333333333
       },
       "data": {
         "type": "cardGroup",
@@ -49914,42 +37724,6 @@ export const mockReleasedOntology = {
               }
             ],
             "sections": [
-              {
-                "id": "properties",
-                "label": "Properties",
-                "rows": [
-                  {
-                    "id": "com.northbean.goal#id",
-                    "label": "id",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  },
-                  {
-                    "id": "com.northbean.goal#name",
-                    "label": "name",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  },
-                  {
-                    "id": "com.northbean.goal#level",
-                    "label": "level",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  },
-                  {
-                    "id": "com.northbean.goal#missionId",
-                    "label": "missionId",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  },
-                  {
-                    "id": "com.northbean.goal#parentGoalId",
-                    "label": "parentGoalId",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  }
-                ]
-              },
               {
                 "id": "actions",
                 "label": "Actions",
@@ -50023,7 +37797,7 @@ export const mockReleasedOntology = {
       "type": "cardGroup",
       "position": {
         "x": 1536,
-        "y": 1708
+        "y": 1044
       },
       "data": {
         "type": "cardGroup",
@@ -50044,24 +37818,6 @@ export const mockReleasedOntology = {
               }
             ],
             "sections": [
-              {
-                "id": "properties",
-                "label": "Properties",
-                "rows": [
-                  {
-                    "id": "com.northbean.capability#id",
-                    "label": "id",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  },
-                  {
-                    "id": "com.northbean.capability#name",
-                    "label": "name",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  }
-                ]
-              },
               {
                 "id": "actions",
                 "label": "Actions",
@@ -50128,7 +37884,7 @@ export const mockReleasedOntology = {
       "type": "cardGroup",
       "position": {
         "x": 1536,
-        "y": 2313.6666666666665
+        "y": 1475.8666666666666
       },
       "data": {
         "type": "cardGroup",
@@ -50152,24 +37908,6 @@ export const mockReleasedOntology = {
               }
             ],
             "sections": [
-              {
-                "id": "properties",
-                "label": "Properties",
-                "rows": [
-                  {
-                    "id": "com.northbean.channel#id",
-                    "label": "id",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  },
-                  {
-                    "id": "com.northbean.channel#name",
-                    "label": "name",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  }
-                ]
-              },
               {
                 "id": "actions",
                 "label": "Actions",
@@ -50218,30 +37956,6 @@ export const mockReleasedOntology = {
               }
             ],
             "sections": [
-              {
-                "id": "properties",
-                "label": "Properties",
-                "rows": [
-                  {
-                    "id": "com.northbean.customerSegment#id",
-                    "label": "id",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  },
-                  {
-                    "id": "com.northbean.customerSegment#name",
-                    "label": "name",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  },
-                  {
-                    "id": "com.northbean.customerSegment#businessId",
-                    "label": "businessId",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  }
-                ]
-              },
               {
                 "id": "actions",
                 "label": "Actions",
@@ -50307,30 +38021,6 @@ export const mockReleasedOntology = {
             ],
             "sections": [
               {
-                "id": "properties",
-                "label": "Properties",
-                "rows": [
-                  {
-                    "id": "com.northbean.productLine#id",
-                    "label": "id",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  },
-                  {
-                    "id": "com.northbean.productLine#name",
-                    "label": "name",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  },
-                  {
-                    "id": "com.northbean.productLine#businessId",
-                    "label": "businessId",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  }
-                ]
-              },
-              {
                 "id": "actions",
                 "label": "Actions",
                 "rows": []
@@ -50379,24 +38069,6 @@ export const mockReleasedOntology = {
             ],
             "sections": [
               {
-                "id": "properties",
-                "label": "Properties",
-                "rows": [
-                  {
-                    "id": "com.northbean.valueProposition#id",
-                    "label": "id",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  },
-                  {
-                    "id": "com.northbean.valueProposition#name",
-                    "label": "name",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  }
-                ]
-              },
-              {
                 "id": "actions",
                 "label": "Actions",
                 "rows": []
@@ -50440,7 +38112,7 @@ export const mockReleasedOntology = {
       "type": "cardGroup",
       "position": {
         "x": 1536,
-        "y": 1018
+        "y": 643
       },
       "data": {
         "type": "cardGroup",
@@ -50461,36 +38133,6 @@ export const mockReleasedOntology = {
               }
             ],
             "sections": [
-              {
-                "id": "properties",
-                "label": "Properties",
-                "rows": [
-                  {
-                    "id": "com.northbean.hypothesis#id",
-                    "label": "id",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  },
-                  {
-                    "id": "com.northbean.hypothesis#name",
-                    "label": "name",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  },
-                  {
-                    "id": "com.northbean.hypothesis#statement",
-                    "label": "statement",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  },
-                  {
-                    "id": "com.northbean.hypothesis#goalId",
-                    "label": "goalId",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  }
-                ]
-              },
               {
                 "id": "actions",
                 "label": "Actions",
@@ -50523,7 +38165,7 @@ export const mockReleasedOntology = {
       "type": "cardGroup",
       "position": {
         "x": 1536,
-        "y": 26
+        "y": 38
       },
       "data": {
         "type": "cardGroup",
@@ -50544,54 +38186,6 @@ export const mockReleasedOntology = {
               }
             ],
             "sections": [
-              {
-                "id": "properties",
-                "label": "Properties",
-                "rows": [
-                  {
-                    "id": "com.northbean.keyResult#id",
-                    "label": "id",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  },
-                  {
-                    "id": "com.northbean.keyResult#name",
-                    "label": "name",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  },
-                  {
-                    "id": "com.northbean.keyResult#goalId",
-                    "label": "goalId",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  },
-                  {
-                    "id": "com.northbean.keyResult#metricId",
-                    "label": "metricId",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  },
-                  {
-                    "id": "com.northbean.keyResult#target",
-                    "label": "target",
-                    "caption": "double",
-                    "icon": "hexagon"
-                  },
-                  {
-                    "id": "com.northbean.keyResult#direction",
-                    "label": "direction",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  },
-                  {
-                    "id": "com.northbean.keyResult#date",
-                    "label": "date",
-                    "caption": "date",
-                    "icon": "hexagon"
-                  }
-                ]
-              },
               {
                 "id": "actions",
                 "label": "Actions",
@@ -50634,7 +38228,7 @@ export const mockReleasedOntology = {
       "type": "cardGroup",
       "position": {
         "x": 1920,
-        "y": 1696
+        "y": 1056
       },
       "data": {
         "type": "cardGroup",
@@ -50655,36 +38249,6 @@ export const mockReleasedOntology = {
               }
             ],
             "sections": [
-              {
-                "id": "properties",
-                "label": "Properties",
-                "rows": [
-                  {
-                    "id": "com.northbean.workflow#id",
-                    "label": "id",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  },
-                  {
-                    "id": "com.northbean.workflow#name",
-                    "label": "name",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  },
-                  {
-                    "id": "com.northbean.workflow#purpose",
-                    "label": "purpose",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  },
-                  {
-                    "id": "com.northbean.workflow#lifecycleStates",
-                    "label": "lifecycleStates",
-                    "caption": "string[]",
-                    "icon": "hexagon"
-                  }
-                ]
-              },
               {
                 "id": "actions",
                 "label": "Actions",
@@ -50744,7 +38308,7 @@ export const mockReleasedOntology = {
       "type": "cardGroup",
       "position": {
         "x": 1920,
-        "y": 2629.6666666666665
+        "y": 1727.8666666666666
       },
       "data": {
         "type": "cardGroup",
@@ -50765,36 +38329,6 @@ export const mockReleasedOntology = {
               }
             ],
             "sections": [
-              {
-                "id": "properties",
-                "label": "Properties",
-                "rows": [
-                  {
-                    "id": "com.northbean.coffee#id",
-                    "label": "id",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  },
-                  {
-                    "id": "com.northbean.coffee#name",
-                    "label": "name",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  },
-                  {
-                    "id": "com.northbean.coffee#origin",
-                    "label": "origin",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  },
-                  {
-                    "id": "com.northbean.coffee#productLineId",
-                    "label": "productLineId",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  }
-                ]
-              },
               {
                 "id": "actions",
                 "label": "Actions",
@@ -50867,30 +38401,6 @@ export const mockReleasedOntology = {
             ],
             "sections": [
               {
-                "id": "properties",
-                "label": "Properties",
-                "rows": [
-                  {
-                    "id": "com.northbean.customerAccount#id",
-                    "label": "id",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  },
-                  {
-                    "id": "com.northbean.customerAccount#name",
-                    "label": "name",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  },
-                  {
-                    "id": "com.northbean.customerAccount#segmentId",
-                    "label": "segmentId",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  }
-                ]
-              },
-              {
                 "id": "actions",
                 "label": "Actions",
                 "rows": [
@@ -50923,7 +38433,7 @@ export const mockReleasedOntology = {
       "type": "cardGroup",
       "position": {
         "x": 1920,
-        "y": 1284
+        "y": 816
       },
       "data": {
         "type": "cardGroup",
@@ -50944,48 +38454,6 @@ export const mockReleasedOntology = {
               }
             ],
             "sections": [
-              {
-                "id": "properties",
-                "label": "Properties",
-                "rows": [
-                  {
-                    "id": "com.northbean.successCriterion#id",
-                    "label": "id",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  },
-                  {
-                    "id": "com.northbean.successCriterion#name",
-                    "label": "name",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  },
-                  {
-                    "id": "com.northbean.successCriterion#hypothesisId",
-                    "label": "hypothesisId",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  },
-                  {
-                    "id": "com.northbean.successCriterion#metricId",
-                    "label": "metricId",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  },
-                  {
-                    "id": "com.northbean.successCriterion#direction",
-                    "label": "direction",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  },
-                  {
-                    "id": "com.northbean.successCriterion#threshold",
-                    "label": "threshold",
-                    "caption": "double",
-                    "icon": "hexagon"
-                  }
-                ]
-              },
               {
                 "id": "actions",
                 "label": "Actions",
@@ -51018,7 +38486,7 @@ export const mockReleasedOntology = {
       "type": "cardGroup",
       "position": {
         "x": 1920,
-        "y": 536
+        "y": 364
       },
       "data": {
         "type": "cardGroup",
@@ -51039,36 +38507,6 @@ export const mockReleasedOntology = {
               }
             ],
             "sections": [
-              {
-                "id": "properties",
-                "label": "Properties",
-                "rows": [
-                  {
-                    "id": "com.northbean.experiment#id",
-                    "label": "id",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  },
-                  {
-                    "id": "com.northbean.experiment#name",
-                    "label": "name",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  },
-                  {
-                    "id": "com.northbean.experiment#hypothesisId",
-                    "label": "hypothesisId",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  },
-                  {
-                    "id": "com.northbean.experiment#windowDays",
-                    "label": "windowDays",
-                    "caption": "integer",
-                    "icon": "hexagon"
-                  }
-                ]
-              },
               {
                 "id": "actions",
                 "label": "Actions",
@@ -51112,48 +38550,6 @@ export const mockReleasedOntology = {
               }
             ],
             "sections": [
-              {
-                "id": "properties",
-                "label": "Properties",
-                "rows": [
-                  {
-                    "id": "com.northbean.inputLimit#id",
-                    "label": "id",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  },
-                  {
-                    "id": "com.northbean.inputLimit#name",
-                    "label": "name",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  },
-                  {
-                    "id": "com.northbean.inputLimit#experimentId",
-                    "label": "experimentId",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  },
-                  {
-                    "id": "com.northbean.inputLimit#metricId",
-                    "label": "metricId",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  },
-                  {
-                    "id": "com.northbean.inputLimit#limit",
-                    "label": "limit",
-                    "caption": "double",
-                    "icon": "hexagon"
-                  },
-                  {
-                    "id": "com.northbean.inputLimit#direction",
-                    "label": "direction",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  }
-                ]
-              },
               {
                 "id": "actions",
                 "label": "Actions",
@@ -51207,48 +38603,6 @@ export const mockReleasedOntology = {
               }
             ],
             "sections": [
-              {
-                "id": "properties",
-                "label": "Properties",
-                "rows": [
-                  {
-                    "id": "com.northbean.metric#id",
-                    "label": "id",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  },
-                  {
-                    "id": "com.northbean.metric#name",
-                    "label": "name",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  },
-                  {
-                    "id": "com.northbean.metric#unit",
-                    "label": "unit",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  },
-                  {
-                    "id": "com.northbean.metric#keyValueArea",
-                    "label": "keyValueArea",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  },
-                  {
-                    "id": "com.northbean.metric#category",
-                    "label": "category",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  },
-                  {
-                    "id": "com.northbean.metric#businessId",
-                    "label": "businessId",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  }
-                ]
-              },
               {
                 "id": "actions",
                 "label": "Actions",
@@ -51327,7 +38681,7 @@ export const mockReleasedOntology = {
       "type": "cardGroup",
       "position": {
         "x": 2304,
-        "y": 1894
+        "y": 1235
       },
       "data": {
         "type": "cardGroup",
@@ -51352,36 +38706,6 @@ export const mockReleasedOntology = {
               }
             ],
             "sections": [
-              {
-                "id": "properties",
-                "label": "Properties",
-                "rows": [
-                  {
-                    "id": "com.northbean.refund#id",
-                    "label": "id",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  },
-                  {
-                    "id": "com.northbean.refund#name",
-                    "label": "name",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  },
-                  {
-                    "id": "com.northbean.refund#orderId",
-                    "label": "orderId",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  },
-                  {
-                    "id": "com.northbean.refund#amount",
-                    "label": "amount",
-                    "caption": "double",
-                    "icon": "hexagon"
-                  }
-                ]
-              },
               {
                 "id": "actions",
                 "label": "Actions",
@@ -51432,36 +38756,6 @@ export const mockReleasedOntology = {
             ],
             "sections": [
               {
-                "id": "properties",
-                "label": "Properties",
-                "rows": [
-                  {
-                    "id": "com.northbean.shipment#id",
-                    "label": "id",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  },
-                  {
-                    "id": "com.northbean.shipment#name",
-                    "label": "name",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  },
-                  {
-                    "id": "com.northbean.shipment#orderId",
-                    "label": "orderId",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  },
-                  {
-                    "id": "com.northbean.shipment#carrier",
-                    "label": "carrier",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  }
-                ]
-              },
-              {
                 "id": "actions",
                 "label": "Actions",
                 "rows": []
@@ -51487,7 +38781,7 @@ export const mockReleasedOntology = {
       "type": "cardGroup",
       "position": {
         "x": 2304,
-        "y": 2546
+        "y": 1680.5333333333333
       },
       "data": {
         "type": "cardGroup",
@@ -51516,42 +38810,6 @@ export const mockReleasedOntology = {
               }
             ],
             "sections": [
-              {
-                "id": "properties",
-                "label": "Properties",
-                "rows": [
-                  {
-                    "id": "com.northbean.subscription#id",
-                    "label": "id",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  },
-                  {
-                    "id": "com.northbean.subscription#name",
-                    "label": "name",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  },
-                  {
-                    "id": "com.northbean.subscription#accountId",
-                    "label": "accountId",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  },
-                  {
-                    "id": "com.northbean.subscription#coffeeId",
-                    "label": "coffeeId",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  },
-                  {
-                    "id": "com.northbean.subscription#cadence",
-                    "label": "cadence",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  }
-                ]
-              },
               {
                 "id": "actions",
                 "label": "Actions",
@@ -51605,7 +38863,7 @@ export const mockReleasedOntology = {
       "type": "cardGroup",
       "position": {
         "x": 2304,
-        "y": 1118
+        "y": 659
       },
       "data": {
         "type": "cardGroup",
@@ -51630,36 +38888,6 @@ export const mockReleasedOntology = {
               }
             ],
             "sections": [
-              {
-                "id": "properties",
-                "label": "Properties",
-                "rows": [
-                  {
-                    "id": "com.northbean.order#id",
-                    "label": "id",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  },
-                  {
-                    "id": "com.northbean.order#name",
-                    "label": "name",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  },
-                  {
-                    "id": "com.northbean.order#subscriptionId",
-                    "label": "subscriptionId",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  },
-                  {
-                    "id": "com.northbean.order#total",
-                    "label": "total",
-                    "caption": "double",
-                    "icon": "hexagon"
-                  }
-                ]
-              },
               {
                 "id": "actions",
                 "label": "Actions",
@@ -51705,7 +38933,7 @@ export const mockReleasedOntology = {
       "type": "cardGroup",
       "position": {
         "x": 2304,
-        "y": 1506
+        "y": 923
       },
       "data": {
         "type": "cardGroup",
@@ -51726,24 +38954,6 @@ export const mockReleasedOntology = {
               }
             ],
             "sections": [
-              {
-                "id": "properties",
-                "label": "Properties",
-                "rows": [
-                  {
-                    "id": "com.northbean.businessEvent#id",
-                    "label": "id",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  },
-                  {
-                    "id": "com.northbean.businessEvent#name",
-                    "label": "name",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  }
-                ]
-              },
               {
                 "id": "actions",
                 "label": "Actions",
@@ -51791,7 +39001,7 @@ export const mockReleasedOntology = {
       "type": "cardGroup",
       "position": {
         "x": 2304,
-        "y": 3006
+        "y": 1992.5333333333333
       },
       "data": {
         "type": "cardGroup",
@@ -51812,30 +39022,6 @@ export const mockReleasedOntology = {
               }
             ],
             "sections": [
-              {
-                "id": "properties",
-                "label": "Properties",
-                "rows": [
-                  {
-                    "id": "com.northbean.actor#id",
-                    "label": "id",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  },
-                  {
-                    "id": "com.northbean.actor#name",
-                    "label": "name",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  },
-                  {
-                    "id": "com.northbean.actor#responsibility",
-                    "label": "responsibility",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  }
-                ]
-              },
               {
                 "id": "actions",
                 "label": "Actions",
@@ -51883,7 +39069,7 @@ export const mockReleasedOntology = {
       "type": "cardGroup",
       "position": {
         "x": 0,
-        "y": 3809.6666666666665
+        "y": 2619.866666666667
       },
       "data": {
         "type": "cardGroup",
@@ -51904,30 +39090,6 @@ export const mockReleasedOntology = {
               }
             ],
             "sections": [
-              {
-                "id": "properties",
-                "label": "Properties",
-                "rows": [
-                  {
-                    "id": "com.northbean.role#id",
-                    "label": "id",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  },
-                  {
-                    "id": "com.northbean.role#name",
-                    "label": "name",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  },
-                  {
-                    "id": "com.northbean.role#key",
-                    "label": "key",
-                    "caption": "string",
-                    "icon": "hexagon"
-                  }
-                ]
-              },
               {
                 "id": "actions",
                 "label": "Actions",
@@ -52195,7 +39357,7 @@ export const mockReleasedOntology = {
       "source": "objects-1",
       "target": "objects-2",
       "sourceHandle": "com.northbean.customerSegment:out",
-      "targetHandle": "com.northbean.customerAccount#segmentId:in",
+      "targetHandle": "com.northbean.customerAccount:in",
       "type": "association",
       "data": {
         "role": "hierarchy",
@@ -52234,7 +39396,7 @@ export const mockReleasedOntology = {
       "source": "objects-1",
       "target": "objects-2",
       "sourceHandle": "com.northbean.productLine:out",
-      "targetHandle": "com.northbean.coffee#productLineId:in",
+      "targetHandle": "com.northbean.coffee:in",
       "type": "association",
       "data": {
         "role": "hierarchy",
@@ -52260,7 +39422,7 @@ export const mockReleasedOntology = {
       "source": "ebm-metrics",
       "target": "ebm-success-criteria",
       "sourceHandle": "com.northbean.metric:out",
-      "targetHandle": "com.northbean.successCriterion#metricId:in",
+      "targetHandle": "com.northbean.successCriterion:in",
       "type": "association",
       "data": {
         "role": "measures",
@@ -52273,7 +39435,7 @@ export const mockReleasedOntology = {
       "source": "ebm-hypotheses",
       "target": "ebm-success-criteria",
       "sourceHandle": "com.northbean.hypothesis:out",
-      "targetHandle": "com.northbean.successCriterion#hypothesisId:in",
+      "targetHandle": "com.northbean.successCriterion:in",
       "type": "association",
       "data": {
         "role": "measures",
@@ -52286,7 +39448,7 @@ export const mockReleasedOntology = {
       "source": "ebm-hypotheses",
       "target": "ebm-experiments",
       "sourceHandle": "com.northbean.hypothesis:out",
-      "targetHandle": "com.northbean.experiment#hypothesisId:in",
+      "targetHandle": "com.northbean.experiment:in",
       "type": "association",
       "data": {
         "role": "tests",
@@ -52312,7 +39474,7 @@ export const mockReleasedOntology = {
       "source": "ebm-goals",
       "target": "ebm-goals",
       "sourceHandle": "com.northbean.goal:out",
-      "targetHandle": "com.northbean.goal#parentGoalId:in",
+      "targetHandle": "com.northbean.goal:in",
       "type": "association",
       "data": {
         "role": "hierarchy",
@@ -52325,7 +39487,7 @@ export const mockReleasedOntology = {
       "source": "mission",
       "target": "ebm-goals",
       "sourceHandle": "com.northbean.mission:out",
-      "targetHandle": "com.northbean.goal#missionId:in",
+      "targetHandle": "com.northbean.goal:in",
       "type": "association",
       "data": {
         "role": "hierarchy",
@@ -52351,7 +39513,7 @@ export const mockReleasedOntology = {
       "source": "ebm-goals",
       "target": "ebm-hypotheses",
       "sourceHandle": "com.northbean.goal:out",
-      "targetHandle": "com.northbean.hypothesis#goalId:in",
+      "targetHandle": "com.northbean.hypothesis:in",
       "type": "association",
       "data": {
         "role": "hierarchy",
@@ -52364,7 +39526,7 @@ export const mockReleasedOntology = {
       "source": "ebm-metrics",
       "target": "targets",
       "sourceHandle": "com.northbean.metric:out",
-      "targetHandle": "com.northbean.keyResult#metricId:in",
+      "targetHandle": "com.northbean.keyResult:in",
       "type": "association",
       "data": {
         "role": "measures",
@@ -52377,7 +39539,7 @@ export const mockReleasedOntology = {
       "source": "ebm-goals",
       "target": "targets",
       "sourceHandle": "com.northbean.goal:out",
-      "targetHandle": "com.northbean.keyResult#goalId:in",
+      "targetHandle": "com.northbean.keyResult:in",
       "type": "association",
       "data": {
         "role": "measures",
@@ -52390,7 +39552,7 @@ export const mockReleasedOntology = {
       "source": "ebm-metrics",
       "target": "ebm-experiments",
       "sourceHandle": "com.northbean.metric:out",
-      "targetHandle": "com.northbean.inputLimit#metricId:in",
+      "targetHandle": "com.northbean.inputLimit:in",
       "type": "association",
       "data": {
         "role": "constrains",
@@ -52403,7 +39565,7 @@ export const mockReleasedOntology = {
       "source": "ebm-experiments",
       "target": "ebm-experiments",
       "sourceHandle": "com.northbean.experiment:out",
-      "targetHandle": "com.northbean.inputLimit#experimentId:in",
+      "targetHandle": "com.northbean.inputLimit:in",
       "type": "association",
       "data": {
         "role": "constrains",
@@ -52416,7 +39578,7 @@ export const mockReleasedOntology = {
       "source": "business",
       "target": "ebm-metrics",
       "sourceHandle": "com.northbean.business:out",
-      "targetHandle": "com.northbean.metric#businessId:in",
+      "targetHandle": "com.northbean.metric:in",
       "type": "association",
       "data": {
         "role": "ownership",
@@ -52433,7 +39595,7 @@ export const mockReleasedOntology = {
       "source": "vision",
       "target": "mission",
       "sourceHandle": "com.northbean.vision:out",
-      "targetHandle": "com.northbean.mission#visionId:in",
+      "targetHandle": "com.northbean.mission:in",
       "type": "association",
       "data": {
         "role": "hierarchy",
@@ -52446,7 +39608,7 @@ export const mockReleasedOntology = {
       "source": "objects-3",
       "target": "objects-4",
       "sourceHandle": "com.northbean.subscription:out",
-      "targetHandle": "com.northbean.order#subscriptionId:in",
+      "targetHandle": "com.northbean.order:in",
       "type": "association",
       "data": {
         "role": "hierarchy",
@@ -52459,7 +39621,7 @@ export const mockReleasedOntology = {
       "source": "business",
       "target": "objects-1",
       "sourceHandle": "com.northbean.business:out",
-      "targetHandle": "com.northbean.productLine#businessId:in",
+      "targetHandle": "com.northbean.productLine:in",
       "type": "association",
       "data": {
         "role": "ownership",
@@ -52476,7 +39638,7 @@ export const mockReleasedOntology = {
       "source": "objects-4",
       "target": "objects-5",
       "sourceHandle": "com.northbean.order:out",
-      "targetHandle": "com.northbean.refund#orderId:in",
+      "targetHandle": "com.northbean.refund:in",
       "type": "association",
       "data": {
         "role": "hierarchy",
@@ -52502,7 +39664,7 @@ export const mockReleasedOntology = {
       "source": "business",
       "target": "objects-1",
       "sourceHandle": "com.northbean.business:out",
-      "targetHandle": "com.northbean.customerSegment#businessId:in",
+      "targetHandle": "com.northbean.customerSegment:in",
       "type": "association",
       "data": {
         "role": "ownership",
@@ -52519,7 +39681,7 @@ export const mockReleasedOntology = {
       "source": "objects-4",
       "target": "objects-5",
       "sourceHandle": "com.northbean.order:out",
-      "targetHandle": "com.northbean.shipment#orderId:in",
+      "targetHandle": "com.northbean.shipment:in",
       "type": "association",
       "data": {
         "role": "hierarchy",
@@ -52532,7 +39694,7 @@ export const mockReleasedOntology = {
       "source": "objects-2",
       "target": "objects-3",
       "sourceHandle": "com.northbean.customerAccount:out",
-      "targetHandle": "com.northbean.subscription#accountId:in",
+      "targetHandle": "com.northbean.subscription:in",
       "type": "association",
       "data": {
         "role": "hierarchy",
@@ -52545,7 +39707,7 @@ export const mockReleasedOntology = {
       "source": "objects-2",
       "target": "objects-3",
       "sourceHandle": "com.northbean.coffee:out",
-      "targetHandle": "com.northbean.subscription#coffeeId:in",
+      "targetHandle": "com.northbean.subscription:in",
       "type": "association",
       "data": {
         "role": "supports",
@@ -52558,7 +39720,7 @@ export const mockReleasedOntology = {
       "source": "business",
       "target": "vision",
       "sourceHandle": "com.northbean.business:out",
-      "targetHandle": "com.northbean.vision#businessId:in",
+      "targetHandle": "com.northbean.vision:in",
       "type": "association",
       "data": {
         "role": "hierarchy",
@@ -54686,19 +41848,22 @@ export const mockReleasedInspections: Record<string, TwinInspection> = {
             "id": "r6",
             "name": "id",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           },
           {
             "id": "r7",
             "name": "name",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           },
           {
             "id": "r8",
             "name": "responsibility",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           }
         ]
       },
@@ -54745,156 +41910,6 @@ export const mockReleasedInspections: Record<string, TwinInspection> = {
         },
         "nodeId": "actors",
         "rowId": "actor-support-lead"
-      },
-      "r6": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "actors",
-        "rowId": "com.northbean.actor#id"
-      },
-      "r7": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "actors",
-        "rowId": "com.northbean.actor#name"
-      },
-      "r8": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "actors",
-        "rowId": "com.northbean.actor#responsibility"
-      }
-    }
-  },
-  "ontology|actors|com.northbean.actor#id": {
-    "title": "id",
-    "description": "Property of Actor",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Actor",
-            "icon": "user"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "actors",
-        "rowId": "com.northbean.actor"
-      }
-    }
-  },
-  "ontology|actors|com.northbean.actor#name": {
-    "title": "name",
-    "description": "Property of Actor",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Actor",
-            "icon": "user"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "actors",
-        "rowId": "com.northbean.actor"
-      }
-    }
-  },
-  "ontology|actors|com.northbean.actor#responsibility": {
-    "title": "responsibility",
-    "description": "Property of Actor",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Actor",
-            "icon": "user"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "actors",
-        "rowId": "com.northbean.actor"
       }
     }
   },
@@ -55411,13 +42426,15 @@ export const mockReleasedInspections: Record<string, TwinInspection> = {
             "id": "r7",
             "name": "id",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           },
           {
             "id": "r8",
             "name": "name",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           }
         ]
       },
@@ -55471,106 +42488,6 @@ export const mockReleasedInspections: Record<string, TwinInspection> = {
         },
         "nodeId": "business",
         "rowId": "northbean"
-      },
-      "r7": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "business",
-        "rowId": "com.northbean.business#id"
-      },
-      "r8": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "business",
-        "rowId": "com.northbean.business#name"
-      }
-    }
-  },
-  "ontology|business|com.northbean.business#id": {
-    "title": "id",
-    "description": "Property of Business",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Business",
-            "icon": "landmark"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "business",
-        "rowId": "com.northbean.business"
-      }
-    }
-  },
-  "ontology|business|com.northbean.business#name": {
-    "title": "name",
-    "description": "Property of Business",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Business",
-            "icon": "landmark"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "business",
-        "rowId": "com.northbean.business"
       }
     }
   },
@@ -55849,13 +42766,15 @@ export const mockReleasedInspections: Record<string, TwinInspection> = {
             "id": "r6",
             "name": "id",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           },
           {
             "id": "r7",
             "name": "name",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           }
         ]
       },
@@ -55902,106 +42821,6 @@ export const mockReleasedInspections: Record<string, TwinInspection> = {
         },
         "nodeId": "events",
         "rowId": "evt-subscription-started"
-      },
-      "r6": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "events",
-        "rowId": "com.northbean.businessEvent#id"
-      },
-      "r7": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "events",
-        "rowId": "com.northbean.businessEvent#name"
-      }
-    }
-  },
-  "ontology|events|com.northbean.businessEvent#id": {
-    "title": "id",
-    "description": "Property of Business Event",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Business Event",
-            "icon": "activity"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "events",
-        "rowId": "com.northbean.businessEvent"
-      }
-    }
-  },
-  "ontology|events|com.northbean.businessEvent#name": {
-    "title": "name",
-    "description": "Property of Business Event",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Business Event",
-            "icon": "activity"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "events",
-        "rowId": "com.northbean.businessEvent"
       }
     }
   },
@@ -56432,13 +43251,15 @@ export const mockReleasedInspections: Record<string, TwinInspection> = {
             "id": "r9",
             "name": "id",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           },
           {
             "id": "r10",
             "name": "name",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           }
         ]
       },
@@ -56506,106 +43327,6 @@ export const mockReleasedInspections: Record<string, TwinInspection> = {
         },
         "nodeId": "capabilities",
         "rowId": "cap-support"
-      },
-      "r9": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "capabilities",
-        "rowId": "com.northbean.capability#id"
-      },
-      "r10": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "capabilities",
-        "rowId": "com.northbean.capability#name"
-      }
-    }
-  },
-  "ontology|capabilities|com.northbean.capability#id": {
-    "title": "id",
-    "description": "Property of Capability",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Capability",
-            "icon": "zap"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "capabilities",
-        "rowId": "com.northbean.capability"
-      }
-    }
-  },
-  "ontology|capabilities|com.northbean.capability#name": {
-    "title": "name",
-    "description": "Property of Capability",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Capability",
-            "icon": "zap"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "capabilities",
-        "rowId": "com.northbean.capability"
       }
     }
   },
@@ -57208,13 +43929,15 @@ export const mockReleasedInspections: Record<string, TwinInspection> = {
             "id": "r5",
             "name": "id",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           },
           {
             "id": "r6",
             "name": "name",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           }
         ]
       },
@@ -57260,106 +43983,6 @@ export const mockReleasedInspections: Record<string, TwinInspection> = {
         },
         "nodeId": "objects-1",
         "rowId": "channel-web"
-      },
-      "r5": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "objects-1",
-        "rowId": "com.northbean.channel#id"
-      },
-      "r6": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "objects-1",
-        "rowId": "com.northbean.channel#name"
-      }
-    }
-  },
-  "ontology|objects-1|com.northbean.channel#id": {
-    "title": "id",
-    "description": "Property of Channel",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Channel",
-            "icon": "box"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "objects-1",
-        "rowId": "com.northbean.channel"
-      }
-    }
-  },
-  "ontology|objects-1|com.northbean.channel#name": {
-    "title": "name",
-    "description": "Property of Channel",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Channel",
-            "icon": "box"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "objects-1",
-        "rowId": "com.northbean.channel"
       }
     }
   },
@@ -57650,25 +44273,29 @@ export const mockReleasedInspections: Record<string, TwinInspection> = {
             "id": "r10",
             "name": "id",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           },
           {
             "id": "r11",
             "name": "name",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           },
           {
             "id": "r12",
             "name": "origin",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           },
           {
             "id": "r13",
             "name": "productLineId",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           }
         ]
       },
@@ -57743,226 +44370,6 @@ export const mockReleasedInspections: Record<string, TwinInspection> = {
         },
         "nodeId": "objects-2",
         "rowId": "coffee-house"
-      },
-      "r10": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "objects-2",
-        "rowId": "com.northbean.coffee#id"
-      },
-      "r11": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "objects-2",
-        "rowId": "com.northbean.coffee#name"
-      },
-      "r12": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "objects-2",
-        "rowId": "com.northbean.coffee#origin"
-      },
-      "r13": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "objects-2",
-        "rowId": "com.northbean.coffee#productLineId"
-      }
-    }
-  },
-  "ontology|objects-2|com.northbean.coffee#id": {
-    "title": "id",
-    "description": "Property of Coffee",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Coffee",
-            "icon": "box"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "objects-2",
-        "rowId": "com.northbean.coffee"
-      }
-    }
-  },
-  "ontology|objects-2|com.northbean.coffee#name": {
-    "title": "name",
-    "description": "Property of Coffee",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Coffee",
-            "icon": "box"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "objects-2",
-        "rowId": "com.northbean.coffee"
-      }
-    }
-  },
-  "ontology|objects-2|com.northbean.coffee#origin": {
-    "title": "origin",
-    "description": "Property of Coffee",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Coffee",
-            "icon": "box"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "objects-2",
-        "rowId": "com.northbean.coffee"
-      }
-    }
-  },
-  "ontology|objects-2|com.northbean.coffee#productLineId": {
-    "title": "productLineId",
-    "description": "Property of Coffee",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Coffee",
-            "icon": "box"
-          }
-        ]
-      },
-      {
-        "id": "g2",
-        "title": "Links",
-        "icon": "link",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r2",
-            "name": "coffeeInLine → Product Line",
-            "icon": "link"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "objects-2",
-        "rowId": "com.northbean.coffee"
-      },
-      "r2": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "objects-1",
-        "rowId": "com.northbean.productLine"
       }
     }
   },
@@ -58581,19 +44988,22 @@ export const mockReleasedInspections: Record<string, TwinInspection> = {
             "id": "r6",
             "name": "id",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           },
           {
             "id": "r7",
             "name": "name",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           },
           {
             "id": "r8",
             "name": "segmentId",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           }
         ]
       }
@@ -58619,176 +45029,6 @@ export const mockReleasedInspections: Record<string, TwinInspection> = {
         },
         "nodeId": "objects-3",
         "rowId": "com.northbean.subscription"
-      },
-      "r6": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "objects-2",
-        "rowId": "com.northbean.customerAccount#id"
-      },
-      "r7": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "objects-2",
-        "rowId": "com.northbean.customerAccount#name"
-      },
-      "r8": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "objects-2",
-        "rowId": "com.northbean.customerAccount#segmentId"
-      }
-    }
-  },
-  "ontology|objects-2|com.northbean.customerAccount#id": {
-    "title": "id",
-    "description": "Property of Customer Account",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Customer Account",
-            "icon": "box"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "objects-2",
-        "rowId": "com.northbean.customerAccount"
-      }
-    }
-  },
-  "ontology|objects-2|com.northbean.customerAccount#name": {
-    "title": "name",
-    "description": "Property of Customer Account",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Customer Account",
-            "icon": "box"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "objects-2",
-        "rowId": "com.northbean.customerAccount"
-      }
-    }
-  },
-  "ontology|objects-2|com.northbean.customerAccount#segmentId": {
-    "title": "segmentId",
-    "description": "Property of Customer Account",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Customer Account",
-            "icon": "box"
-          }
-        ]
-      },
-      {
-        "id": "g2",
-        "title": "Links",
-        "icon": "link",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r2",
-            "name": "accountInSegment → Customer Segment",
-            "icon": "link"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "objects-2",
-        "rowId": "com.northbean.customerAccount"
-      },
-      "r2": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "objects-1",
-        "rowId": "com.northbean.customerSegment"
       }
     }
   },
@@ -58976,19 +45216,22 @@ export const mockReleasedInspections: Record<string, TwinInspection> = {
             "id": "r10",
             "name": "id",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           },
           {
             "id": "r11",
             "name": "name",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           },
           {
             "id": "r12",
             "name": "businessId",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           }
         ]
       },
@@ -59063,176 +45306,6 @@ export const mockReleasedInspections: Record<string, TwinInspection> = {
         },
         "nodeId": "objects-1",
         "rowId": "seg-offices"
-      },
-      "r10": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "objects-1",
-        "rowId": "com.northbean.customerSegment#id"
-      },
-      "r11": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "objects-1",
-        "rowId": "com.northbean.customerSegment#name"
-      },
-      "r12": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "objects-1",
-        "rowId": "com.northbean.customerSegment#businessId"
-      }
-    }
-  },
-  "ontology|objects-1|com.northbean.customerSegment#id": {
-    "title": "id",
-    "description": "Property of Customer Segment",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Customer Segment",
-            "icon": "box"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "objects-1",
-        "rowId": "com.northbean.customerSegment"
-      }
-    }
-  },
-  "ontology|objects-1|com.northbean.customerSegment#name": {
-    "title": "name",
-    "description": "Property of Customer Segment",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Customer Segment",
-            "icon": "box"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "objects-1",
-        "rowId": "com.northbean.customerSegment"
-      }
-    }
-  },
-  "ontology|objects-1|com.northbean.customerSegment#businessId": {
-    "title": "businessId",
-    "description": "Property of Customer Segment",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Customer Segment",
-            "icon": "box"
-          }
-        ]
-      },
-      {
-        "id": "g2",
-        "title": "Links",
-        "icon": "link",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r2",
-            "name": "segmentOfBusiness → Business",
-            "icon": "link"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "objects-1",
-        "rowId": "com.northbean.customerSegment"
-      },
-      "r2": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "business",
-        "rowId": "com.northbean.business"
       }
     }
   },
@@ -59756,25 +45829,29 @@ export const mockReleasedInspections: Record<string, TwinInspection> = {
             "id": "r6",
             "name": "id",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           },
           {
             "id": "r7",
             "name": "name",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           },
           {
             "id": "r8",
             "name": "hypothesisId",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           },
           {
             "id": "r9",
             "name": "windowDays",
             "description": "integer",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           }
         ]
       },
@@ -59821,226 +45898,6 @@ export const mockReleasedInspections: Record<string, TwinInspection> = {
         },
         "nodeId": "ebm-experiments",
         "rowId": "exp-skip-reminder"
-      },
-      "r6": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "ebm-experiments",
-        "rowId": "com.northbean.experiment#id"
-      },
-      "r7": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "ebm-experiments",
-        "rowId": "com.northbean.experiment#name"
-      },
-      "r8": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "ebm-experiments",
-        "rowId": "com.northbean.experiment#hypothesisId"
-      },
-      "r9": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "ebm-experiments",
-        "rowId": "com.northbean.experiment#windowDays"
-      }
-    }
-  },
-  "ontology|ebm-experiments|com.northbean.experiment#id": {
-    "title": "id",
-    "description": "Property of Experiment",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Experiment",
-            "icon": "refresh-cw"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "ebm-experiments",
-        "rowId": "com.northbean.experiment"
-      }
-    }
-  },
-  "ontology|ebm-experiments|com.northbean.experiment#name": {
-    "title": "name",
-    "description": "Property of Experiment",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Experiment",
-            "icon": "refresh-cw"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "ebm-experiments",
-        "rowId": "com.northbean.experiment"
-      }
-    }
-  },
-  "ontology|ebm-experiments|com.northbean.experiment#hypothesisId": {
-    "title": "hypothesisId",
-    "description": "Property of Experiment",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Experiment",
-            "icon": "refresh-cw"
-          }
-        ]
-      },
-      {
-        "id": "g2",
-        "title": "Links",
-        "icon": "link",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r2",
-            "name": "experimentOfHypothesis → Hypothesis",
-            "icon": "link"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "ebm-experiments",
-        "rowId": "com.northbean.experiment"
-      },
-      "r2": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "ebm-hypotheses",
-        "rowId": "com.northbean.hypothesis"
-      }
-    }
-  },
-  "ontology|ebm-experiments|com.northbean.experiment#windowDays": {
-    "title": "windowDays",
-    "description": "Property of Experiment",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "integer",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Experiment",
-            "icon": "refresh-cw"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "ebm-experiments",
-        "rowId": "com.northbean.experiment"
       }
     }
   },
@@ -60280,31 +46137,36 @@ export const mockReleasedInspections: Record<string, TwinInspection> = {
             "id": "r11",
             "name": "id",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           },
           {
             "id": "r12",
             "name": "name",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           },
           {
             "id": "r13",
             "name": "level (Goal Level)",
             "description": "string · EBM orders goals in a chain from aspirational Vision and Mission down through Strategic, Intermediate, and Immediate Tactical Goals tested empirically.",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           },
           {
             "id": "r14",
             "name": "missionId",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           },
           {
             "id": "r15",
             "name": "parentGoalId",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           }
         ]
       },
@@ -60386,325 +46248,6 @@ export const mockReleasedInspections: Record<string, TwinInspection> = {
         },
         "nodeId": "ebm-goals",
         "rowId": "goal-recurring-revenue"
-      },
-      "r11": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "ebm-goals",
-        "rowId": "com.northbean.goal#id"
-      },
-      "r12": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "ebm-goals",
-        "rowId": "com.northbean.goal#name"
-      },
-      "r13": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "ebm-goals",
-        "rowId": "com.northbean.goal#level"
-      },
-      "r14": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "ebm-goals",
-        "rowId": "com.northbean.goal#missionId"
-      },
-      "r15": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "ebm-goals",
-        "rowId": "com.northbean.goal#parentGoalId"
-      }
-    }
-  },
-  "ontology|ebm-goals|com.northbean.goal#id": {
-    "title": "id",
-    "description": "Property of Goal",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Goal",
-            "icon": "trending-up"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "ebm-goals",
-        "rowId": "com.northbean.goal"
-      }
-    }
-  },
-  "ontology|ebm-goals|com.northbean.goal#name": {
-    "title": "name",
-    "description": "Property of Goal",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Goal",
-            "icon": "trending-up"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "ebm-goals",
-        "rowId": "com.northbean.goal"
-      }
-    }
-  },
-  "ontology|ebm-goals|com.northbean.goal#level": {
-    "title": "level",
-    "description": "EBM orders goals in a chain from aspirational Vision and Mission down through Strategic, Intermediate, and Immediate Tactical Goals tested empirically.",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Goal",
-            "icon": "trending-up"
-          }
-        ]
-      },
-      {
-        "id": "g2",
-        "title": "Goal Level",
-        "icon": "tag",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r2",
-            "name": "Strategic (strategic)",
-            "description": "Important things the organization feels it needs to achieve to realize its Mission and Vision; far away with high uncertainty, pursued empirically through Intermediate Goals.",
-            "icon": "tag",
-            "clickable": false
-          },
-          {
-            "id": "r3",
-            "name": "Intermediate (intermediate)",
-            "description": "Measurable achievements whose attainment indicates the organization is on the path toward a Strategic Goal.",
-            "icon": "tag",
-            "clickable": false
-          },
-          {
-            "id": "r4",
-            "name": "Immediate Tactical (immediateTactical)",
-            "description": "The near-term focus of improvement efforts that guides hypotheses and experiments toward an Intermediate Goal.",
-            "icon": "tag",
-            "clickable": false
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "ebm-goals",
-        "rowId": "com.northbean.goal"
-      }
-    }
-  },
-  "ontology|ebm-goals|com.northbean.goal#missionId": {
-    "title": "missionId",
-    "description": "Property of Goal",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Goal",
-            "icon": "trending-up"
-          }
-        ]
-      },
-      {
-        "id": "g2",
-        "title": "Links",
-        "icon": "link",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r2",
-            "name": "goalServesMission → Mission",
-            "icon": "link"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "ebm-goals",
-        "rowId": "com.northbean.goal"
-      },
-      "r2": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "mission",
-        "rowId": "com.northbean.mission"
-      }
-    }
-  },
-  "ontology|ebm-goals|com.northbean.goal#parentGoalId": {
-    "title": "parentGoalId",
-    "description": "Property of Goal",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Goal",
-            "icon": "trending-up"
-          }
-        ]
-      },
-      {
-        "id": "g2",
-        "title": "Links",
-        "icon": "link",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r2",
-            "name": "goalServesGoal → Goal",
-            "icon": "link"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "ebm-goals",
-        "rowId": "com.northbean.goal"
-      },
-      "r2": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "ebm-goals",
-        "rowId": "com.northbean.goal"
       }
     }
   },
@@ -61244,25 +46787,29 @@ export const mockReleasedInspections: Record<string, TwinInspection> = {
             "id": "r6",
             "name": "id",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           },
           {
             "id": "r7",
             "name": "name",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           },
           {
             "id": "r8",
             "name": "statement",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           },
           {
             "id": "r9",
             "name": "goalId",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           }
         ]
       },
@@ -61309,226 +46856,6 @@ export const mockReleasedInspections: Record<string, TwinInspection> = {
         },
         "nodeId": "ebm-hypotheses",
         "rowId": "hyp-skip-reminder"
-      },
-      "r6": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "ebm-hypotheses",
-        "rowId": "com.northbean.hypothesis#id"
-      },
-      "r7": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "ebm-hypotheses",
-        "rowId": "com.northbean.hypothesis#name"
-      },
-      "r8": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "ebm-hypotheses",
-        "rowId": "com.northbean.hypothesis#statement"
-      },
-      "r9": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "ebm-hypotheses",
-        "rowId": "com.northbean.hypothesis#goalId"
-      }
-    }
-  },
-  "ontology|ebm-hypotheses|com.northbean.hypothesis#id": {
-    "title": "id",
-    "description": "Property of Hypothesis",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Hypothesis",
-            "icon": "message-square"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "ebm-hypotheses",
-        "rowId": "com.northbean.hypothesis"
-      }
-    }
-  },
-  "ontology|ebm-hypotheses|com.northbean.hypothesis#name": {
-    "title": "name",
-    "description": "Property of Hypothesis",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Hypothesis",
-            "icon": "message-square"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "ebm-hypotheses",
-        "rowId": "com.northbean.hypothesis"
-      }
-    }
-  },
-  "ontology|ebm-hypotheses|com.northbean.hypothesis#statement": {
-    "title": "statement",
-    "description": "Property of Hypothesis",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Hypothesis",
-            "icon": "message-square"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "ebm-hypotheses",
-        "rowId": "com.northbean.hypothesis"
-      }
-    }
-  },
-  "ontology|ebm-hypotheses|com.northbean.hypothesis#goalId": {
-    "title": "goalId",
-    "description": "Property of Hypothesis",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Hypothesis",
-            "icon": "message-square"
-          }
-        ]
-      },
-      {
-        "id": "g2",
-        "title": "Links",
-        "icon": "link",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r2",
-            "name": "hypothesisOfGoal → Goal",
-            "icon": "link"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "ebm-hypotheses",
-        "rowId": "com.northbean.hypothesis"
-      },
-      "r2": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "ebm-goals",
-        "rowId": "com.northbean.goal"
       }
     }
   },
@@ -61726,37 +47053,43 @@ export const mockReleasedInspections: Record<string, TwinInspection> = {
             "id": "r5",
             "name": "id",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           },
           {
             "id": "r6",
             "name": "name",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           },
           {
             "id": "r7",
             "name": "experimentId",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           },
           {
             "id": "r8",
             "name": "metricId",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           },
           {
             "id": "r9",
             "name": "limit",
             "description": "double",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           },
           {
             "id": "r10",
             "name": "direction",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           }
         ]
       },
@@ -61796,346 +47129,6 @@ export const mockReleasedInspections: Record<string, TwinInspection> = {
         },
         "nodeId": "ebm-experiments",
         "rowId": "limit-reminder-spend"
-      },
-      "r5": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "ebm-experiments",
-        "rowId": "com.northbean.inputLimit#id"
-      },
-      "r6": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "ebm-experiments",
-        "rowId": "com.northbean.inputLimit#name"
-      },
-      "r7": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "ebm-experiments",
-        "rowId": "com.northbean.inputLimit#experimentId"
-      },
-      "r8": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "ebm-experiments",
-        "rowId": "com.northbean.inputLimit#metricId"
-      },
-      "r9": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "ebm-experiments",
-        "rowId": "com.northbean.inputLimit#limit"
-      },
-      "r10": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "ebm-experiments",
-        "rowId": "com.northbean.inputLimit#direction"
-      }
-    }
-  },
-  "ontology|ebm-experiments|com.northbean.inputLimit#id": {
-    "title": "id",
-    "description": "Property of Input Limit",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Input Limit",
-            "icon": "wallet"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "ebm-experiments",
-        "rowId": "com.northbean.inputLimit"
-      }
-    }
-  },
-  "ontology|ebm-experiments|com.northbean.inputLimit#name": {
-    "title": "name",
-    "description": "Property of Input Limit",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Input Limit",
-            "icon": "wallet"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "ebm-experiments",
-        "rowId": "com.northbean.inputLimit"
-      }
-    }
-  },
-  "ontology|ebm-experiments|com.northbean.inputLimit#experimentId": {
-    "title": "experimentId",
-    "description": "Property of Input Limit",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Input Limit",
-            "icon": "wallet"
-          }
-        ]
-      },
-      {
-        "id": "g2",
-        "title": "Links",
-        "icon": "link",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r2",
-            "name": "limitOfExperiment → Experiment",
-            "icon": "link"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "ebm-experiments",
-        "rowId": "com.northbean.inputLimit"
-      },
-      "r2": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "ebm-experiments",
-        "rowId": "com.northbean.experiment"
-      }
-    }
-  },
-  "ontology|ebm-experiments|com.northbean.inputLimit#metricId": {
-    "title": "metricId",
-    "description": "Property of Input Limit",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Input Limit",
-            "icon": "wallet"
-          }
-        ]
-      },
-      {
-        "id": "g2",
-        "title": "Links",
-        "icon": "link",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r2",
-            "name": "limitMetric → Metric",
-            "icon": "link"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "ebm-experiments",
-        "rowId": "com.northbean.inputLimit"
-      },
-      "r2": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "ebm-metrics",
-        "rowId": "com.northbean.metric"
-      }
-    }
-  },
-  "ontology|ebm-experiments|com.northbean.inputLimit#limit": {
-    "title": "limit",
-    "description": "Property of Input Limit",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "double",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Input Limit",
-            "icon": "wallet"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "ebm-experiments",
-        "rowId": "com.northbean.inputLimit"
-      }
-    }
-  },
-  "ontology|ebm-experiments|com.northbean.inputLimit#direction": {
-    "title": "direction",
-    "description": "Property of Input Limit",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Input Limit",
-            "icon": "wallet"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "ebm-experiments",
-        "rowId": "com.northbean.inputLimit"
       }
     }
   },
@@ -62343,43 +47336,50 @@ export const mockReleasedInspections: Record<string, TwinInspection> = {
             "id": "r7",
             "name": "id",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           },
           {
             "id": "r8",
             "name": "name",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           },
           {
             "id": "r9",
             "name": "goalId",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           },
           {
             "id": "r10",
             "name": "metricId",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           },
           {
             "id": "r11",
             "name": "target",
             "description": "double",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           },
           {
             "id": "r12",
             "name": "direction",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           },
           {
             "id": "r13",
             "name": "date",
             "description": "date",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           }
         ]
       },
@@ -62433,396 +47433,6 @@ export const mockReleasedInspections: Record<string, TwinInspection> = {
         },
         "nodeId": "targets",
         "rowId": "kr-skips-10"
-      },
-      "r7": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "targets",
-        "rowId": "com.northbean.keyResult#id"
-      },
-      "r8": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "targets",
-        "rowId": "com.northbean.keyResult#name"
-      },
-      "r9": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "targets",
-        "rowId": "com.northbean.keyResult#goalId"
-      },
-      "r10": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "targets",
-        "rowId": "com.northbean.keyResult#metricId"
-      },
-      "r11": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "targets",
-        "rowId": "com.northbean.keyResult#target"
-      },
-      "r12": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "targets",
-        "rowId": "com.northbean.keyResult#direction"
-      },
-      "r13": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "targets",
-        "rowId": "com.northbean.keyResult#date"
-      }
-    }
-  },
-  "ontology|targets|com.northbean.keyResult#id": {
-    "title": "id",
-    "description": "Property of Key Result",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Key Result",
-            "icon": "circle-check"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "targets",
-        "rowId": "com.northbean.keyResult"
-      }
-    }
-  },
-  "ontology|targets|com.northbean.keyResult#name": {
-    "title": "name",
-    "description": "Property of Key Result",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Key Result",
-            "icon": "circle-check"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "targets",
-        "rowId": "com.northbean.keyResult"
-      }
-    }
-  },
-  "ontology|targets|com.northbean.keyResult#goalId": {
-    "title": "goalId",
-    "description": "Property of Key Result",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Key Result",
-            "icon": "circle-check"
-          }
-        ]
-      },
-      {
-        "id": "g2",
-        "title": "Links",
-        "icon": "link",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r2",
-            "name": "keyResultOfGoal → Goal",
-            "icon": "link"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "targets",
-        "rowId": "com.northbean.keyResult"
-      },
-      "r2": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "ebm-goals",
-        "rowId": "com.northbean.goal"
-      }
-    }
-  },
-  "ontology|targets|com.northbean.keyResult#metricId": {
-    "title": "metricId",
-    "description": "Property of Key Result",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Key Result",
-            "icon": "circle-check"
-          }
-        ]
-      },
-      {
-        "id": "g2",
-        "title": "Links",
-        "icon": "link",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r2",
-            "name": "keyResultMetric → Metric",
-            "icon": "link"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "targets",
-        "rowId": "com.northbean.keyResult"
-      },
-      "r2": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "ebm-metrics",
-        "rowId": "com.northbean.metric"
-      }
-    }
-  },
-  "ontology|targets|com.northbean.keyResult#target": {
-    "title": "target",
-    "description": "Property of Key Result",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "double",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Key Result",
-            "icon": "circle-check"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "targets",
-        "rowId": "com.northbean.keyResult"
-      }
-    }
-  },
-  "ontology|targets|com.northbean.keyResult#direction": {
-    "title": "direction",
-    "description": "Property of Key Result",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Key Result",
-            "icon": "circle-check"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "targets",
-        "rowId": "com.northbean.keyResult"
-      }
-    }
-  },
-  "ontology|targets|com.northbean.keyResult#date": {
-    "title": "date",
-    "description": "Property of Key Result",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "date",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Key Result",
-            "icon": "circle-check"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "targets",
-        "rowId": "com.northbean.keyResult"
       }
     }
   },
@@ -63306,37 +47916,43 @@ export const mockReleasedInspections: Record<string, TwinInspection> = {
             "id": "r11",
             "name": "id",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           },
           {
             "id": "r12",
             "name": "name",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           },
           {
             "id": "r13",
             "name": "unit",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           },
           {
             "id": "r14",
             "name": "keyValueArea (Key Value Area)",
             "description": "string · Four lenses examining Market Value (CV, UV) and Organizational Capability (A2I, T2M). Inputs and activities do not belong to a Key Value Area.",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           },
           {
             "id": "r15",
             "name": "category (Measure Category)",
             "description": "string · Five EBM measure categories classifying what a measure actually observes, from internal effort to realized customer value.",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           },
           {
             "id": "r16",
             "name": "businessId",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           }
         ]
       },
@@ -63418,405 +48034,6 @@ export const mockReleasedInspections: Record<string, TwinInspection> = {
         },
         "nodeId": "ebm-metrics",
         "rowId": "metric-skips"
-      },
-      "r11": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "ebm-metrics",
-        "rowId": "com.northbean.metric#id"
-      },
-      "r12": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "ebm-metrics",
-        "rowId": "com.northbean.metric#name"
-      },
-      "r13": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "ebm-metrics",
-        "rowId": "com.northbean.metric#unit"
-      },
-      "r14": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "ebm-metrics",
-        "rowId": "com.northbean.metric#keyValueArea"
-      },
-      "r15": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "ebm-metrics",
-        "rowId": "com.northbean.metric#category"
-      },
-      "r16": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "ebm-metrics",
-        "rowId": "com.northbean.metric#businessId"
-      }
-    }
-  },
-  "ontology|ebm-metrics|com.northbean.metric#id": {
-    "title": "id",
-    "description": "Property of Metric",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Metric",
-            "icon": "pie-chart"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "ebm-metrics",
-        "rowId": "com.northbean.metric"
-      }
-    }
-  },
-  "ontology|ebm-metrics|com.northbean.metric#name": {
-    "title": "name",
-    "description": "Property of Metric",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Metric",
-            "icon": "pie-chart"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "ebm-metrics",
-        "rowId": "com.northbean.metric"
-      }
-    }
-  },
-  "ontology|ebm-metrics|com.northbean.metric#unit": {
-    "title": "unit",
-    "description": "Property of Metric",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Metric",
-            "icon": "pie-chart"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "ebm-metrics",
-        "rowId": "com.northbean.metric"
-      }
-    }
-  },
-  "ontology|ebm-metrics|com.northbean.metric#keyValueArea": {
-    "title": "keyValueArea",
-    "description": "Four lenses examining Market Value (CV, UV) and Organizational Capability (A2I, T2M). Inputs and activities do not belong to a Key Value Area.",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Metric",
-            "icon": "pie-chart"
-          }
-        ]
-      },
-      {
-        "id": "g2",
-        "title": "Key Value Area",
-        "icon": "tag",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r2",
-            "name": "Current Value (CV)",
-            "description": "Measures that quantify the value the product or service delivers to customers and stakeholders today.",
-            "icon": "tag",
-            "clickable": false
-          },
-          {
-            "id": "r3",
-            "name": "Unrealized Value (UV)",
-            "description": "Measures the potential value the organization could realize if it met unmet customer desires and closed satisfaction gaps.",
-            "icon": "tag",
-            "clickable": false
-          },
-          {
-            "id": "r4",
-            "name": "Ability to Innovate (A2I)",
-            "description": "Measures the effectiveness of an organization in delivering new capabilities that solve problems or create new opportunities.",
-            "icon": "tag",
-            "clickable": false
-          },
-          {
-            "id": "r5",
-            "name": "Time-to-Market (T2M)",
-            "description": "Measures the responsiveness of an organization in delivering value and obtaining customer feedback quickly.",
-            "icon": "tag",
-            "clickable": false
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "ebm-metrics",
-        "rowId": "com.northbean.metric"
-      }
-    }
-  },
-  "ontology|ebm-metrics|com.northbean.metric#category": {
-    "title": "category",
-    "description": "Five EBM measure categories classifying what a measure actually observes, from internal effort to realized customer value.",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Metric",
-            "icon": "pie-chart"
-          }
-        ]
-      },
-      {
-        "id": "g2",
-        "title": "Measure Category",
-        "icon": "tag",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r2",
-            "name": "Input (input)",
-            "description": "Things the organization spends money or resources on. Inputs establish constraints on experiments and have no direct correlation with customer value.",
-            "icon": "tag",
-            "clickable": false
-          },
-          {
-            "id": "r3",
-            "name": "Activity (activity)",
-            "description": "Things people in the organization do (work performed, meetings, coding, reviews). Not evidence of customer value.",
-            "icon": "tag",
-            "clickable": false
-          },
-          {
-            "id": "r4",
-            "name": "Output (output)",
-            "description": "Things the organization produces (releases, features, reports). Easier to count, but not evidence of customer value on their own.",
-            "icon": "tag",
-            "clickable": false
-          },
-          {
-            "id": "r5",
-            "name": "Outcome (outcome)",
-            "description": "Desirable things a customer or user experiences: new or improved capability that was not achievable before.",
-            "icon": "tag",
-            "clickable": false
-          },
-          {
-            "id": "r6",
-            "name": "Impact (impact)",
-            "description": "Results the organization or its non-customer stakeholders (such as investors) achieve when customers achieve their desired outcomes.",
-            "icon": "tag",
-            "clickable": false
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "ebm-metrics",
-        "rowId": "com.northbean.metric"
-      }
-    }
-  },
-  "ontology|ebm-metrics|com.northbean.metric#businessId": {
-    "title": "businessId",
-    "description": "Property of Metric",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Metric",
-            "icon": "pie-chart"
-          }
-        ]
-      },
-      {
-        "id": "g2",
-        "title": "Links",
-        "icon": "link",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r2",
-            "name": "metricOfBusiness → Business",
-            "icon": "link"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "ebm-metrics",
-        "rowId": "com.northbean.metric"
-      },
-      "r2": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "business",
-        "rowId": "com.northbean.business"
       }
     }
   },
@@ -64408,25 +48625,29 @@ export const mockReleasedInspections: Record<string, TwinInspection> = {
             "id": "r5",
             "name": "id",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           },
           {
             "id": "r6",
             "name": "name",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           },
           {
             "id": "r7",
             "name": "statement",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           },
           {
             "id": "r8",
             "name": "visionId",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           }
         ]
       },
@@ -64466,226 +48687,6 @@ export const mockReleasedInspections: Record<string, TwinInspection> = {
         },
         "nodeId": "mission",
         "rowId": "mission-northbean"
-      },
-      "r5": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "mission",
-        "rowId": "com.northbean.mission#id"
-      },
-      "r6": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "mission",
-        "rowId": "com.northbean.mission#name"
-      },
-      "r7": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "mission",
-        "rowId": "com.northbean.mission#statement"
-      },
-      "r8": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "mission",
-        "rowId": "com.northbean.mission#visionId"
-      }
-    }
-  },
-  "ontology|mission|com.northbean.mission#id": {
-    "title": "id",
-    "description": "Property of Mission",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Mission",
-            "icon": "rocket"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "mission",
-        "rowId": "com.northbean.mission"
-      }
-    }
-  },
-  "ontology|mission|com.northbean.mission#name": {
-    "title": "name",
-    "description": "Property of Mission",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Mission",
-            "icon": "rocket"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "mission",
-        "rowId": "com.northbean.mission"
-      }
-    }
-  },
-  "ontology|mission|com.northbean.mission#statement": {
-    "title": "statement",
-    "description": "Property of Mission",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Mission",
-            "icon": "rocket"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "mission",
-        "rowId": "com.northbean.mission"
-      }
-    }
-  },
-  "ontology|mission|com.northbean.mission#visionId": {
-    "title": "visionId",
-    "description": "Property of Mission",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Mission",
-            "icon": "rocket"
-          }
-        ]
-      },
-      {
-        "id": "g2",
-        "title": "Links",
-        "icon": "link",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r2",
-            "name": "missionServesVision → Vision",
-            "icon": "link"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "mission",
-        "rowId": "com.northbean.mission"
-      },
-      "r2": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "vision",
-        "rowId": "com.northbean.vision"
       }
     }
   },
@@ -64889,25 +48890,29 @@ export const mockReleasedInspections: Record<string, TwinInspection> = {
             "id": "r8",
             "name": "id",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           },
           {
             "id": "r9",
             "name": "name",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           },
           {
             "id": "r10",
             "name": "subscriptionId",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           },
           {
             "id": "r11",
             "name": "total",
             "description": "double",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           }
         ]
       }
@@ -64947,226 +48952,6 @@ export const mockReleasedInspections: Record<string, TwinInspection> = {
         },
         "nodeId": "objects-5",
         "rowId": "com.northbean.shipment"
-      },
-      "r8": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "objects-4",
-        "rowId": "com.northbean.order#id"
-      },
-      "r9": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "objects-4",
-        "rowId": "com.northbean.order#name"
-      },
-      "r10": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "objects-4",
-        "rowId": "com.northbean.order#subscriptionId"
-      },
-      "r11": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "objects-4",
-        "rowId": "com.northbean.order#total"
-      }
-    }
-  },
-  "ontology|objects-4|com.northbean.order#id": {
-    "title": "id",
-    "description": "Property of Order",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Order",
-            "icon": "box"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "objects-4",
-        "rowId": "com.northbean.order"
-      }
-    }
-  },
-  "ontology|objects-4|com.northbean.order#name": {
-    "title": "name",
-    "description": "Property of Order",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Order",
-            "icon": "box"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "objects-4",
-        "rowId": "com.northbean.order"
-      }
-    }
-  },
-  "ontology|objects-4|com.northbean.order#subscriptionId": {
-    "title": "subscriptionId",
-    "description": "Property of Order",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Order",
-            "icon": "box"
-          }
-        ]
-      },
-      {
-        "id": "g2",
-        "title": "Links",
-        "icon": "link",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r2",
-            "name": "orderOfSubscription → Subscription",
-            "icon": "link"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "objects-4",
-        "rowId": "com.northbean.order"
-      },
-      "r2": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "objects-3",
-        "rowId": "com.northbean.subscription"
-      }
-    }
-  },
-  "ontology|objects-4|com.northbean.order#total": {
-    "title": "total",
-    "description": "Property of Order",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "double",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Order",
-            "icon": "box"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "objects-4",
-        "rowId": "com.northbean.order"
       }
     }
   },
@@ -65479,114 +49264,6 @@ export const mockReleasedInspections: Record<string, TwinInspection> = {
             "id": "r8",
             "name": "No live binding",
             "icon": "warning",
-            "clickable": false
-          }
-        ]
-      }
-    ],
-    "targets": {}
-  },
-  "ontology|policies|com.northbean.policy#id": {
-    "title": "id",
-    "description": "Property of Policy",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Policy",
-            "icon": "shield-check",
-            "clickable": false
-          }
-        ]
-      }
-    ],
-    "targets": {}
-  },
-  "ontology|policies|com.northbean.policy#name": {
-    "title": "name",
-    "description": "Property of Policy",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Policy",
-            "icon": "shield-check",
-            "clickable": false
-          }
-        ]
-      }
-    ],
-    "targets": {}
-  },
-  "ontology|policies|com.northbean.policy#rule": {
-    "title": "rule",
-    "description": "Property of Policy",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Policy",
-            "icon": "shield-check",
             "clickable": false
           }
         ]
@@ -65928,19 +49605,22 @@ export const mockReleasedInspections: Record<string, TwinInspection> = {
             "id": "r7",
             "name": "id",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           },
           {
             "id": "r8",
             "name": "name",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           },
           {
             "id": "r9",
             "name": "businessId",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           }
         ]
       },
@@ -65994,176 +49674,6 @@ export const mockReleasedInspections: Record<string, TwinInspection> = {
         },
         "nodeId": "objects-1",
         "rowId": "line-single-origin"
-      },
-      "r7": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "objects-1",
-        "rowId": "com.northbean.productLine#id"
-      },
-      "r8": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "objects-1",
-        "rowId": "com.northbean.productLine#name"
-      },
-      "r9": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "objects-1",
-        "rowId": "com.northbean.productLine#businessId"
-      }
-    }
-  },
-  "ontology|objects-1|com.northbean.productLine#id": {
-    "title": "id",
-    "description": "Property of Product Line",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Product Line",
-            "icon": "box"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "objects-1",
-        "rowId": "com.northbean.productLine"
-      }
-    }
-  },
-  "ontology|objects-1|com.northbean.productLine#name": {
-    "title": "name",
-    "description": "Property of Product Line",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Product Line",
-            "icon": "box"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "objects-1",
-        "rowId": "com.northbean.productLine"
-      }
-    }
-  },
-  "ontology|objects-1|com.northbean.productLine#businessId": {
-    "title": "businessId",
-    "description": "Property of Product Line",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Product Line",
-            "icon": "box"
-          }
-        ]
-      },
-      {
-        "id": "g2",
-        "title": "Links",
-        "icon": "link",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r2",
-            "name": "productLineOfBusiness → Business",
-            "icon": "link"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "objects-1",
-        "rowId": "com.northbean.productLine"
-      },
-      "r2": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "business",
-        "rowId": "com.northbean.business"
       }
     }
   },
@@ -66500,25 +50010,29 @@ export const mockReleasedInspections: Record<string, TwinInspection> = {
             "id": "r6",
             "name": "id",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           },
           {
             "id": "r7",
             "name": "name",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           },
           {
             "id": "r8",
             "name": "orderId",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           },
           {
             "id": "r9",
             "name": "amount",
             "description": "double",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           }
         ]
       }
@@ -66544,226 +50058,6 @@ export const mockReleasedInspections: Record<string, TwinInspection> = {
         },
         "nodeId": "objects-4",
         "rowId": "com.northbean.order"
-      },
-      "r6": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "objects-5",
-        "rowId": "com.northbean.refund#id"
-      },
-      "r7": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "objects-5",
-        "rowId": "com.northbean.refund#name"
-      },
-      "r8": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "objects-5",
-        "rowId": "com.northbean.refund#orderId"
-      },
-      "r9": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "objects-5",
-        "rowId": "com.northbean.refund#amount"
-      }
-    }
-  },
-  "ontology|objects-5|com.northbean.refund#id": {
-    "title": "id",
-    "description": "Property of Refund",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Refund",
-            "icon": "box"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "objects-5",
-        "rowId": "com.northbean.refund"
-      }
-    }
-  },
-  "ontology|objects-5|com.northbean.refund#name": {
-    "title": "name",
-    "description": "Property of Refund",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Refund",
-            "icon": "box"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "objects-5",
-        "rowId": "com.northbean.refund"
-      }
-    }
-  },
-  "ontology|objects-5|com.northbean.refund#orderId": {
-    "title": "orderId",
-    "description": "Property of Refund",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Refund",
-            "icon": "box"
-          }
-        ]
-      },
-      {
-        "id": "g2",
-        "title": "Links",
-        "icon": "link",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r2",
-            "name": "refundOfOrder → Order",
-            "icon": "link"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "objects-5",
-        "rowId": "com.northbean.refund"
-      },
-      "r2": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "objects-4",
-        "rowId": "com.northbean.order"
-      }
-    }
-  },
-  "ontology|objects-5|com.northbean.refund#amount": {
-    "title": "amount",
-    "description": "Property of Refund",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "double",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Refund",
-            "icon": "box"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "objects-5",
-        "rowId": "com.northbean.refund"
       }
     }
   },
@@ -67049,19 +50343,22 @@ export const mockReleasedInspections: Record<string, TwinInspection> = {
             "id": "r6",
             "name": "id",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           },
           {
             "id": "r7",
             "name": "name",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           },
           {
             "id": "r8",
             "name": "key",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           }
         ]
       },
@@ -67108,156 +50405,6 @@ export const mockReleasedInspections: Record<string, TwinInspection> = {
         },
         "nodeId": "roles",
         "rowId": "role-support-lead"
-      },
-      "r6": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "roles",
-        "rowId": "com.northbean.role#id"
-      },
-      "r7": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "roles",
-        "rowId": "com.northbean.role#name"
-      },
-      "r8": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "roles",
-        "rowId": "com.northbean.role#key"
-      }
-    }
-  },
-  "ontology|roles|com.northbean.role#id": {
-    "title": "id",
-    "description": "Property of Role",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Role",
-            "icon": "user"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "roles",
-        "rowId": "com.northbean.role"
-      }
-    }
-  },
-  "ontology|roles|com.northbean.role#name": {
-    "title": "name",
-    "description": "Property of Role",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Role",
-            "icon": "user"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "roles",
-        "rowId": "com.northbean.role"
-      }
-    }
-  },
-  "ontology|roles|com.northbean.role#key": {
-    "title": "key",
-    "description": "Property of Role",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Role",
-            "icon": "user"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "roles",
-        "rowId": "com.northbean.role"
       }
     }
   },
@@ -67746,25 +50893,29 @@ export const mockReleasedInspections: Record<string, TwinInspection> = {
             "id": "r3",
             "name": "id",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           },
           {
             "id": "r4",
             "name": "name",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           },
           {
             "id": "r5",
             "name": "orderId",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           },
           {
             "id": "r6",
             "name": "carrier",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           }
         ]
       },
@@ -67790,226 +50941,6 @@ export const mockReleasedInspections: Record<string, TwinInspection> = {
         },
         "nodeId": "objects-4",
         "rowId": "com.northbean.order"
-      },
-      "r3": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "objects-5",
-        "rowId": "com.northbean.shipment#id"
-      },
-      "r4": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "objects-5",
-        "rowId": "com.northbean.shipment#name"
-      },
-      "r5": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "objects-5",
-        "rowId": "com.northbean.shipment#orderId"
-      },
-      "r6": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "objects-5",
-        "rowId": "com.northbean.shipment#carrier"
-      }
-    }
-  },
-  "ontology|objects-5|com.northbean.shipment#id": {
-    "title": "id",
-    "description": "Property of Shipment",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Shipment",
-            "icon": "box"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "objects-5",
-        "rowId": "com.northbean.shipment"
-      }
-    }
-  },
-  "ontology|objects-5|com.northbean.shipment#name": {
-    "title": "name",
-    "description": "Property of Shipment",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Shipment",
-            "icon": "box"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "objects-5",
-        "rowId": "com.northbean.shipment"
-      }
-    }
-  },
-  "ontology|objects-5|com.northbean.shipment#orderId": {
-    "title": "orderId",
-    "description": "Property of Shipment",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Shipment",
-            "icon": "box"
-          }
-        ]
-      },
-      {
-        "id": "g2",
-        "title": "Links",
-        "icon": "link",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r2",
-            "name": "shipmentOfOrder → Order",
-            "icon": "link"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "objects-5",
-        "rowId": "com.northbean.shipment"
-      },
-      "r2": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "objects-4",
-        "rowId": "com.northbean.order"
-      }
-    }
-  },
-  "ontology|objects-5|com.northbean.shipment#carrier": {
-    "title": "carrier",
-    "description": "Property of Shipment",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Shipment",
-            "icon": "box"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "objects-5",
-        "rowId": "com.northbean.shipment"
       }
     }
   },
@@ -68068,261 +50999,6 @@ export const mockReleasedInspections: Record<string, TwinInspection> = {
     ],
     "targets": {
       "r2": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "objects-3",
-        "rowId": "com.northbean.subscription"
-      }
-    }
-  },
-  "ontology|objects-3|com.northbean.subscription#id": {
-    "title": "id",
-    "description": "Property of Subscription",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Subscription",
-            "icon": "box"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "objects-3",
-        "rowId": "com.northbean.subscription"
-      }
-    }
-  },
-  "ontology|objects-3|com.northbean.subscription#name": {
-    "title": "name",
-    "description": "Property of Subscription",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Subscription",
-            "icon": "box"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "objects-3",
-        "rowId": "com.northbean.subscription"
-      }
-    }
-  },
-  "ontology|objects-3|com.northbean.subscription#accountId": {
-    "title": "accountId",
-    "description": "Property of Subscription",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Subscription",
-            "icon": "box"
-          }
-        ]
-      },
-      {
-        "id": "g2",
-        "title": "Links",
-        "icon": "link",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r2",
-            "name": "subscriptionOfAccount → Customer Account",
-            "icon": "link"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "objects-3",
-        "rowId": "com.northbean.subscription"
-      },
-      "r2": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "objects-2",
-        "rowId": "com.northbean.customerAccount"
-      }
-    }
-  },
-  "ontology|objects-3|com.northbean.subscription#coffeeId": {
-    "title": "coffeeId",
-    "description": "Property of Subscription",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Subscription",
-            "icon": "box"
-          }
-        ]
-      },
-      {
-        "id": "g2",
-        "title": "Links",
-        "icon": "link",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r2",
-            "name": "subscriptionToCoffee → Coffee",
-            "icon": "link"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "objects-3",
-        "rowId": "com.northbean.subscription"
-      },
-      "r2": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "objects-2",
-        "rowId": "com.northbean.coffee"
-      }
-    }
-  },
-  "ontology|objects-3|com.northbean.subscription#cadence": {
-    "title": "cadence",
-    "description": "Property of Subscription",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Subscription",
-            "icon": "box"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
         "level": {
           "kind": "ontology"
         },
@@ -68730,37 +51406,43 @@ export const mockReleasedInspections: Record<string, TwinInspection> = {
             "id": "r5",
             "name": "id",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           },
           {
             "id": "r6",
             "name": "name",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           },
           {
             "id": "r7",
             "name": "hypothesisId",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           },
           {
             "id": "r8",
             "name": "metricId",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           },
           {
             "id": "r9",
             "name": "direction",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           },
           {
             "id": "r10",
             "name": "threshold",
             "description": "double",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           }
         ]
       },
@@ -68800,346 +51482,6 @@ export const mockReleasedInspections: Record<string, TwinInspection> = {
         },
         "nodeId": "ebm-success-criteria",
         "rowId": "crit-skips-under-10"
-      },
-      "r5": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "ebm-success-criteria",
-        "rowId": "com.northbean.successCriterion#id"
-      },
-      "r6": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "ebm-success-criteria",
-        "rowId": "com.northbean.successCriterion#name"
-      },
-      "r7": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "ebm-success-criteria",
-        "rowId": "com.northbean.successCriterion#hypothesisId"
-      },
-      "r8": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "ebm-success-criteria",
-        "rowId": "com.northbean.successCriterion#metricId"
-      },
-      "r9": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "ebm-success-criteria",
-        "rowId": "com.northbean.successCriterion#direction"
-      },
-      "r10": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "ebm-success-criteria",
-        "rowId": "com.northbean.successCriterion#threshold"
-      }
-    }
-  },
-  "ontology|ebm-success-criteria|com.northbean.successCriterion#id": {
-    "title": "id",
-    "description": "Property of Success Criterion",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Success Criterion",
-            "icon": "check"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "ebm-success-criteria",
-        "rowId": "com.northbean.successCriterion"
-      }
-    }
-  },
-  "ontology|ebm-success-criteria|com.northbean.successCriterion#name": {
-    "title": "name",
-    "description": "Property of Success Criterion",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Success Criterion",
-            "icon": "check"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "ebm-success-criteria",
-        "rowId": "com.northbean.successCriterion"
-      }
-    }
-  },
-  "ontology|ebm-success-criteria|com.northbean.successCriterion#hypothesisId": {
-    "title": "hypothesisId",
-    "description": "Property of Success Criterion",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Success Criterion",
-            "icon": "check"
-          }
-        ]
-      },
-      {
-        "id": "g2",
-        "title": "Links",
-        "icon": "link",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r2",
-            "name": "criterionOfHypothesis → Hypothesis",
-            "icon": "link"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "ebm-success-criteria",
-        "rowId": "com.northbean.successCriterion"
-      },
-      "r2": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "ebm-hypotheses",
-        "rowId": "com.northbean.hypothesis"
-      }
-    }
-  },
-  "ontology|ebm-success-criteria|com.northbean.successCriterion#metricId": {
-    "title": "metricId",
-    "description": "Property of Success Criterion",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Success Criterion",
-            "icon": "check"
-          }
-        ]
-      },
-      {
-        "id": "g2",
-        "title": "Links",
-        "icon": "link",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r2",
-            "name": "criterionMetric → Metric",
-            "icon": "link"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "ebm-success-criteria",
-        "rowId": "com.northbean.successCriterion"
-      },
-      "r2": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "ebm-metrics",
-        "rowId": "com.northbean.metric"
-      }
-    }
-  },
-  "ontology|ebm-success-criteria|com.northbean.successCriterion#direction": {
-    "title": "direction",
-    "description": "Property of Success Criterion",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Success Criterion",
-            "icon": "check"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "ebm-success-criteria",
-        "rowId": "com.northbean.successCriterion"
-      }
-    }
-  },
-  "ontology|ebm-success-criteria|com.northbean.successCriterion#threshold": {
-    "title": "threshold",
-    "description": "Property of Success Criterion",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "double",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Success Criterion",
-            "icon": "check"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "ebm-success-criteria",
-        "rowId": "com.northbean.successCriterion"
       }
     }
   },
@@ -69337,13 +51679,15 @@ export const mockReleasedInspections: Record<string, TwinInspection> = {
             "id": "r5",
             "name": "id",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           },
           {
             "id": "r6",
             "name": "name",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           }
         ]
       },
@@ -69383,106 +51727,6 @@ export const mockReleasedInspections: Record<string, TwinInspection> = {
         },
         "nodeId": "objects-1",
         "rowId": "vp-traceable"
-      },
-      "r5": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "objects-1",
-        "rowId": "com.northbean.valueProposition#id"
-      },
-      "r6": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "objects-1",
-        "rowId": "com.northbean.valueProposition#name"
-      }
-    }
-  },
-  "ontology|objects-1|com.northbean.valueProposition#id": {
-    "title": "id",
-    "description": "Property of Value Proposition",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Value Proposition",
-            "icon": "box"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "objects-1",
-        "rowId": "com.northbean.valueProposition"
-      }
-    }
-  },
-  "ontology|objects-1|com.northbean.valueProposition#name": {
-    "title": "name",
-    "description": "Property of Value Proposition",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Value Proposition",
-            "icon": "box"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "objects-1",
-        "rowId": "com.northbean.valueProposition"
       }
     }
   },
@@ -69751,25 +51995,29 @@ export const mockReleasedInspections: Record<string, TwinInspection> = {
             "id": "r5",
             "name": "id",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           },
           {
             "id": "r6",
             "name": "name",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           },
           {
             "id": "r7",
             "name": "statement",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           },
           {
             "id": "r8",
             "name": "businessId",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           }
         ]
       },
@@ -69809,226 +52057,6 @@ export const mockReleasedInspections: Record<string, TwinInspection> = {
         },
         "nodeId": "vision",
         "rowId": "vision-northbean"
-      },
-      "r5": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "vision",
-        "rowId": "com.northbean.vision#id"
-      },
-      "r6": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "vision",
-        "rowId": "com.northbean.vision#name"
-      },
-      "r7": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "vision",
-        "rowId": "com.northbean.vision#statement"
-      },
-      "r8": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "vision",
-        "rowId": "com.northbean.vision#businessId"
-      }
-    }
-  },
-  "ontology|vision|com.northbean.vision#id": {
-    "title": "id",
-    "description": "Property of Vision",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Vision",
-            "icon": "globe"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "vision",
-        "rowId": "com.northbean.vision"
-      }
-    }
-  },
-  "ontology|vision|com.northbean.vision#name": {
-    "title": "name",
-    "description": "Property of Vision",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Vision",
-            "icon": "globe"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "vision",
-        "rowId": "com.northbean.vision"
-      }
-    }
-  },
-  "ontology|vision|com.northbean.vision#statement": {
-    "title": "statement",
-    "description": "Property of Vision",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Vision",
-            "icon": "globe"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "vision",
-        "rowId": "com.northbean.vision"
-      }
-    }
-  },
-  "ontology|vision|com.northbean.vision#businessId": {
-    "title": "businessId",
-    "description": "Property of Vision",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Vision",
-            "icon": "globe"
-          }
-        ]
-      },
-      {
-        "id": "g2",
-        "title": "Links",
-        "icon": "link",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r2",
-            "name": "visionOfBusiness → Business",
-            "icon": "link"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "vision",
-        "rowId": "com.northbean.vision"
-      },
-      "r2": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "business",
-        "rowId": "com.northbean.business"
       }
     }
   },
@@ -70229,25 +52257,29 @@ export const mockReleasedInspections: Record<string, TwinInspection> = {
             "id": "r8",
             "name": "id",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           },
           {
             "id": "r9",
             "name": "name",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           },
           {
             "id": "r10",
             "name": "purpose",
             "description": "string",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           },
           {
             "id": "r11",
             "name": "lifecycleStates",
             "description": "string[]",
-            "icon": "hexagon"
+            "icon": "hexagon",
+            "clickable": false
           }
         ]
       },
@@ -70308,206 +52340,6 @@ export const mockReleasedInspections: Record<string, TwinInspection> = {
         },
         "nodeId": "workflows",
         "rowId": "subscription-signup"
-      },
-      "r8": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "workflows",
-        "rowId": "com.northbean.workflow#id"
-      },
-      "r9": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "workflows",
-        "rowId": "com.northbean.workflow#name"
-      },
-      "r10": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "workflows",
-        "rowId": "com.northbean.workflow#purpose"
-      },
-      "r11": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "workflows",
-        "rowId": "com.northbean.workflow#lifecycleStates"
-      }
-    }
-  },
-  "ontology|workflows|com.northbean.workflow#id": {
-    "title": "id",
-    "description": "Property of Workflow",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Workflow",
-            "icon": "git-branch"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "workflows",
-        "rowId": "com.northbean.workflow"
-      }
-    }
-  },
-  "ontology|workflows|com.northbean.workflow#name": {
-    "title": "name",
-    "description": "Property of Workflow",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Workflow",
-            "icon": "git-branch"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "workflows",
-        "rowId": "com.northbean.workflow"
-      }
-    }
-  },
-  "ontology|workflows|com.northbean.workflow#purpose": {
-    "title": "purpose",
-    "description": "Property of Workflow",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Workflow",
-            "icon": "git-branch"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "workflows",
-        "rowId": "com.northbean.workflow"
-      }
-    }
-  },
-  "ontology|workflows|com.northbean.workflow#lifecycleStates": {
-    "title": "lifecycleStates",
-    "description": "Property of Workflow",
-    "icon": "hexagon",
-    "groups": [
-      {
-        "id": "g0",
-        "title": "Type",
-        "icon": "hexagon",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r0",
-            "name": "string[]",
-            "icon": "hexagon",
-            "clickable": false
-          }
-        ]
-      },
-      {
-        "id": "g1",
-        "title": "Of",
-        "icon": "box",
-        "defaultOpen": true,
-        "files": [
-          {
-            "id": "r1",
-            "name": "Workflow",
-            "icon": "git-branch"
-          }
-        ]
-      }
-    ],
-    "targets": {
-      "r1": {
-        "level": {
-          "kind": "ontology"
-        },
-        "nodeId": "workflows",
-        "rowId": "com.northbean.workflow"
       }
     }
   },
