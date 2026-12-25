@@ -267,6 +267,9 @@ export const ConversationScrollAnchor = ({
         // Notify StickToBottom listeners that scroll position is not at bottom when content overflows.
         root.dispatchEvent(new Event("scroll"));
       } else if (messageCount > 0) {
+        const maxScrollTop = Math.max(0, root.scrollHeight - root.clientHeight);
+        setScrollTopInstant(root, maxScrollTop);
+        root.dispatchEvent(new Event("scroll"));
         scrollToBottom({ animation: "instant" });
       }
       positionedRef.current = true;
